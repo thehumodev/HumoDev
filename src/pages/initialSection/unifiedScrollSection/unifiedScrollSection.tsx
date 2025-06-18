@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import styles from "./UnifiedScrollSection.module.scss";
 import { ScrollManager, ScrollState } from "@/utils/scrollManager";
 import { useFrameLoader } from "@/hooks/useFrameLoader";
-import { HeroSection } from "@/pages/heroSection/heroSection";
+import { HeroSection } from "@/pages/heroSection/logoAnimationSection";
 
 interface UnifiedScrollSectionProps {
   scrollState: ScrollState;
