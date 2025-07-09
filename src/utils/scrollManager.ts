@@ -21,6 +21,10 @@ export interface PreloadOptions {
   onError?: (error: string, asset: string) => void;
 }
 
+/**
+ * ScrollManager handles virtual scrolling and frame-based animations
+ * Supports desktop (wheel), mobile (touch), and keyboard navigation
+ */
 export class ScrollManager {
   private static instance: ScrollManager;
   private callbacks: Set<ScrollCallback> = new Set();
@@ -30,6 +34,15 @@ export class ScrollManager {
   private virtualScrollPosition = 0;
   private maxVirtualScroll = 0;
   private isAnimatingScroll = false;
+
+  // Touch handling state
+  private touchStartY = 0;
+  private touchLastY = 0;
+  private touchAccumulator = 0; // Accumulate touch movement
+  private touchVelocity = 0;
+  private touchStartTime = 0;
+  private lastTouchTime = 0;
+  private momentumAnimationId: number | null = null;
 
   private static readonly FIRST_FRAME = 59;
   private static readonly LAST_FRAME = 120;
@@ -61,12 +74,22 @@ export class ScrollManager {
       16
     );
 
+    // Desktop events
     window.addEventListener("wheel", this.handleWheel, { passive: false });
-    window.addEventListener("touchmove", this.handleTouchMove, { passive: false });
     window.addEventListener("keydown", this.handleKeyDown, { passive: false });
 
+    // Mobile touch events
+    window.addEventListener("touchstart", this.handleTouchStart, {
+      passive: false,
+    });
+    window.addEventListener("touchmove", this.handleTouchMove, {
+      passive: false,
+    });
+    window.addEventListener("touchend", this.handleTouchEnd, {
+      passive: false,
+    });
+
     this.isInitialized = true;
-    console.log("🎯 ScrollManager initialized with virtual scrolling");
   }
 
   subscribe(callback: ScrollCallback): () => void {
@@ -77,25 +100,33 @@ export class ScrollManager {
     };
   }
 
+  /**
+   * Lock/unlock scrolling and set up virtual scroll boundaries
+   */
   setScrollLock(locked: boolean): void {
     this.currentState.isScrollLocked = locked;
 
+    // Prevent native scrolling for custom scroll handling
     document.body.style.overflow = "hidden";
     document.body.style.height = "100vh";
     document.body.style.position = "fixed";
     document.body.style.width = "100%";
+    document.body.style.touchAction = "none"; // Disable native touch scrolling
 
     if (!locked) {
       this.currentState.currentSection = "animation";
       const windowHeight = window.innerHeight;
-      this.maxVirtualScroll = (ScrollManager.ANIMATION_HEIGHT_VH / 100) * windowHeight;
+      this.maxVirtualScroll =
+        (ScrollManager.ANIMATION_HEIGHT_VH / 100) * windowHeight;
       this.virtualScrollPosition = 0;
-      console.log(`🎯 Virtual scroll enabled, max range: ${this.maxVirtualScroll}px`);
     }
 
     this.notifyCallbacks();
   }
 
+  /**
+   * Handle virtual scrolling with frame interpolation
+   */
   private handleVirtualScroll(deltaY: number): void {
     if (this.currentState.isScrollLocked || this.isAnimatingScroll) return;
 
@@ -107,9 +138,12 @@ export class ScrollManager {
     );
 
     const scrollProgress =
-      this.maxVirtualScroll > 0 ? this.virtualScrollPosition / this.maxVirtualScroll : 0;
+      this.maxVirtualScroll > 0
+        ? this.virtualScrollPosition / this.maxVirtualScroll
+        : 0;
 
-    const totalFrames = ScrollManager.LAST_FRAME - ScrollManager.FIRST_FRAME + 1;
+    const totalFrames =
+      ScrollManager.LAST_FRAME - ScrollManager.FIRST_FRAME + 1;
     const animationProgress = (progress: number) =>
       Math.min(progress / ScrollManager.ANIMATION_SCROLL_PERCENTAGE, 1);
 
@@ -120,14 +154,24 @@ export class ScrollManager {
     const newFrame = getFrameIndex(scrollProgress);
 
     if (prevFrame === newFrame) {
-      this.updateStateFrame(ScrollManager.FIRST_FRAME + newFrame, scrollProgress);
+      this.updateStateFrame(
+        ScrollManager.FIRST_FRAME + newFrame,
+        scrollProgress
+      );
       return;
     }
 
     this.animateFrames(prevFrame, newFrame, scrollProgress);
   }
 
-  private animateFrames(startIndex: number, endIndex: number, finalScrollProgress: number): void {
+  /**
+   * Smooth frame transitions between scroll positions
+   */
+  private animateFrames(
+    startIndex: number,
+    endIndex: number,
+    finalScrollProgress: number
+  ): void {
     const step = startIndex < endIndex ? 1 : -1;
     const totalFrames = Math.abs(endIndex - startIndex);
     let currentIndex = startIndex;
@@ -170,13 +214,18 @@ export class ScrollManager {
   }
 
   private updateCurrentSectionVirtual(scrollProgress: number): void {
-    const shouldShowFinal = scrollProgress > ScrollManager.ANIMATION_SCROLL_PERCENTAGE;
-    const frameAtEnd = this.currentState.currentFrame >= ScrollManager.LAST_FRAME;
+    const shouldShowFinal =
+      scrollProgress > ScrollManager.ANIMATION_SCROLL_PERCENTAGE;
+    const frameAtEnd =
+      this.currentState.currentFrame >= ScrollManager.LAST_FRAME;
 
     this.currentState.currentSection =
       shouldShowFinal || frameAtEnd ? "final" : "animation";
   }
 
+  /**
+   * Desktop wheel event handler
+   */
   private handleWheel = (e: WheelEvent): void => {
     if (this.currentState.isScrollLocked) {
       e.preventDefault();
@@ -196,9 +245,160 @@ export class ScrollManager {
     this.throttledScroll?.(scaledDelta);
   };
 
+  /**
+   * Touch start handler - initialize touch tracking
+   */
+  private handleTouchStart = (e: TouchEvent): void => {
+    if (this.currentState.isScrollLocked) {
+      e.preventDefault();
+      return;
+    }
+
+    // Cancel any ongoing momentum
+    if (this.momentumAnimationId) {
+      cancelAnimationFrame(this.momentumAnimationId);
+      this.momentumAnimationId = null;
+    }
+
+    this.touchStartY = e.touches[0].clientY;
+    this.touchLastY = this.touchStartY;
+    this.touchAccumulator = 0;
+    this.touchVelocity = 0;
+    this.touchStartTime = Date.now();
+    this.lastTouchTime = this.touchStartTime;
+  };
+
+  /**
+   * Touch move handler - 4px movement = 1 frame jump with smooth interpolation
+   */
+  private handleTouchMove = (e: TouchEvent): void => {
+    if (this.currentState.isScrollLocked) {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+
+    const currentY = e.touches[0].clientY;
+    const deltaY = this.touchLastY - currentY;
+    const currentTime = Date.now();
+
+    // Calculate velocity for momentum
+    const timeDelta = currentTime - this.lastTouchTime;
+    if (timeDelta > 0) {
+      this.touchVelocity = deltaY / timeDelta; // pixels per ms
+    }
+
+    // Accumulate touch movement
+    this.touchAccumulator += deltaY;
+
+    // Trigger single frame jumps - 4px = 1 frame
+    const touchPixelsPerFrame = 4;
+
+    if (Math.abs(this.touchAccumulator) >= touchPixelsPerFrame) {
+      // Calculate single frame delta
+      const totalFrames =
+        ScrollManager.LAST_FRAME - ScrollManager.FIRST_FRAME + 1;
+      const oneFrameDelta =
+        (this.maxVirtualScroll * ScrollManager.ANIMATION_SCROLL_PERCENTAGE) /
+        totalFrames;
+
+      // Calculate how many frame jumps to make
+      const frameJumps = Math.floor(
+        Math.abs(this.touchAccumulator) / touchPixelsPerFrame
+      );
+      const scaledDelta =
+        Math.sign(this.touchAccumulator) * oneFrameDelta * frameJumps;
+
+      // Apply the jump (this will trigger smooth interpolation via animateFrames)
+      this.throttledScroll?.(scaledDelta);
+
+      // Reduce accumulator by the amount we just processed
+      this.touchAccumulator -=
+        Math.sign(this.touchAccumulator) * (frameJumps * touchPixelsPerFrame);
+    }
+
+    this.touchLastY = currentY;
+    this.lastTouchTime = currentTime;
+  };
+
+  /**
+   * Touch end handler - apply momentum based on velocity
+   */
+  private handleTouchEnd = (e: TouchEvent): void => {
+    if (this.currentState.isScrollLocked) {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+
+    // Apply momentum if velocity is significant
+    const velocityThreshold = 0.5; // pixels per ms
+    const momentumDuration = 800; // ms
+
+    if (Math.abs(this.touchVelocity) > velocityThreshold) {
+      this.startMomentumScroll(this.touchVelocity, momentumDuration);
+    }
+
+    // Reset touch state
+    this.touchStartY = 0;
+    this.touchLastY = 0;
+    this.touchAccumulator = 0;
+    this.touchVelocity = 0;
+    this.touchStartTime = 0;
+    this.lastTouchTime = 0;
+  };
+
+  /**
+   * Apply momentum scrolling with exponential decay
+   */
+  private startMomentumScroll(initialVelocity: number, duration: number): void {
+    const startTime = Date.now();
+    const totalFrames =
+      ScrollManager.LAST_FRAME - ScrollManager.FIRST_FRAME + 1;
+    const oneFrameDelta =
+      (this.maxVirtualScroll * ScrollManager.ANIMATION_SCROLL_PERCENTAGE) /
+      totalFrames;
+
+    const momentum = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Exponential decay for natural feel
+      const decayFactor = Math.pow(1 - progress, 2);
+      const currentVelocity = initialVelocity * decayFactor;
+
+      // Convert velocity to frame delta (velocity is pixels/ms, convert to frames)
+      const velocityToFrameRatio = 4; // 4px = 1 frame
+      const frameDelta = (currentVelocity * 16) / velocityToFrameRatio; // 16ms per frame
+      const scaledDelta = frameDelta * oneFrameDelta;
+
+      if (Math.abs(scaledDelta) > 0.1 && progress < 1) {
+        this.handleVirtualScroll(scaledDelta);
+        this.momentumAnimationId = requestAnimationFrame(momentum);
+      } else {
+        this.momentumAnimationId = null;
+      }
+    };
+
+    this.momentumAnimationId = requestAnimationFrame(momentum);
+  }
+
+  /**
+   * Keyboard navigation handler
+   */
   private handleKeyDown = (e: KeyboardEvent): void => {
     if (this.currentState.isScrollLocked) {
-      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
+      if (
+        [
+          "ArrowUp",
+          "ArrowDown",
+          "PageUp",
+          "PageDown",
+          "Home",
+          "End",
+          " ",
+        ].includes(e.key)
+      ) {
         e.preventDefault();
       }
       return;
@@ -206,16 +406,27 @@ export class ScrollManager {
 
     const totalFrames =
       ScrollManager.LAST_FRAME - ScrollManager.FIRST_FRAME + 1;
-    const animationRange = this.maxVirtualScroll * ScrollManager.ANIMATION_SCROLL_PERCENTAGE;
+    const animationRange =
+      this.maxVirtualScroll * ScrollManager.ANIMATION_SCROLL_PERCENTAGE;
     const oneFrameDelta = animationRange / totalFrames;
 
     let deltaY = 0;
     switch (e.key) {
-      case "ArrowDown": deltaY = oneFrameDelta * 1; break;
-      case "ArrowUp": deltaY = oneFrameDelta * -1; break;
-      case "PageDown": deltaY = oneFrameDelta * 10; break;
-      case "PageUp": deltaY = oneFrameDelta * -10; break;
-      case " ": deltaY = oneFrameDelta * (e.shiftKey ? -5 : 5); break;
+      case "ArrowDown":
+        deltaY = oneFrameDelta * 1;
+        break;
+      case "ArrowUp":
+        deltaY = oneFrameDelta * -1;
+        break;
+      case "PageDown":
+        deltaY = oneFrameDelta * 10;
+        break;
+      case "PageUp":
+        deltaY = oneFrameDelta * -10;
+        break;
+      case " ":
+        deltaY = oneFrameDelta * (e.shiftKey ? -5 : 5);
+        break;
       case "Home":
         this.virtualScrollPosition = 0;
         this.handleVirtualScroll(0);
@@ -234,14 +445,6 @@ export class ScrollManager {
     }
   };
 
-  private handleTouchMove = (e: TouchEvent): void => {
-    if (this.currentState.isScrollLocked) {
-      e.preventDefault();
-      return;
-    }
-    e.preventDefault();
-  };
-
   getScrollHeight(): number {
     return this.maxVirtualScroll;
   }
@@ -250,17 +453,25 @@ export class ScrollManager {
     return { ...this.currentState };
   }
 
+  /**
+   * Programmatically scroll to a specific frame
+   */
   scrollToFrame(targetFrame: number): void {
     if (
       targetFrame < ScrollManager.FIRST_FRAME ||
       targetFrame > ScrollManager.LAST_FRAME
-    ) return;
+    )
+      return;
 
-    const totalFrames = ScrollManager.LAST_FRAME - ScrollManager.FIRST_FRAME + 1;
-    const frameProgress = (targetFrame - ScrollManager.FIRST_FRAME) / (totalFrames - 1);
+    const totalFrames =
+      ScrollManager.LAST_FRAME - ScrollManager.FIRST_FRAME + 1;
+    const frameProgress =
+      (targetFrame - ScrollManager.FIRST_FRAME) / (totalFrames - 1);
 
     this.virtualScrollPosition =
-      frameProgress * this.maxVirtualScroll * ScrollManager.ANIMATION_SCROLL_PERCENTAGE;
+      frameProgress *
+      this.maxVirtualScroll *
+      ScrollManager.ANIMATION_SCROLL_PERCENTAGE;
 
     this.handleVirtualScroll(0);
   }
@@ -271,6 +482,9 @@ export class ScrollManager {
     });
   }
 
+  /**
+   * Throttle function calls for performance
+   */
   private throttle(func: Function, limit: number): (...args: any[]) => void {
     let inThrottle = false;
     return (...args: any[]) => {
@@ -282,20 +496,33 @@ export class ScrollManager {
     };
   }
 
+  /**
+   * Clean up event listeners and reset styles
+   */
   destroy(): void {
     if (!this.isInitialized) return;
 
-    window.removeEventListener("wheel", this.handleWheel);
-    window.removeEventListener("touchmove", this.handleTouchMove);
-    window.removeEventListener("keydown", this.handleKeyDown);
+    // Cancel momentum animation
+    if (this.momentumAnimationId) {
+      cancelAnimationFrame(this.momentumAnimationId);
+      this.momentumAnimationId = null;
+    }
 
+    // Remove all event listeners
+    window.removeEventListener("wheel", this.handleWheel);
+    window.removeEventListener("keydown", this.handleKeyDown);
+    window.removeEventListener("touchstart", this.handleTouchStart);
+    window.removeEventListener("touchmove", this.handleTouchMove);
+    window.removeEventListener("touchend", this.handleTouchEnd);
+
+    // Reset body styles
     document.body.style.overflow = "auto";
     document.body.style.height = "auto";
     document.body.style.position = "static";
     document.body.style.width = "auto";
+    document.body.style.touchAction = "auto";
 
     this.callbacks.clear();
     this.isInitialized = false;
-    console.log("🧹 ScrollManager destroyed");
   }
 }
