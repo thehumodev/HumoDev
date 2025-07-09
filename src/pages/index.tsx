@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { ScrollManager, ScrollState } from "./utils/scrollManager";
-import styles from "./app.module.scss";
-import "./app.scss";
-import InitialSection from "./pages/initialSection/initialSection";
+import styles from "../app.module.scss";
+import { ScrollState, ScrollManager } from "@/utils/scrollManager";
+import InitialSection from "./initialSection/initialSection";
 
-function App() {
+export default function Home() {
   const [scrollState, setScrollState] = useState<ScrollState>({
     currentSection: "video",
     currentFrame: 59,
@@ -47,5 +46,3 @@ function App() {
     </div>
   );
 }
-
-export default App;

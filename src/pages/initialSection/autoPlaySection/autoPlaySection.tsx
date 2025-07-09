@@ -20,16 +20,16 @@ const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({
     const video = videoRef.current;
     if (!video) return;
 
+    video.src = "/assets/intro.webm";
+
     const handleLoadedData = () => {
       setVideoLoaded(true);
-      console.log("🎬 Video loaded, starting playback");
       video.play().catch((error) => {
         console.error("Video autoplay failed:", error);
       });
     };
 
     const handleEnded = () => {
-      console.log("🎬 Video ended, keeping last frame visible");
       onComplete();
     };
 
@@ -63,7 +63,7 @@ const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({
           playsInline
           preload="auto"
           disablePictureInPicture={true}
-          controlsList="nodownload nofullscreen noremoteplayback"
+          controlsList="nodownload nofullscreen noremoteplaybook"
           controls={false}
           poster=""
           onContextMenu={(e) => e.preventDefault()}

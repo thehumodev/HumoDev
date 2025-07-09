@@ -19,6 +19,9 @@ interface UseFrameLoaderProps {
   basePath?: string;
 }
 
+/**
+ * Hook for preloading and caching frame images for smooth animation playback
+ */
 export const useFrameLoader = ({
   firstFrame,
   lastFrame,
@@ -37,7 +40,6 @@ export const useFrameLoader = ({
   });
 
   const loadImages = useCallback(async () => {
-    console.log("🖼️ Loading and caching frame images...");
     const imagePromises = [];
     const tempImages = new Map<number, HTMLImageElement>();
     let loadedCount = 0;
@@ -46,11 +48,11 @@ export const useFrameLoader = ({
     for (let i = firstFrame; i <= lastFrame; i++) {
       const promise = new Promise<void>((resolve) => {
         const img = new Image();
+
         img.onload = () => {
           tempImages.set(i, img);
           loadedCount++;
 
-          // Update progress
           const percentage = Math.round((loadedCount / totalFrames) * 100);
           setLoadingProgress({
             loaded: loadedCount,
@@ -58,16 +60,12 @@ export const useFrameLoader = ({
             percentage,
           });
 
-          console.log(
-            `✅ Cached frame ${i} (${img.width}x${img.height}) - ${percentage}%`
-          );
           resolve();
         };
+
         img.onerror = () => {
-          console.warn(`❌ Failed to load frame ${i}`);
           loadedCount++;
 
-          // Still update progress even on error
           const percentage = Math.round((loadedCount / totalFrames) * 100);
           setLoadingProgress({
             loaded: loadedCount,
@@ -77,32 +75,27 @@ export const useFrameLoader = ({
 
           resolve();
         };
+
         img.crossOrigin = "anonymous";
         img.src = `${basePath}/${String(i).padStart(4, "0")}.webp`;
       });
+
       imagePromises.push(promise);
     }
 
-    console.log(`🔄 Loading and caching ${imagePromises.length} frames...`);
     await Promise.all(imagePromises);
 
     setLoadedImages(tempImages);
     setImagesLoaded(true);
-    console.log(`✅ ALL ${tempImages.size} FRAME IMAGES CACHED IN MEMORY!`);
 
     if (onFramesReady) {
-      console.log("📞 Calling onFramesReady callback");
       onFramesReady();
-    } else {
-      console.warn("⚠️ onFramesReady callback is missing!");
     }
   }, [firstFrame, lastFrame, onFramesReady, basePath]);
 
   useEffect(() => {
-    console.log("🖼️ useFrameLoader mounted - starting frame loading...");
-
     loadImages().catch((error) => {
-      console.error("💥 Frame loading error:", error);
+      console.error("Frame loading error:", error);
     });
   }, [loadImages]);
 

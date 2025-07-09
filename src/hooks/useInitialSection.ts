@@ -2,15 +2,10 @@ import { useState, useEffect, useCallback } from "react";
 import { ScrollManager, ScrollState } from "@/utils/scrollManager";
 
 interface UseInitialSectionReturn {
-  // Handlers
   handleVideoComplete: () => void;
   handleFramesReady: () => void;
-
-  // Display states
   showVideo: boolean;
   showFrames: boolean;
-
-  // Individual states (for debugging/logging)
   framesReady: boolean;
   videoEnded: boolean;
   showScrollSection: boolean;
@@ -20,6 +15,9 @@ interface UseInitialSectionProps {
   onScrollStateChange: (state: ScrollState) => void;
 }
 
+/**
+ * Hook managing the transition between video playback and frame-based scrolling
+ */
 export const useInitialSection = ({
   onScrollStateChange,
 }: UseInitialSectionProps): UseInitialSectionReturn => {
@@ -28,33 +26,25 @@ export const useInitialSection = ({
   const [showScrollSection, setShowScrollSection] = useState(false);
 
   const handleVideoComplete = useCallback(() => {
-    console.log("🎬 Video complete");
     setVideoEnded(true);
   }, []);
 
   const handleFramesReady = useCallback(() => {
-    console.log("🖼️ Frames ready!");
     setFramesReady(true);
   }, []);
 
-  // Complex transition logic
+  // Transition to scroll section when both video and frames are ready
   useEffect(() => {
     if (videoEnded && framesReady && !showScrollSection) {
-      console.log("🚀 Both ready - transitioning to scroll section");
-
       const timer = setTimeout(() => {
         const scrollManager = ScrollManager.getInstance();
         scrollManager.setScrollLock(false);
-        console.log("✅ Scroll unlocked!");
 
-        // Show scroll section
         setShowScrollSection(true);
-        console.log("👁️ Showing scroll section");
 
-        // Force state update
+        // Update scroll state
         const stateUpdateTimer = setTimeout(() => {
           const currentState = scrollManager.getCurrentState();
-          console.log("🔄 Forcing state update:", currentState);
           onScrollStateChange(currentState);
         }, 100);
 
@@ -65,14 +55,8 @@ export const useInitialSection = ({
     }
   }, [videoEnded, framesReady, showScrollSection, onScrollStateChange]);
 
-  // Derived states
   const showVideo = !showScrollSection;
   const showFrames = showScrollSection;
-
-  // Debug logging
-  console.log(
-    `🎯 useInitialSection State: videoEnded=${videoEnded}, framesReady=${framesReady}, showScrollSection=${showScrollSection}, showVideo=${showVideo}, showFrames=${showFrames}`
-  );
 
   return {
     handleVideoComplete,

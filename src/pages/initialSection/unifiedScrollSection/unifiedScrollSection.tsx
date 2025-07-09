@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 import styles from "./UnifiedScrollSection.module.scss";
 import { ScrollManager, ScrollState } from "@/utils/scrollManager";
 import { useFrameLoader } from "@/hooks/useFrameLoader";
@@ -22,7 +21,6 @@ const UnifiedScrollSection: React.FC<UnifiedScrollSectionProps> = ({
   >("animation");
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Use the custom frame loader hook
   const { imagesLoaded, currentCachedImage, loadingProgress } = useFrameLoader({
     firstFrame: FIRST_FRAME,
     lastFrame: LAST_FRAME,
@@ -34,35 +32,17 @@ const UnifiedScrollSection: React.FC<UnifiedScrollSectionProps> = ({
     const scrollManager = ScrollManager.getInstance();
 
     const unsubscribe = scrollManager.subscribe((state) => {
-      console.log(
-        `🎯 ScrollManager state: section=${state.currentSection}, frame=${
-          state.currentFrame
-        }, progress=${state.scrollProgress.toFixed(3)}`
-      );
-
       if (state.currentSection !== localSection) {
-        console.log(
-          `🔥 SECTION CHANGING: ${localSection} → ${state.currentSection}`
-        );
         setLocalSection(state.currentSection);
       }
 
       if (state.currentSection === "animation") {
         setCurrentFrame(state.currentFrame);
       }
-
-      if (state.currentFrame >= LAST_FRAME) {
-        console.log(
-          `🚨 Reached frame ${state.currentFrame} - section is '${state.currentSection}'`
-        );
-        if (state.currentSection === "final") {
-          console.log("✅ FINAL SECTION DETECTED - Should show Humo text!");
-        }
-      }
     });
 
     return unsubscribe;
-  }, [LAST_FRAME, localSection]);
+  }, [localSection]);
 
   const showFinalSection = localSection === "final";
 
@@ -89,7 +69,6 @@ const UnifiedScrollSection: React.FC<UnifiedScrollSectionProps> = ({
                   if (ctx) {
                     canvas.width = currentCachedImage.width;
                     canvas.height = currentCachedImage.height;
-
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
                     ctx.drawImage(currentCachedImage, 0, 0);
                   }
@@ -103,61 +82,19 @@ const UnifiedScrollSection: React.FC<UnifiedScrollSectionProps> = ({
                 backgroundColor: "#000",
               }}
             />
-          ) : // Fallback img tag method (less smooth but works)
-          imagesLoaded && currentCachedImage ? (
-            <img
-              src={currentCachedImage.src}
-              alt={`Animation frame ${currentFrame}`}
-              className={styles.frameImage}
-              style={{
-                display: "block",
-                opacity: 1,
-                transition: "none",
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-              }}
-              onLoad={() =>
-                console.log(`✅ Frame ${currentFrame} displayed from cache`)
-              }
-            />
           ) : (
-            // Enhanced loading state with progress
-            <div
-              style={{
-                backgroundColor: "#000",
-                width: "100%",
-                height: "100vh",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexDirection: "column",
-                gap: "20px",
-              }}
-            >
-              <p style={{ color: "white", fontSize: "18px" }}>
+            <div className={styles.loadingContainer}>
+              <p className={styles.loadingText}>
                 Loading frames... ({loadingProgress.loaded}/
                 {loadingProgress.total})
               </p>
-              <div
-                style={{
-                  width: "300px",
-                  height: "4px",
-                  backgroundColor: "#333",
-                  borderRadius: "2px",
-                  overflow: "hidden",
-                }}
-              >
+              <div className={styles.progressBar}>
                 <div
-                  style={{
-                    width: `${loadingProgress.percentage}%`,
-                    height: "100%",
-                    backgroundColor: "#fff",
-                    transition: "width 0.3s ease",
-                  }}
+                  className={styles.progressFill}
+                  style={{ width: `${loadingProgress.percentage}%` }}
                 />
               </div>
-              <p style={{ color: "#999", fontSize: "14px" }}>
+              <p className={styles.progressText}>
                 {loadingProgress.percentage}%
               </p>
             </div>
