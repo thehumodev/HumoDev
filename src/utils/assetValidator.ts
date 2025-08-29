@@ -12,7 +12,7 @@ export interface AssetValidationResult {
 export class AssetValidator {
   private static readonly FIRST_FRAME = 59;
   private static readonly LAST_FRAME = 120;
-  private static readonly VIDEO_PATH = "/assets/intro.webm";
+  private static readonly VIDEO_PATH = "/assets/0000-0110.webm";
 
   static async validateAssets(): Promise<AssetValidationResult> {
     const result: AssetValidationResult = {

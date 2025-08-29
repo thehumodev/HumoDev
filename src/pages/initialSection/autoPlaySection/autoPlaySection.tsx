@@ -1,55 +1,77 @@
 import React, { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import styles from "./autoPlaySection.module.scss";
-import { ScrollState } from "@/utils/scrollManager";
 
 interface AutoPlaySectionProps {
   onComplete: () => void;
-  scrollState: ScrollState;
-  videoEnded?: boolean;
 }
 
-const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({
-  onComplete,
-  videoEnded = false,
-}) => {
+const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({ onComplete }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    video.src = "/assets/intro.webm";
+    video.src = "/assets/0000-0110.webm";
 
     const handleLoadedData = () => {
+      console.log("Video loaded, attempting to play");
       setVideoLoaded(true);
-      video.play().catch((error) => {
-        console.error("Video autoplay failed:", error);
-      });
+
+      video
+        .play()
+        .then(() => {
+          console.log("Video started playing");
+          setIsPlaying(true);
+        })
+        .catch((error) => {
+          console.error("Video autoplay failed:", error);
+          // Don't call onComplete here - let user interact first
+        });
+    };
+
+    const handlePlaying = () => {
+      console.log("Video is now playing");
+      setIsPlaying(true);
     };
 
     const handleEnded = () => {
+      console.log("Video ended naturally");
+      setIsPlaying(false);
       onComplete();
     };
 
     const handleError = (e: Event) => {
       console.error("Video error:", e);
-      setTimeout(() => {
-        onComplete();
-      }, 1000);
+      // Only call onComplete if we never started playing
+      if (!isPlaying) {
+        console.log("Video failed to load/play, transitioning after delay");
+        setTimeout(() => {
+          onComplete();
+        }, 2000); // Increased delay to be sure
+      }
+    };
+
+    const handleCanPlay = () => {
+      console.log("Video can play");
     };
 
     video.addEventListener("loadeddata", handleLoadedData);
-    video.addEventListener("ended", handleEnded);
+    video.addEventListener("playing", handlePlaying);
     video.addEventListener("error", handleError);
+    video.addEventListener("ended", handleEnded);
+    video.addEventListener("canplay", handleCanPlay);
 
     return () => {
       video.removeEventListener("loadeddata", handleLoadedData);
-      video.removeEventListener("ended", handleEnded);
+      video.removeEventListener("playing", handlePlaying);
       video.removeEventListener("error", handleError);
+      video.addEventListener("ended", handleEnded);
+      video.removeEventListener("canplay", handleCanPlay);
     };
-  }, [onComplete]);
+  }, [onComplete, isPlaying]);
 
   return (
     <div className={styles.container}>
@@ -68,27 +90,9 @@ const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({
           poster=""
           onContextMenu={(e) => e.preventDefault()}
         >
-          <source src="/assets/intro.webm" type="video/webm" />
+          <source src="/assets/0000-0110.webm" type="video/webm" />
           Your browser does not support the video tag.
         </video>
-
-        {videoEnded && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className={styles.scrollHint}
-          >
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className={styles.scrollIcon}
-            >
-              ↓
-            </motion.div>
-            <p className={styles.scrollText}>Scroll to continue</p>
-          </motion.div>
-        )}
       </div>
     </div>
   );

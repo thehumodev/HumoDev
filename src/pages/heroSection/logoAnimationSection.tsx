@@ -10,7 +10,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  logoSize = 260,
+  logoSize = 290,
   logoClassName = "",
   transitionDuration = 2.0,
   onAnimationComplete,
@@ -38,7 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         // Calculate final position (100px left of center)
         const screenWidth = window.innerWidth;
         const centerX = screenWidth / 2;
-        const finalX = centerX - 125; // 100px left of center
+        const finalX = centerX - 125; // 125px left of center
 
         // Animate container position and image size simultaneously
         await Promise.all([
