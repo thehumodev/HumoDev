@@ -10,20 +10,22 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  logoSize = 290,
+  logoSize = 295,
   logoClassName = "",
-  transitionDuration = 2.0,
+  transitionDuration = 1,
   onAnimationComplete,
 }) => {
   const backgroundControls = useAnimationControls();
-  const logoContainerControls = useAnimationControls();
-  const logoImageControls = useAnimationControls();
-  const navbarControls = useAnimationControls();
+  const logoControls = useAnimationControls();
+  const isFirstLoad = sessionStorage.getItem("videoPlayed") !== "true";
 
   useEffect(() => {
     const runAnimationSequence = async () => {
       try {
-        // Phase 1: Background transition (blue to black)
+        // Wait a moment, then start the sequence
+        await new Promise((resolve) => setTimeout(resolve, 250));
+
+        // Step 1: Fade background to black
         await backgroundControls.start({
           backgroundColor: "#000000",
           transition: {
@@ -32,45 +34,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           },
         });
 
-        // Phase 2: Wait 0.5 seconds, then move logo to corner
-        await new Promise((resolve) => setTimeout(resolve, 500));
+        // Step 2: Wait (longer if first load)
+        await new Promise((resolve) =>
+          setTimeout(resolve, isFirstLoad ? 1500 : 250)
+        );
 
-        // Calculate final position (100px left of center)
-        const screenWidth = window.innerWidth;
-        const centerX = screenWidth / 2;
-        const finalX = centerX - 125; // 125px left of center
-
-        // Animate container position and image size simultaneously
-        await Promise.all([
-          logoContainerControls.start({
-            x: finalX - centerX, // Relative to current center position
-            y: 24 - window.innerHeight / 2, // 48px from top (relative to center)
-            transition: {
-              duration: 1.0,
-              ease: "easeInOut",
-            },
-          }),
-          logoImageControls.start({
-            width: 70,
-            height: 70,
-            transition: {
-              duration: 1.0,
-              ease: "easeInOut",
-            },
-          }),
-        ]);
-
-        // Phase 3: Show navbar while keeping logo in position
-        await navbarControls.start({
-          opacity: 1,
-          y: 0,
+        // Step 3: Fade logo to black over 0.75 seconds
+        await logoControls.start({
+          opacity: 0,
           transition: {
-            duration: 0.5,
-            ease: "easeOut",
+            duration: 0.75,
+            ease: "easeInOut",
           },
         });
 
-        // Animation sequence complete
+        // Mark video as played once logo animation completes
+        sessionStorage.setItem("videoPlayed", "true");
+        console.log('comekot')
+
         if (onAnimationComplete) {
           onAnimationComplete();
         }
@@ -82,63 +63,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     runAnimationSequence();
   }, [
     backgroundControls,
-    logoContainerControls,
-    logoImageControls,
-    navbarControls,
+    logoControls,
     transitionDuration,
     onAnimationComplete,
+    isFirstLoad,
   ]);
 
   return (
     <motion.div
-      initial={{ backgroundColor: "#0000FF" }}
+      initial={{ backgroundColor: isFirstLoad ? "#160FFD" : "black" }}
       animate={backgroundControls}
       className={styles.container}
     >
       <motion.div
         className={styles.logoContainer}
-        initial={{
-          x: 0,
-          y: 0,
-          opacity: 1,
-        }}
-        animate={logoContainerControls}
+        initial={{ opacity: 1 }}
+        animate={logoControls}
       >
-        <motion.img
-          initial={{
-            width: typeof logoSize === "number" ? logoSize : 260,
-            height: typeof logoSize === "number" ? logoSize : 260,
-          }}
-          animate={logoImageControls}
+        <img
           src="/assets/icons/HumoLogo.svg"
           alt="Humo Logo"
           className={`${styles.logo} ${logoClassName}`}
           style={{
-            marginTop: 26,
+            width: typeof logoSize === "number" ? logoSize - 6 : 260,
+            height: typeof logoSize === "number" ? logoSize : 260,
+            marginTop: 38,
           }}
         />
-      </motion.div>
-
-      {/* Centered Navbar (without logo) */}
-      <motion.div
-        className={styles.navbar}
-        initial={{
-          opacity: 0,
-          y: 0,
-        }}
-        animate={navbarControls}
-      >
-        <div className={styles.navCenter}>
-          <span className={styles.navItem}>PROJECTS</span>
-        </div>
-
-        <motion.button
-          className={styles.contactButton}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          CONTACT
-        </motion.button>
       </motion.div>
     </motion.div>
   );

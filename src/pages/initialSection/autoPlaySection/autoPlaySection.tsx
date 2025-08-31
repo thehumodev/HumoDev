@@ -8,86 +8,53 @@ interface AutoPlaySectionProps {
 const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({ onComplete }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    video.src = "/assets/0000-0110.webm";
+    // Force reload the video source on mount
+    video.load();
 
     const handleLoadedData = () => {
-      console.log("Video loaded, attempting to play");
+      console.log("Video loaded successfully");
       setVideoLoaded(true);
-
-      video
-        .play()
-        .then(() => {
-          console.log("Video started playing");
-          setIsPlaying(true);
-        })
-        .catch((error) => {
-          console.error("Video autoplay failed:", error);
-          // Don't call onComplete here - let user interact first
-        });
-    };
-
-    const handlePlaying = () => {
-      console.log("Video is now playing");
-      setIsPlaying(true);
+      video.play()
+        .then(() => console.log("Video started playing"))
+        .catch((err) => console.error("Play failed:", err));
     };
 
     const handleEnded = () => {
-      console.log("Video ended naturally");
-      setIsPlaying(false);
+      console.log("Video ended");
       onComplete();
     };
 
-    const handleError = (e: Event) => {
+    const handleError = (e: any) => {
       console.error("Video error:", e);
-      // Only call onComplete if we never started playing
-      if (!isPlaying) {
-        console.log("Video failed to load/play, transitioning after delay");
-        setTimeout(() => {
-          onComplete();
-        }, 2000); // Increased delay to be sure
-      }
-    };
-
-    const handleCanPlay = () => {
-      console.log("Video can play");
     };
 
     video.addEventListener("loadeddata", handleLoadedData);
-    video.addEventListener("playing", handlePlaying);
-    video.addEventListener("error", handleError);
     video.addEventListener("ended", handleEnded);
-    video.addEventListener("canplay", handleCanPlay);
+    video.addEventListener("error", handleError);
 
     return () => {
       video.removeEventListener("loadeddata", handleLoadedData);
-      video.removeEventListener("playing", handlePlaying);
+      video.removeEventListener("ended", handleEnded);
       video.removeEventListener("error", handleError);
-      video.addEventListener("ended", handleEnded);
-      video.removeEventListener("canplay", handleCanPlay);
     };
-  }, [onComplete, isPlaying]);
+  }, [onComplete]);
 
   return (
     <div className={styles.container}>
       <div className={styles.background} />
-
       <div className={styles.videoContainer}>
         <video
           ref={videoRef}
           className={`${styles.video} ${videoLoaded ? styles.videoLoaded : ""}`}
           muted
           playsInline
-          preload="auto"
-          disablePictureInPicture={true}
-          controlsList="nodownload nofullscreen noremoteplaybook"
+          preload="metadata"
           controls={false}
-          poster=""
           onContextMenu={(e) => e.preventDefault()}
         >
           <source src="/assets/0000-0110.webm" type="video/webm" />
