@@ -8,6 +8,14 @@
 }
 
 @font-face {
+  font-family: 'Awesome Serif Light Tall';
+  src: url('../../public/fonts/AwesomeSerif/Regular/Regular/AwesomeSerif-LightTall.otf') format('opentype');
+  font-weight: 300; 
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Awesome Serif VAR';
   src: url('/fonts/AwesomeSerif/Variable/Awesome Serif Italic VAR-VF.ttf') format('truetype');
   font-weight: 400 700;

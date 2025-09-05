@@ -108,6 +108,7 @@ $breakpoint-2xl: 1536px;
 
 // Typography - Font Families
 $ff-heading: 'Awesome Serif VAR', serif;
+$ff-heading-primary: 'Awesome Serif Light Tall', serif;
 $ff-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 $ff-mono: 'SplineSansMono', 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
 
@@ -229,7 +230,7 @@ $scroll-offset: 80px; // For fixed header offset
 // Heading Mixins
 @mixin heading-primary-xl {
   @include base-typography;
-  font-family: $ff-heading;
+  font-family: $ff-heading-primary;
   font-size: $font-size-heading-primary-xl;
   line-height: $lh-heading-primary-xl;
   font-weight: $fw-regular;
@@ -259,7 +260,7 @@ $scroll-offset: 80px; // For fixed header offset
 
 @mixin heading-primary-lg {
   @include base-typography;
-  font-family: $ff-heading;
+  font-family: $ff-heading-primary;
   font-size: $font-size-heading-primary-lg;
   line-height: $lh-heading-primary-lg;
   font-weight: $fw-regular;
