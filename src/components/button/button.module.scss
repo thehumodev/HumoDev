@@ -46,7 +46,7 @@
 // Size variants
 .md {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   padding: 10px 24px;
   border-radius: 8px;
@@ -66,7 +66,7 @@
 .primary {
   background-color: $accent-brand-400; // #160FFD
   color: $accent-brand-100; // #E7E7FE
-  font-weight: 700;
+  font-weight: 600;
     border: 2px solid $accent-brand-400;
   
   &:hover:not(:disabled):not(.disabled):not(.loading) {
@@ -103,7 +103,7 @@
   background-color: transparent;
   color: $neutral-100;
   border: 2px solid $neutral-100;
-  font-weight: 700;
+  font-weight: 600;
   
   &.md {
     padding: 9px 23px;
@@ -144,7 +144,7 @@
 .tertiary {
   background-color: transparent;
   color: $accent-success-400; // #ACACAC
-  font-weight: 700;
+  font-weight: 600;
   padding: 0;
   transition: $transition-fast;
   border-radius: 0;
@@ -260,7 +260,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   gap: 4px;
   
   .loading & {

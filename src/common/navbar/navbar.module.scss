@@ -1,0 +1,26 @@
+@import '../../styles/variables.scss';
+
+.mainContainer {
+    justify-content: space-between;
+    width: 100%;
+    height: 80px;
+    background-color: $neutral-800;
+    border-bottom: 1px solid $neutral-700
+}
+
+.container {
+    @include flex-center;
+    justify-content: space-between;
+    width: 50%;
+    margin: auto;
+}
+
+.linkContainer {
+    @include flex-center;
+    flex-direction: row;
+    gap: 42px;
+
+    & > * {
+        color: $neutral-500;
+    }
+}

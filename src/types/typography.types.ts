@@ -15,7 +15,7 @@ export type BodySize = "lg" | "md" | "sm" | "xs";
 export type BodyWeight = "regular" | "medium" | "semibold" | "bold";
 
 export type MonoVariant = "medium" | "bold";
-export type MonoSize = "md" | "sm";
+export type MonoSize = "lg" | "md" | "sm";
 
 // Discriminated union types for proper TypeScript enforcement
 export type HeadingProps = TypographyBaseProps & {

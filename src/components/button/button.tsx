@@ -9,13 +9,6 @@ const LoadingSpinner: React.FC<{ size: 'md' | 'sm' }> = ({ size }) => (
   </div>
 );
 
-// Arrow Icon Component for link buttons
-const ArrowIcon: React.FC<{ size: 'md' | 'sm' }> = ({ size }) => (
-  <span className={`${styles.arrowIcon} ${styles[size]}`}>
-    →
-  </span>
-);
-
 export const Button: React.FC<ButtonProps> = (props) => {
   const { 
     children, 

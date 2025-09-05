@@ -157,6 +157,7 @@ $font-size-body-secondary-xs: 12px;
 $lh-body-secondary-xs: 1.40;
 
 // Typography - UI & Meta Sizes (SplineSansMono)
+$font-size-mono-lg: 16px;
 $font-size-mono-md: 14px;
 $lh-mono-md: 1.30;
 $ls-mono-md: -0.02em;
@@ -461,6 +462,16 @@ $scroll-offset: 80px; // For fixed header offset
   color: $text-primary;
 }
 
+@mixin mono-medium-lg {
+  @include base-typography;
+  font-family: $ff-mono;
+  font-size: $font-size-mono-lg;
+  line-height: $lh-mono-md;
+  letter-spacing: $ls-mono-md;
+  font-weight: $fw-medium;
+  font-style: normal;
+  color: $text-primary;
+}
 @mixin mono-medium-md {
   @include base-typography;
   font-family: $ff-mono;

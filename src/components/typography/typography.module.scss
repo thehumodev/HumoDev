@@ -204,6 +204,10 @@
 }
 
 // Mono Classes - Medium
+.monoMediumLg {
+  @include mono-medium-lg;
+}
+
 .monoMediumMd {
   @include mono-medium-md;
 }
