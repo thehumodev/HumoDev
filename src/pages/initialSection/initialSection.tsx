@@ -1,9 +1,15 @@
-import AutoPlaySection from "./autoPlaySection/autoPlaySection";
-import { HeroSection } from "@/pages/heroSection/logoAnimationSection";
-import { useInitialSection } from "@/hooks/useInitialSection";
+import { Dispatch, SetStateAction } from "react";
+import { useInitialSection } from "@/hooks";
+import { LogoAnimation } from "./logoAnimation";
+import { AutoPlaySection } from "./autoPlaySection";
 
-function InitialSection() {
-  const { showVideo, showHero, handleVideoComplete } = useInitialSection();
+interface Props {
+  setShowMainPage: Dispatch<SetStateAction<boolean>>;
+}
+
+export function InitialSection(props: Props) {
+  const { setShowMainPage } = props;
+  const { showVideo, showLogoAnimation, handleVideoComplete } = useInitialSection();
 
   return (
     <>
@@ -19,7 +25,7 @@ function InitialSection() {
         </div>
       )}
 
-      {showHero && (
+      {showLogoAnimation && (
         <div
           style={{
             position: "fixed",
@@ -27,11 +33,10 @@ function InitialSection() {
             zIndex: 30,
           }}
         >
-          <HeroSection />
+          <LogoAnimation setShowMainPage={setShowMainPage}/>
         </div>
       )}
     </>
   );
 }
 
-export default InitialSection;

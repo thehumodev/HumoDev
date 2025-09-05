@@ -5,7 +5,7 @@ interface AutoPlaySectionProps {
   onComplete: () => void;
 }
 
-const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({ onComplete }) => {
+export const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({ onComplete }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
 
@@ -64,5 +64,3 @@ const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({ onComplete }) => {
     </div>
   );
 };
-
-export default AutoPlaySection;

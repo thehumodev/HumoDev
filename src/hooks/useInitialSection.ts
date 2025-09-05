@@ -3,7 +3,7 @@ import { useState, useCallback, useEffect } from "react";
 interface UseInitialSectionReturn {
   handleVideoComplete: () => void;
   showVideo: boolean;
-  showHero: boolean;
+  showLogoAnimation: boolean;
 }
 
 /**
@@ -31,11 +31,11 @@ export const useInitialSection = (): UseInitialSectionReturn => {
   }, []);
 
   const showVideo = !videoEnded && !videoAlreadyPlayed;
-  const showHero = videoEnded || videoAlreadyPlayed;
+  const showLogoAnimation = videoEnded || videoAlreadyPlayed;
 
   return {
     handleVideoComplete,
     showVideo,
-    showHero,
+    showLogoAnimation,
   };
 };
