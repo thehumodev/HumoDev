@@ -1,12 +1,11 @@
 import { ReactNode } from "react";
 
-// Base props
 export interface TypographyBaseProps {
   children: ReactNode;
   className?: string;
+  onClick?: () => void;
 }
 
-// Individual type definitions
 export type HeadingVariant = "primary" | "secondary" | "italic";
 export type HeadingSize = "xl" | "lg" | "md" | "sm";
 
@@ -17,7 +16,6 @@ export type BodyWeight = "regular" | "medium" | "semibold" | "bold";
 export type MonoVariant = "medium" | "bold";
 export type MonoSize = "lg" | "md" | "sm";
 
-// Discriminated union types for proper TypeScript enforcement
 export type HeadingProps = TypographyBaseProps & {
   type: "heading";
   variant: HeadingVariant;

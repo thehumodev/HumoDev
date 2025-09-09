@@ -224,3 +224,23 @@
 .monoBoldSm {
   @include mono-bold-sm;
 }
+
+.clickable {
+  cursor: pointer;
+  transition: opacity 0.2s ease-in-out;
+  user-select: none; 
+  
+  &:hover {
+    opacity: 0.8;
+  }
+  
+  &:active {
+    opacity: 0.6;
+  }
+  
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}

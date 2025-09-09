@@ -16,7 +16,7 @@ export function Navbar() {
           }}
         />
         <div className={classes.linkContainer}>
-          <Typography size="lg" type="mono" variant="medium">
+          <Typography size="lg" type="mono" variant="medium" onClick={() => console.log('Clicked ABOUT')}>
             ABOUT
           </Typography>
           <Typography size="lg" type="mono" variant="medium">

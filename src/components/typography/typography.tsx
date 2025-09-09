@@ -8,7 +8,7 @@ import {
 } from "@/types";
 
 export const Typography: React.FC<TypographyProps> = (props) => {
-  const { children, className = "" } = props;
+  const { children, className = "", onClick } = props;
 
   const getTypographyClass = (): string => {
     if (isHeadingType(props)) {
@@ -31,7 +31,7 @@ export const Typography: React.FC<TypographyProps> = (props) => {
     const key = `heading${capitalize(variant)}${capitalize(size)}`;
     return styles[key] || styles.headingPrimaryMd;
   };
-  
+
   const getBodyClass = (
     variant: string,
     size: string,
@@ -53,7 +53,28 @@ export const Typography: React.FC<TypographyProps> = (props) => {
   };
 
   const typographyClass = getTypographyClass();
-  const combinedClassName = `${typographyClass} ${className}`.trim();
+  const clickableClass = onClick ? styles.clickable : "";
+  const combinedClassName =
+    `${typographyClass} ${clickableClass} ${className}`.trim();
 
-  return <div className={combinedClassName}>{children}</div>;
+  return (
+    <div
+      className={combinedClassName}
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+    >
+      {children}
+    </div>
+  );
 };
