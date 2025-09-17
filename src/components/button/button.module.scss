@@ -16,13 +16,13 @@
   justify-content: center;
   gap: 8px;
   position: relative;
-  
+
   // Focus state for accessibility
   &:focus-visible {
     outline: 2px solid $accent-brand-100;
     outline-offset: 2px;
   }
-  
+
   // Disabled state
   &:disabled,
   &.disabled {
@@ -30,12 +30,12 @@
     transform: none !important;
     box-shadow: none !important;
   }
-  
+
   // Loading state
   &.loading {
     color: transparent;
     cursor: default;
-    
+
     &:hover {
       transform: none;
       box-shadow: none;
@@ -67,15 +67,23 @@
   background-color: $accent-brand-400; // #160FFD
   color: $accent-brand-100; // #E7E7FE
   font-weight: 600;
-    border: 2px solid $accent-brand-400;
-  
+  border: 2px solid $accent-brand-400;
+
+  &.md {
+    padding: 9px 23px;
+  }
+
+  &.sm {
+    padding: 7px 19px;
+  }
+
   &:hover:not(:disabled):not(.disabled):not(.loading) {
     background-color: $accent-brand-300; // #5B57FD
     border: 2px solid $accent-brand-300;
     color: $text-primary; // #FFFFFF
     box-shadow: 0 4px 12px rgba(22, 15, 253, 0.25);
   }
-  
+
   &:active:not(:disabled):not(.disabled):not(.loading) {
     background-color: $accent-brand-200; // #D0CFFE
     color: $accent-brand-400; // #160FFD
@@ -85,11 +93,11 @@
     outline: none;
   }
 
-   &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+  &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
     border: 2px solid $neutral-100;
     outline: none;
   }
-  
+
   &:disabled,
   &.disabled {
     background-color: $neutral-600; // #464646
@@ -98,26 +106,69 @@
   }
 }
 
-// Secondary Button (Outline)
+// Secondary Button
 .secondary {
+  background-color: $neutral-700;
+  color: $neutral-100;
+  font-weight: 600;
+  border: 2px solid $neutral-700;
+
+  &.md {
+    padding: 9px 23px;
+  }
+
+  &.sm {
+    padding: 7px 19px;
+  }
+
+  &:hover:not(:disabled):not(.disabled):not(.loading) {
+    background-color: $neutral-600;
+    box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
+  }
+
+  &:active:not(:disabled):not(.disabled):not(.loading) {
+    background-color: $neutral-700;
+    color: $neutral-500;
+    border-color: $accent-brand-200;
+    box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
+    outline: none;
+  }
+
+  &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+    background-color: $neutral-700;
+    color: $neutral-100;
+    border: 2px solid $neutral-500;
+    outline: none;
+  }
+
+  &:disabled,
+  &.disabled {
+    background-color: $neutral-700;
+    color: $neutral-600;
+    border-color: $neutral-300;
+  }
+}
+
+// Tertiary/Outlined Buttons
+.tertiary {
   background-color: transparent;
   color: $neutral-100;
   border: 2px solid $neutral-100;
   font-weight: 600;
-  
+
   &.md {
     padding: 9px 23px;
   }
-  
+
   &.sm {
     padding: 7px 19px;
   }
-  
+
   &:hover:not(:disabled):not(.disabled):not(.loading) {
     background-color: $neutral-700; // #D0CFFE
     box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
   }
-  
+
   &:active:not(:disabled):not(.disabled):not(.loading) {
     background-color: $neutral-700; // #5B57FD
     color: $accent-brand-200; // #FFFFFF
@@ -126,12 +177,11 @@
     outline: none;
   }
 
-
   &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
     border: 2px solid $neutral-500;
     outline: none;
   }
-  
+
   &:disabled,
   &.disabled {
     background-color: transparent;
@@ -140,17 +190,16 @@
   }
 }
 
-// Tertiary Button (Ghost)
-.tertiary {
+// Ghost Button (link)
+.ghost {
   background-color: transparent;
   color: $accent-success-400; // #ACACAC
   font-weight: 600;
   padding: 0;
   transition: $transition-fast;
   border-radius: 0;
-    border: 2px solid transparent;
+  border: 2px solid transparent;
 
-  
   // Add animated underline setup
   background-image: linear-gradient(currentColor, currentColor);
   background-position: left calc(100% - 8px);
@@ -158,22 +207,20 @@
   background-size: 0 0px;
   text-decoration: none;
 
-  
   &:hover:not(:disabled):not(.disabled):not(.loading) {
     background-size: 80% 1px; // Animate the underline
     transition: $transition-fast;
   }
-  
+
   &:active:not(:disabled):not(.disabled):not(.loading) {
     color: $accent-success-300; // #FFFFFF
   }
 
-    &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+  &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
     outline: none;
     color: $accent-success-500;
   }
-  
-  
+
   &:disabled,
   &.disabled {
     background-color: transparent;
@@ -182,18 +229,40 @@
   }
 }
 
+// Pop-up Button (like secondary but with subtle effects)
+.pop-up {
+  background-color: $neutral-700;
+  color: $neutral-100;
+  font-weight: 600;
+
+  &.md {
+    padding: 7px 19px;
+    border-radius: 29px;
+  }
+
+  &.sm {
+    padding: 5px 13px;
+    border-radius: 82px;
+  }
+
+  &:hover:not(:disabled):not(.disabled):not(.loading) {
+    background-color: $neutral-500;
+    color: $neutral-800;
+    box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
+  }
+}
 // Loading spinner
 .loadingSpinner {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  
+
   &.md {
     width: 20px;
     height: 20px;
   }
-  
+
   &.sm {
     width: 16px;
     height: 16px;
@@ -230,15 +299,22 @@
     height: 16px;
     font-size: 18px;
   }
-  
+
   &.sm {
     width: 14px;
     height: 14px;
     font-size: 10px;
   }
-  
+
   // Arrow animation on hover for link buttons
   .button:hover &:not(.loading) {
+    transform: translateX(2px);
+  }
+}
+
+// Arrow animation on hover for link buttons
+.button:hover {
+  &:not(.loading) {
     transform: translateX(2px);
   }
 }
@@ -248,7 +324,7 @@
   // Ensure proper spacing for arrow
   &.hasArrow {
     padding-right: 0px;
-    
+
     &.sm {
       padding-right: 4px;
     }
@@ -262,7 +338,7 @@
   justify-content: center;
   font-weight: 600 !important;
   gap: 4px;
-  
+
   .loading & {
     opacity: 0;
   }

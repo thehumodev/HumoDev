@@ -1,7 +1,7 @@
 import { ReactNode, ButtonHTMLAttributes, AnchorHTMLAttributes } from 'react';
 
 // Button variants and sizes from HUMO manual
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary'| 'ghost'|'pop-up';
 export type ButtonSize = 'md' | 'sm';
 
 // Base props shared by all button types

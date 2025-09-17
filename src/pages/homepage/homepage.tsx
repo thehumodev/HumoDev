@@ -4,7 +4,9 @@ export function HomePage() {
   return (
     <div>
       <Navbar />
-      <div>EE QW WSZ FIW</div>
+      <div>
+        Hi baby who's your daddy?
+      </div>
     </div>
   );
 }
