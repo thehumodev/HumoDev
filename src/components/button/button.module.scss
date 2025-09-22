@@ -312,13 +312,6 @@
   }
 }
 
-// Arrow animation on hover for link buttons
-.button:hover {
-  &:not(.loading) {
-    transform: translateX(2px);
-  }
-}
-
 // Link button specific styles
 .linkButton {
   // Ensure proper spacing for arrow
