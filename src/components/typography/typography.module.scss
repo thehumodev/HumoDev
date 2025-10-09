@@ -52,6 +52,14 @@
 }
 
 // Body Classes - Primary Regular
+.bodyPrimaryRegularXxl {
+  @include body-primary-regular-xxl;
+}
+
+.bodyPrimaryRegularXl {
+  @include body-primary-regular-xl;
+}
+
 .bodyPrimaryRegularLg {
   @include body-primary-regular-lg;
 }
@@ -69,12 +77,20 @@
 }
 
 // Body Classes - Primary Medium
+.bodyPrimaryMediumXxl {
+  @include body-primary-medium-xxl;
+}
+
+.bodyPrimaryMediumXl {
+  @include body-primary-medium-xl;
+}
+
 .bodyPrimaryMediumLg {
   @include body-primary-medium-lg;
 }
 
 .bodyPrimaryMediumMd {
-  @include body-primary-regular-md; // No medium variant for MD, use regular
+  @include body-primary-regular-md;
   font-weight: $fw-medium;
 }
 
@@ -89,6 +105,14 @@
 }
 
 // Body Classes - Primary Semibold
+.bodyPrimarySemiboldXxl {
+  @include body-primary-semibold-xxl;
+}
+
+.bodyPrimarySemiboldXl {
+  @include body-primary-semibold-xl;
+}
+
 .bodyPrimarySemiboldLg {
   @include body-primary-semibold-lg;
 }
@@ -109,6 +133,14 @@
 }
 
 // Body Classes - Primary Bold
+.bodyPrimaryBoldXxl {
+  @include body-primary-bold-xxl;
+}
+
+.bodyPrimaryBoldXl {
+  @include body-primary-bold-xl;
+}
+
 .bodyPrimaryBoldLg {
   @include body-primary-bold-lg;
 }
@@ -126,12 +158,24 @@
 }
 
 // Body Classes - Secondary Regular
+.bodySecondaryRegularXxl {
+  @include body-primary-regular-xxl;
+  color: $text-primary;
+}
+
+.bodySecondaryRegularXl {
+  @include body-primary-regular-xl;
+  color: $text-primary;
+}
+
 .bodySecondaryRegularLg {
   @include body-primary-regular-lg;
+  color: $text-primary;
 }
 
 .bodySecondaryRegularMd {
   @include body-primary-regular-md;
+  color: $text-primary;
 }
 
 .bodySecondaryRegularSm {
@@ -143,14 +187,28 @@
 }
 
 // Body Classes - Secondary Medium
+.bodySecondaryMediumXxl {
+  @include body-primary-regular-xxl;
+  font-weight: $fw-medium;
+  color: $text-primary;
+}
+
+.bodySecondaryMediumXl {
+  @include body-primary-regular-xl;
+  font-weight: $fw-medium;
+  color: $text-primary;
+}
+
 .bodySecondaryMediumLg {
   @include body-primary-regular-lg;
   font-weight: $fw-medium;
+  color: $text-primary;
 }
 
 .bodySecondaryMediumMd {
   @include body-primary-regular-md;
   font-weight: $fw-medium;
+  color: $text-primary;
 }
 
 .bodySecondaryMediumSm {
@@ -164,14 +222,28 @@
 }
 
 // Body Classes - Secondary Semibold
+.bodySecondarySemiboldXxl {
+  @include body-primary-regular-xxl;
+  font-weight: $fw-semibold;
+  color: $text-primary;
+}
+
+.bodySecondarySemiboldXl {
+  @include body-primary-regular-xl;
+  font-weight: $fw-semibold;
+  color: $text-primary;
+}
+
 .bodySecondarySemiboldLg {
   @include body-primary-regular-lg;
   font-weight: $fw-semibold;
+  color: $text-primary;
 }
 
 .bodySecondarySemiboldMd {
   @include body-primary-regular-md;
   font-weight: $fw-semibold;
+  color: $text-primary;
 }
 
 .bodySecondarySemiboldSm {
@@ -185,14 +257,28 @@
 }
 
 // Body Classes - Secondary Bold
+.bodySecondaryBoldXxl {
+  @include body-primary-regular-xxl;
+  font-weight: $fw-bold;
+  color: $text-primary;
+}
+
+.bodySecondaryBoldXl {
+  @include body-primary-regular-xl;
+  font-weight: $fw-bold;
+  color: $text-primary;
+}
+
 .bodySecondaryBoldLg {
   @include body-primary-regular-lg;
   font-weight: $fw-bold;
+  color: $text-primary;
 }
 
 .bodySecondaryBoldMd {
   @include body-primary-regular-md;
   font-weight: $fw-bold;
+  color: $text-primary;
 }
 
 .bodySecondaryBoldSm {
@@ -228,16 +314,16 @@
 .clickable {
   cursor: pointer;
   transition: opacity 0.2s ease-in-out;
-  user-select: none; 
-  
+  user-select: none;
+
   &:hover {
     opacity: 0.8;
   }
-  
+
   &:active {
     opacity: 0.6;
   }
-  
+
   &:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;

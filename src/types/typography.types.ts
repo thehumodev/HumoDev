@@ -10,7 +10,7 @@ export type HeadingVariant = "primary" | "secondary" | "italic";
 export type HeadingSize = "xl" | "lg" | "md" | "sm";
 
 export type BodyVariant = "primary" | "secondary";
-export type BodySize = "lg" | "md" | "sm" | "xs";
+export type BodySize = "xxl" | "xl" | "lg" | "md" | "sm" | "xs";
 export type BodyWeight = "regular" | "medium" | "semibold" | "bold";
 
 export type MonoVariant = "medium" | "bold";

@@ -1,4 +1,4 @@
-// HUMO Color System v2.1
+// HUMO Color System v2.1 - Updated with Large Body Text Sizes
 
 // Neutrals
 $neutral-100: #FFFFFF;
@@ -97,7 +97,7 @@ $transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 $transition-bounce: 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
 // Gradients
-$bg-gradient-radial: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+$bg-gradient-radial: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
 
 // Breakpoints
 $breakpoint-sm: 640px;
@@ -144,6 +144,12 @@ $font-size-heading-secondary-sm: 24px;
 $lh-heading-secondary-sm: 1.10;
 
 // Typography - Body Text Sizes (Poppins)
+$font-size-body-primary-xxl: 72px;
+$lh-body-primary-xxl: 1.10;
+
+$font-size-body-primary-xl: 48px;
+$lh-body-primary-xl: 1.15;
+
 $font-size-body-primary-lg: 18px;
 $lh-body-primary-lg: 1.60;
 
@@ -199,12 +205,12 @@ $scroll-offset: 80px; // For fixed header offset
   font-weight: $fw-medium;
   cursor: pointer;
   transition: all 0.2s ease;
-  
+
   &:hover {
     opacity: 0.9;
     transform: translateY(-1px);
   }
-  
+
   &:active {
     transform: translateY(0);
   }
@@ -349,7 +355,90 @@ $scroll-offset: 80px; // For fixed header offset
   color: $text-primary;
 }
 
-// Body Text Mixins
+// Body Text Mixins - XXL (72px)
+@mixin body-primary-bold-xxl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xxl;
+  line-height: $lh-body-primary-xxl;
+  font-weight: $fw-bold;
+  font-style: normal;
+  color: $text-primary;
+}
+
+@mixin body-primary-semibold-xxl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xxl;
+  line-height: $lh-body-primary-xxl;
+  font-weight: $fw-semibold;
+  font-style: normal;
+  color: $text-primary;
+}
+
+@mixin body-primary-medium-xxl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xxl;
+  line-height: $lh-body-primary-xxl;
+  font-weight: $fw-medium;
+  font-style: normal;
+  color: $text-primary;
+  letter-spacing: -4px;
+}
+
+@mixin body-primary-regular-xxl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xxl;
+  line-height: $lh-body-primary-xxl;
+  font-weight: $fw-regular;
+  font-style: normal;
+  color: $text-primary;
+}
+
+// Body Text Mixins - XL (48px)
+@mixin body-primary-bold-xl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xl;
+  line-height: $lh-body-primary-xl;
+  font-weight: $fw-bold;
+  font-style: normal;
+  color: $text-primary;
+}
+
+@mixin body-primary-semibold-xl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xl;
+  line-height: $lh-body-primary-xl;
+  font-weight: $fw-semibold;
+  font-style: normal;
+  color: $text-primary;
+}
+
+@mixin body-primary-medium-xl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xl;
+  line-height: $lh-body-primary-xl;
+  font-weight: $fw-medium;
+  font-style: normal;
+  color: $text-primary;
+}
+
+@mixin body-primary-regular-xl {
+  @include base-typography;
+  font-family: $ff-body;
+  font-size: $font-size-body-primary-xl;
+  line-height: $lh-body-primary-xl;
+  font-weight: $fw-regular;
+  font-style: normal;
+  color: $text-primary;
+}
+
+// Body Text Mixins - LG (18px)
 @mixin body-primary-bold-lg {
   @include base-typography;
   font-family: $ff-body;
@@ -472,6 +561,7 @@ $scroll-offset: 80px; // For fixed header offset
   font-style: normal;
   color: $text-primary;
 }
+
 @mixin mono-medium-md {
   @include base-typography;
   font-family: $ff-mono;
@@ -544,9 +634,12 @@ $scroll-offset: 80px; // For fixed header offset
 }
 
 @keyframes pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.5;
   }
@@ -556,6 +649,7 @@ $scroll-offset: 80px; // For fixed header offset
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -566,6 +660,7 @@ $scroll-offset: 80px; // For fixed header offset
     transform: translateY(20px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -573,9 +668,12 @@ $scroll-offset: 80px; // For fixed header offset
 }
 
 @keyframes bounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -586,6 +684,7 @@ $scroll-offset: 80px; // For fixed header offset
     transform: translateY(20px);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -597,6 +696,7 @@ $scroll-offset: 80px; // For fixed header offset
     opacity: 0;
     transform: translateY(30px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

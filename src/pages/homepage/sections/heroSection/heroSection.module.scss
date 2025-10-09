@@ -1,0 +1,26 @@
+@import '../../../../styles/variables.scss';
+
+.mainContainer {
+    margin-top: 94px
+}
+
+.textContainer{
+    @include flex-center;
+    gap: 20px;
+    // make gradient from red to blue for text color
+    background: linear-gradient(90deg, white, rgb(171, 171, 171), rgb(37, 37, 37));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.mainText{
+    @include body-primary-medium-xxl;
+    color: inherit;
+}
+
+.secondaryText {
+    @include heading-italic-xl;
+    color: inherit;
+    margin-bottom: 12px;
+}
