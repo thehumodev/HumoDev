@@ -244,11 +244,10 @@
     padding: 5px 13px;
     border-radius: 82px;
   }
-
-  &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $neutral-500;
-    color: $neutral-800;
-    box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
+ 
+  &:focus:not(:disabled):not(.disabled):not(.loading) {
+    border:none;
+    outline: none;
   }
 }
 // Loading spinner

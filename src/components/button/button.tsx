@@ -38,7 +38,7 @@ export const Button: React.FC<ButtonProps> = (props) => {
       {loading && <LoadingSpinner size={size} />}
       <span className={styles.content}>
         {children}
-        {isLinkButton(props) && !loading && <span className={`${styles.arrowIcon} ${styles[size]}`}>{">"}</span>}
+        {(isLinkButton(props)|| variant==="pop-up" )&& !loading && <span className={`${styles.arrowIcon} ${styles[size]}`}>{">"}</span>}
       </span>
     </>
   );
