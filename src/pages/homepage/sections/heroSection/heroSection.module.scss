@@ -3,24 +3,45 @@
 .mainContainer {
     margin-top: 94px
 }
+.headerContainer{
+ @include flex-center;
+ flex-direction: column;
+}
 
 .textContainer{
     @include flex-center;
-    gap: 20px;
-    // make gradient from red to blue for text color
-    background: linear-gradient(90deg, white, rgb(171, 171, 171), rgb(37, 37, 37));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    gap: 12px;
 }
 
 .mainText{
     @include body-primary-medium-xxl;
+    background: linear-gradient(90deg,#454545, white);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     color: inherit;
 }
-
 .secondaryText {
     @include heading-italic-xl;
+    background: linear-gradient(90deg,#454545, white);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     color: inherit;
-    margin-bottom: 12px;
+    padding-bottom: 10px;
+}
+
+.subTextContainer{
+    @include flex-center;
+    @include heading-primary-md;
+    text-align: center;
+    margin-top: 30px;
+    max-width:450px;
+}
+.subText{
+    color:$neutral-500;
+}
+
+.button{
+    margin-top: 50px;
 }

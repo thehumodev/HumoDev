@@ -1,0 +1,13 @@
+@import '../../../../styles/variables.scss';
+
+.label {
+  @include mono-medium-md;
+  color: $neutral-500;
+  text-transform: uppercase;
+}
+
+.highlight {
+    @include mono-medium-md;
+    margin-left: 2px;
+    text-transform: uppercase;
+}

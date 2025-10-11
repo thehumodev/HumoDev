@@ -1,6 +1,7 @@
 import { Navbar } from "@/common";
 import classes from "./homepage.module.scss";
-import { HeroSection } from "./sections";
+import { HeroSection,AboutSection, ServicesSection } from "./sections";
+
 
 export function HomePage() {
   return (
@@ -8,6 +9,8 @@ export function HomePage() {
       <Navbar />
       <div className={classes.container}>
         <HeroSection />
+        <AboutSection/>
+        <ServicesSection/>
       </div>
     </div>
   );

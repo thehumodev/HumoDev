@@ -1,0 +1,12 @@
+
+.mainContainer{
+    @include flex-center;
+    flex-direction: column;
+    margin-top: 90px;
+    margin-bottom: 90px;
+    gap: 30px;
+}
+
+.headingContainer{
+    width: 50%;
+}
