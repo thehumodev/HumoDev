@@ -9,7 +9,7 @@ interface Props {
 
 export function InitialSection(props: Props) {
   const { setShowMainPage } = props;
-  const { showVideo, showLogoAnimation, handleVideoComplete } = useInitialSection();
+  const { showVideo, showLogoAnimation, handleVideoComplete, videoScaleData } = useInitialSection();
 
   return (
     <>
@@ -25,7 +25,7 @@ export function InitialSection(props: Props) {
         </div>
       )}
 
-      {showLogoAnimation && (
+      {showLogoAnimation && videoScaleData && (
         <div
           style={{
             position: "fixed",
@@ -33,10 +33,12 @@ export function InitialSection(props: Props) {
             zIndex: 30,
           }}
         >
-          <LogoAnimation setShowMainPage={setShowMainPage}/>
+          <LogoAnimation 
+            setShowMainPage={setShowMainPage}
+            videoScaleData={videoScaleData}
+          />
         </div>
       )}
     </>
   );
 }
-

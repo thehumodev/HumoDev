@@ -1,6 +1,7 @@
 import React, { Dispatch, SetStateAction, useEffect } from "react";
 import { motion, useAnimationControls } from "framer-motion";
 import styles from "./logoAnimationSection.module.scss";
+import { VideoScaleData } from "@/utils";
 
 interface Props {
   logoSize?: number | string;
@@ -8,26 +9,35 @@ interface Props {
   transitionDuration?: number;
   onAnimationComplete?: () => void;
   setShowMainPage: Dispatch<SetStateAction<boolean>>;
+  videoScaleData: VideoScaleData;
 }
 
+const STORAGE_KEYS = {
+  VIDEO_PLAYED: 'videoPlayed',
+} as const;
+
 export const LogoAnimation: React.FC<Props> = ({
-  logoSize = 295,
+  logoSize = 340,
   logoClassName = "",
   transitionDuration = 1,
   onAnimationComplete,
   setShowMainPage,
+  videoScaleData,
 }) => {
   const backgroundControls = useAnimationControls();
   const logoControls = useAnimationControls();
-  const isFirstLoad = sessionStorage.getItem("videoPlayed") !== "true";
+  const isFirstLoad = sessionStorage.getItem(STORAGE_KEYS.VIDEO_PLAYED) !== "true";
+
+  // Apply the same scale as the video
+  const scaledLogoSize = typeof logoSize === "number" 
+    ? logoSize * videoScaleData.scale 
+    : parseFloat(String(logoSize)) * videoScaleData.scale;
 
   useEffect(() => {
     const runAnimationSequence = async () => {
       try {
-        // Wait a moment, then start the sequence
         await new Promise((resolve) => setTimeout(resolve, 250));
 
-        // Step 1: Fade background to black
         await backgroundControls.start({
           backgroundColor: "#000000",
           transition: {
@@ -36,12 +46,10 @@ export const LogoAnimation: React.FC<Props> = ({
           },
         });
 
-        // Step 2: Wait (longer if first load)
         await new Promise((resolve) =>
           setTimeout(resolve, isFirstLoad ? 1500 : 250)
         );
 
-        // Step 3: Fade logo to black over 0.75 seconds
         await logoControls.start({
           opacity: 0,
           transition: {
@@ -50,18 +58,14 @@ export const LogoAnimation: React.FC<Props> = ({
           },
         });
 
-        // Mark video as played once logo animation completes
-        await new Promise((resolve) => {
-          setTimeout(resolve, 250);
-        });
-        sessionStorage.setItem("videoPlayed", "true");
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        
+        sessionStorage.setItem(STORAGE_KEYS.VIDEO_PLAYED, "true");
         setShowMainPage(true);
 
-        if (onAnimationComplete) {
-          onAnimationComplete();
-        }
+        onAnimationComplete?.();
       } catch (error) {
-        console.log("Animation sequence error:", error);
+        console.error("Animation sequence error:", error);
       }
     };
 
@@ -72,6 +76,7 @@ export const LogoAnimation: React.FC<Props> = ({
     transitionDuration,
     onAnimationComplete,
     isFirstLoad,
+    setShowMainPage,
   ]);
 
   return (
@@ -90,9 +95,10 @@ export const LogoAnimation: React.FC<Props> = ({
           alt="Humo Logo"
           className={`${styles.logo} ${logoClassName}`}
           style={{
-            width: typeof logoSize === "number" ? logoSize - 6 : 260,
-            height: typeof logoSize === "number" ? logoSize : 260,
-            marginTop: 38,
+            width: scaledLogoSize - 6,
+            height: scaledLogoSize,
+            marginTop: 40 * videoScaleData.scale, // Scale margin too if needed
+            transform: `scaleY(1.055)`,
           }}
         />
       </motion.div>

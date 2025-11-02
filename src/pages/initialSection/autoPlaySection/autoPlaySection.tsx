@@ -2,46 +2,78 @@ import React, { useRef, useEffect, useState } from "react";
 import styles from "./autoPlaySection.module.scss";
 
 interface AutoPlaySectionProps {
-  onComplete: () => void;
+  onComplete: (scaleData: VideoScaleData) => void;
 }
 
-export const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({ onComplete }) => {
+export interface VideoScaleData {
+  scale: number;
+  videoWidth: number;
+  videoHeight: number;
+}
+
+const VIDEO_NATURAL_WIDTH = 1755;
+const VIDEO_NATURAL_HEIGHT = 848;
+
+export const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({
+  onComplete,
+}) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoLoaded, setVideoLoaded] = useState(false);
+
+  const calculateVideoScale = (): VideoScaleData => {
+    const video = videoRef.current;
+    if (!video) {
+      return {
+        scale: 1,
+        videoWidth: VIDEO_NATURAL_WIDTH,
+        videoHeight: VIDEO_NATURAL_HEIGHT,
+      };
+    }
+
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    // Calculate scale needed to cover the viewport (same logic as object-fit: cover)
+    const scaleX = viewportWidth / VIDEO_NATURAL_WIDTH;
+    const scaleY = viewportHeight / VIDEO_NATURAL_HEIGHT;
+    const scale = Math.max(scaleX, scaleY);
+
+    return {
+      scale,
+      videoWidth: VIDEO_NATURAL_WIDTH * scale,
+      videoHeight: VIDEO_NATURAL_HEIGHT * scale,
+    };
+  };
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Force reload the video source on mount
+    const controller = new AbortController();
+    const { signal } = controller;
+
     video.load();
 
     const handleLoadedData = () => {
-      console.log("Video loaded successfully");
       setVideoLoaded(true);
-      video.play()
-        .then(() => console.log("Video started playing"))
-        .catch((err) => console.error("Play failed:", err));
+      video.play().catch((err) => console.error("Play failed:", err));
     };
 
     const handleEnded = () => {
-      console.log("Video ended");
-      onComplete();
+      const scaleData = calculateVideoScale();
+      onComplete(scaleData);
     };
 
-    const handleError = (e: any) => {
-      console.error("Video error:", e);
+    const handleError = (e: Event) => {
+      const target = e.target as HTMLVideoElement;
+      console.error("Video error:", target.error);
     };
 
-    video.addEventListener("loadeddata", handleLoadedData);
-    video.addEventListener("ended", handleEnded);
-    video.addEventListener("error", handleError);
+    video.addEventListener("loadeddata", handleLoadedData, { signal });
+    video.addEventListener("ended", handleEnded, { signal });
+    video.addEventListener("error", handleError, { signal });
 
-    return () => {
-      video.removeEventListener("loadeddata", handleLoadedData);
-      video.removeEventListener("ended", handleEnded);
-      video.removeEventListener("error", handleError);
-    };
+    return () => controller.abort();
   }, [onComplete]);
 
   return (

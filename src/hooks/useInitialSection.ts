@@ -1,10 +1,22 @@
+import { VideoScaleData } from "@/utils";
 import { useState, useCallback, useEffect } from "react";
 
 interface UseInitialSectionReturn {
-  handleVideoComplete: () => void;
+  handleVideoComplete: (scaleData: VideoScaleData) => void;
   showVideo: boolean;
   showLogoAnimation: boolean;
+  videoScaleData: VideoScaleData | null;
 }
+
+const STORAGE_KEYS = {
+  VIDEO_PLAYED: "videoPlayed",
+} as const;
+
+const DEFAULT_SCALE_DATA: VideoScaleData = {
+  scale: 1,
+  videoWidth: 1755,
+  videoHeight: 848,
+};
 
 /**
  * Hook managing the transition between video playback and hero section
@@ -13,20 +25,34 @@ interface UseInitialSectionReturn {
 export const useInitialSection = (): UseInitialSectionReturn => {
   const [videoEnded, setVideoEnded] = useState(false);
   const [videoAlreadyPlayed, setVideoAlreadyPlayed] = useState(false);
+  const [videoScaleData, setVideoScaleData] = useState<VideoScaleData | null>(
+    null
+  );
 
   useEffect(() => {
-    // Check if video has already been played in this tab session
-    const hasPlayed = sessionStorage.getItem("videoPlayed") === "true";
+    const hasPlayed =
+      sessionStorage.getItem(STORAGE_KEYS.VIDEO_PLAYED) === "true";
     setVideoAlreadyPlayed(hasPlayed);
-    
+
     if (hasPlayed) {
-      // Skip video, go directly to hero
       setVideoEnded(true);
+      // Calculate scale for returning users
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const scaleX = viewportWidth / DEFAULT_SCALE_DATA.videoWidth;
+      const scaleY = viewportHeight / DEFAULT_SCALE_DATA.videoHeight;
+      const scale = Math.max(scaleX, scaleY);
+
+      setVideoScaleData({
+        scale,
+        videoWidth: DEFAULT_SCALE_DATA.videoWidth * scale,
+        videoHeight: DEFAULT_SCALE_DATA.videoHeight * scale,
+      });
     }
   }, []);
 
-  const handleVideoComplete = useCallback(() => {
-    // Just transition to hero, don't mark as played yet
+  const handleVideoComplete = useCallback((scaleData: VideoScaleData) => {
+    setVideoScaleData(scaleData);
     setVideoEnded(true);
   }, []);
 
@@ -37,5 +63,6 @@ export const useInitialSection = (): UseInitialSectionReturn => {
     handleVideoComplete,
     showVideo,
     showLogoAnimation,
+    videoScaleData,
   };
 };
