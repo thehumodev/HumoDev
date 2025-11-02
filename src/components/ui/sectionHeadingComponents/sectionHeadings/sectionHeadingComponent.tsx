@@ -1,13 +1,10 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import classes from './sectionHeading.module.scss';
-
-type TextAlign = 'left' | 'center' | 'right';
-type FlexDirection = 'row' | 'column';
-type JustifyContent = 'flex-start' | 'center' | 'flex-end' | 'space-between';
+import { TextAlign, FlexDirection, JustifyContent } from '@/types';
 
 interface SectionHeadingProps {
-    heading: string;
-    subheading: string;
+    heading: string | ReactNode;
+    subheading: string | ReactNode;
     align?: TextAlign;
     flexDirection?: FlexDirection;
     justifyContent?: JustifyContent;
@@ -15,6 +12,7 @@ interface SectionHeadingProps {
     subheadingWidth?: string; 
     gap?: string; 
     className?: string;
+    button?: React.ReactNode;
 }
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
@@ -25,7 +23,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     justifyContent = 'flex-start',
     headingWidth = 'auto',
     subheadingWidth = 'auto',
-    gap = '1rem',
+    gap = '16px',
     className = '',
 }) => {
     const alignmentClass = classes[`align-${align}`] || '';
@@ -51,6 +49,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
             >
                 {subheading}
             </span>
+            
         </div>
     );
 };

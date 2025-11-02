@@ -1,47 +1,72 @@
 @import '../../../../styles/variables.scss';
 
 .mainContainer {
-    margin-top: 94px
+  margin-top: 94px;
 }
-.headerContainer{
- @include flex-center;
- flex-direction: column;
-}
-
-.textContainer{
-    @include flex-center;
-    gap: 12px;
+.headerContainer {
+  @include flex-center;
+  flex-direction: column;
 }
 
-.mainText{
-    @include body-primary-medium-xxl;
-    background: linear-gradient(90deg,#454545, white);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: inherit;
+.textContainer {
+  @include flex-center;
+  gap: 12px;
 }
+
+// .mainText {
+//   @include body-primary-medium-xxl;
+//   display: inline-block;
+  
+//   background: linear-gradient(
+//     90deg,
+//     #454545 0%, 
+//     #a8a8a8 25%, 
+//     #ffffff 50%, 
+//     #a8a8a8 75%, 
+//     #454545 100%
+//   );
+  
+//   background-size: 300% 100%; 
+//   -webkit-background-clip: text;
+//   -webkit-text-fill-color: transparent;
+//   background-clip: text;
+//   color: inherit;
+  
+//   animation: gradientWave 8s cubic-bezier(0.7, 0, 0.17, 1) forwards;
+// }
+
+// @keyframes gradientWave {
+//   0% {
+//     background-position: 300% center;
+//   }
+//   70% {
+//     background-position: 0% center;
+//   }
+//   100% {
+//     background: linear-gradient(90deg, #454545, white);
+//     background-size: 100%;
+//     background-position: center;
+//     background-clip:text; 
+//   }
+// }
+
+
 .secondaryText {
-    @include heading-italic-xl;
-    background: linear-gradient(90deg,#454545, white);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: inherit;
-    padding-bottom: 10px;
+  @include heading-italic-xl;
+  padding-bottom: 10px;
 }
 
-.subTextContainer{
-    @include flex-center;
-    @include heading-primary-md;
-    text-align: center;
-    margin-top: 30px;
-    max-width:450px;
+.subTextContainer {
+  @include flex-center;
+  @include heading-primary-md;
+  text-align: center;
+  margin-top: 30px;
+  max-width: 450px;
 }
-.subText{
-    color:$neutral-500;
+.subText {
+  color: $neutral-500;
 }
 
-.button{
-    margin-top: 50px;
+.button {
+  margin-top: 50px;
 }

@@ -1,37 +1,18 @@
 import React from 'react';
 import classes from './sectionLabelComponent.module.scss'
-
+import { Typography } from '@/components/typography';
 
 interface SectionLabelProps {
-    children: React.ReactNode;
+    text: string;
     className?: string;
-    highlightText?: string;
 }
-
 export const SectionLabel: React.FC<SectionLabelProps> = ({
-  children,
   className = '',
-  highlightText = ' HUMO',
-}) => {
-
-
-  const renderContent = () => {
-    if (typeof children === 'string' && highlightText) {
-      const parts = children.split(highlightText);
-      return (
-        <>
-          {parts[0]}
-          <span className={classes.highlight}>{highlightText}</span>
-          {parts[1]}
-        </>
-      );
-    }
-    return children;
-  };
-
+  text,}) => {
   return (
-    <span className={`${classes.label} ${className}`}>
-      {renderContent()}
+    <span className={`${classes.labelContainer} ${className}`}>
+      <span className={classes.firstText} >{text}</span>{''}
+      <Typography className={classes.highlightedText} size="md" variant="bold" type="mono">HUMO</Typography>
     </span>
   );
 };
