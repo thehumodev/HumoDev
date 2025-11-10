@@ -1,0 +1,77 @@
+@import '../../styles/variables.scss';
+
+.sectionHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  .labelContainer {
+    text-transform: uppercase;
+  }
+
+  .firstText {
+    @include mono-medium-md;
+    color: $neutral-500;
+    margin-right: 10px;
+  }
+
+  .highlightedText {
+    display: inline;
+  }
+
+  .contentContainer {
+    display: flex;
+  }
+
+  .heading {
+    @include body-primary-medium-xl;
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%, 
+      #454545 50%
+    );
+    background-size: 300% 100%; 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: inherit;
+  }
+
+  .subheading {
+    @include body-primary-regular-md;
+    color: $neutral-500;
+  }
+
+  .highlighted {
+    color: $neutral-100;
+    font-weight: 600;
+  }
+
+  .buttonContainer {
+    display: flex;
+  }
+}
+
+.align-left {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.align-center {
+  text-align: center;
+  align-items: center;
+
+  .subheading {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.align-right {
+  text-align: right;
+  align-items: flex-end;
+
+  .subheading {
+    margin-left: auto;
+  }
+}

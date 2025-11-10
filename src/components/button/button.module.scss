@@ -17,13 +17,11 @@
   gap: 8px;
   position: relative;
 
-  // Focus state for accessibility
   &:focus-visible {
     outline: 2px solid $accent-brand-100;
     outline-offset: 2px;
   }
 
-  // Disabled state
   &:disabled,
   &.disabled {
     cursor: not-allowed;
@@ -31,7 +29,6 @@
     box-shadow: none !important;
   }
 
-  // Loading state
   &.loading {
     color: transparent;
     cursor: default;
@@ -46,7 +43,7 @@
 // Size variants
 .md {
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
   padding: 10px 24px;
   border-radius: 8px;
@@ -64,9 +61,9 @@
 
 // Primary Button (Filled)
 .primary {
-  background-color: $accent-brand-400; // #160FFD
-  color: $accent-brand-100; // #E7E7FE
-  font-weight: 600;
+  background-color: $accent-brand-400;
+  color: $accent-brand-100;
+  font-weight: 500;
   border: 2px solid $accent-brand-400;
 
   &.md {
@@ -78,15 +75,15 @@
   }
 
   &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $accent-brand-300; // #5B57FD
+    background-color: $accent-brand-300;
     border: 2px solid $accent-brand-300;
-    color: $text-primary; // #FFFFFF
+    color: $text-primary;
     box-shadow: 0 4px 12px rgba(22, 15, 253, 0.25);
   }
 
   &:active:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $accent-brand-200; // #D0CFFE
-    color: $accent-brand-400; // #160FFD
+    background-color: $accent-brand-200;
+    color: $accent-brand-400;
     box-shadow: 0 2px 4px rgba(22, 15, 253, 0.15);
     transition: all 0.1s ease;
     border: 2px solid $accent-brand-200;
@@ -100,17 +97,16 @@
 
   &:disabled,
   &.disabled {
-    background-color: $neutral-600; // #464646
-    color: $neutral-500; // #ACACAC
+    background-color: $neutral-600;
+    color: $neutral-500;
     border-color: $neutral-600;
   }
 }
 
-// Secondary Button
 .secondary {
   background-color: $neutral-700;
   color: $neutral-100;
-  font-weight: 600;
+  font-weight: 500;
   border: 2px solid $neutral-700;
 
   &.md {
@@ -165,13 +161,13 @@
   }
 
   &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $neutral-700; // #D0CFFE
+    background-color: $neutral-700;
     box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
   }
 
   &:active:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $neutral-700; // #5B57FD
-    color: $accent-brand-200; // #FFFFFF
+    background-color: $neutral-700;
+    color: $accent-brand-200;
     border-color: $accent-brand-200;
     box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
     outline: none;
@@ -185,16 +181,16 @@
   &:disabled,
   &.disabled {
     background-color: transparent;
-    color: $neutral-500; // #ACACAC
-    border-color: $neutral-300; // #DADAD8
+    color: $neutral-500;
+    border-color: $neutral-300;
   }
 }
 
 // Ghost Button (link)
 .ghost {
+  @include body-primary-medium-lg;
   background-color: transparent;
-  color: $accent-success-400; // #ACACAC
-  font-weight: 600;
+  color: $accent-success-400;
   padding: 0;
   transition: $transition-fast;
   border-radius: 0;
@@ -208,12 +204,12 @@
   text-decoration: none;
 
   &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-size: 80% 1px; // Animate the underline
+    background-size: 80% 1px;
     transition: $transition-fast;
   }
 
   &:active:not(:disabled):not(.disabled):not(.loading) {
-    color: $accent-success-300; // #FFFFFF
+    color: $accent-success-300;
   }
 
   &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
@@ -224,8 +220,8 @@
   &:disabled,
   &.disabled {
     background-color: transparent;
-    color: $neutral-600; // #464646
-    background-size: 0 2px; // Ensure no underline when disabled
+    color: $neutral-600;
+    background-size: 0 2px;
   }
 }
 
@@ -250,7 +246,7 @@
     outline: none;
   }
 }
-// Loading spinner
+
 .loadingSpinner {
   position: absolute;
   top: 50%;
@@ -286,7 +282,6 @@
   }
 }
 
-// Arrow icon for link buttons
 .arrowIcon {
   display: inline-flex;
   align-items: center;
@@ -305,15 +300,12 @@
     font-size: 10px;
   }
 
-  // Arrow animation on hover for link buttons
   .button:hover &:not(.loading) {
     transform: translateX(2px);
   }
 }
 
-// Link button specific styles
 .linkButton {
-  // Ensure proper spacing for arrow
   &.hasArrow {
     padding-right: 0px;
 
@@ -323,12 +315,11 @@
   }
 }
 
-// Content wrapper to handle loading state
 .content {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600 !important;
+  font-weight: 500;
   gap: 4px;
 
   .loading & {

@@ -1,21 +1,21 @@
-import { SectionHeading, SectionLabel } from '@/components'
+import { SectionHeading } from '@/components'
 import classes from './servicesSection.module.scss'
 
 export const ServicesSection = () => {
     return (
         <div className={classes.mainContainer}>
-            <SectionLabel className={classes.labelContainer}
-                text='Services' />
             <SectionHeading 
-                heading={'Services We Craft Together'}
+                label="Services"
+                heading="Services We Craft Together"
                 subheading="From rapid MVP launches to full-scale platforms, every project starts with understanding your vision."
-                align='left'
-                flexDirection='row'
-                justifyContent='space-between'
+                align="left"
+                highlightedText='your vision.'
+                contentFlexDirection="row"
+                justifyContent="space-between"
                 className={classes.headingContainer}
-                headingWidth='40%'
-                subheadingWidth='45%'
-               />
+                headingWidth="40%"
+                subheadingWidth="45%"
+            />
         </div>
     );
 }

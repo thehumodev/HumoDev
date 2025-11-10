@@ -32,7 +32,7 @@ export function Navbar() {
             PEOPLE
           </Typography>
         </div>
-        <Button as="link" size="md" variant="ghost" href="gay">LET'S TALK</Button>
+        <Button as="link" size="md" variant="ghost" href="gay">Let's Talk</Button>
       </div>
     </div>
   );
