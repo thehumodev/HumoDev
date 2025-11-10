@@ -192,6 +192,7 @@
   background-color: transparent;
   color: $accent-success-400;
   padding: 0;
+  font-size: 16px;
   transition: $transition-fast;
   border-radius: 0;
   border: 2px solid transparent;
@@ -291,7 +292,6 @@
   &.md {
     width: 12px;
     height: 16px;
-    font-size: 18px;
   }
 
   &.sm {

@@ -14,7 +14,7 @@ export const ServicesSection = () => {
                 justifyContent="space-between"
                 className={classes.headingContainer}
                 headingWidth="40%"
-                subheadingWidth="45%"
+                subheadingWidth="35%"
             />
         </div>
     );

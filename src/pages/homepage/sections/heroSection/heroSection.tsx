@@ -8,7 +8,9 @@ export function HeroSection() {
       <div className={classes.headerContainer}>
         <div className={classes.textContainer}>
           <span className={classes.mainText}>
-            Build fo
+            <span style={{paddingRight: '12px'}}>Build </span>
+            
+            <span> fo</span>
             <span style={{ paddingRight: '4px' }}>r</span>
             ward,
           </span>

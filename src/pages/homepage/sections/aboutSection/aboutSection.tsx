@@ -14,6 +14,7 @@ export const AboutSection = () => {
                     contentFlexDirection="column"
                     justifyContent="center"
                     className={classes.headingContainer}
+                    subheadingWidth='80%'
                     button={
                         <Button
                             size="md"

@@ -3,7 +3,7 @@
 .sectionHeading {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 20px;
 
   .labelContainer {
     text-transform: uppercase;
@@ -17,6 +17,7 @@
 
   .highlightedText {
     display: inline;
+    font-weight: 500;
   }
 
   .contentContainer {
