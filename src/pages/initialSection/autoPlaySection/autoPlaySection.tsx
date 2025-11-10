@@ -89,7 +89,7 @@ export const AutoPlaySection: React.FC<AutoPlaySectionProps> = ({
           controls={false}
           onContextMenu={(e) => e.preventDefault()}
         >
-          <source src="/assets/0000-0110.webm" type="video/webm" />
+          <source src="/assets/video/laptopAnimation.webm" type="video/webm" />
           Your browser does not support the video tag.
         </video>
       </div>

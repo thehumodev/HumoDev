@@ -1,6 +1,7 @@
 import React, { ReactNode } from 'react';
 import classes from './sectionHeading.module.scss';
 import { TextAlign, FlexDirection, JustifyContent } from '@/types';
+import { Typography } from '@/components';
 
 interface SectionHeadingProps {
     heading: string | ReactNode;
@@ -8,9 +9,9 @@ interface SectionHeadingProps {
     align?: TextAlign;
     flexDirection?: FlexDirection;
     justifyContent?: JustifyContent;
-    headingWidth?: string; 
-    subheadingWidth?: string; 
-    gap?: string; 
+    headingWidth?: string;
+    subheadingWidth?: string;
+    gap?: string;
     className?: string;
     button?: React.ReactNode;
 }
@@ -27,9 +28,9 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     className = '',
 }) => {
     const alignmentClass = classes[`align-${align}`] || '';
-    
+
     return (
-        <div 
+        <div
             className={`${classes.sectionHeading} ${alignmentClass} ${className}`}
             style={{
                 flexDirection,
@@ -37,19 +38,26 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
                 gap,
             }}
         >
-            <span 
+            <Typography
+                type="body"
+                variant="primary"
+                size="xl"
+                weight="medium"
                 className={classes.heading}
                 style={{ width: headingWidth }}
             >
                 {heading}
-            </span>
-            <span 
+            </Typography>
+            <Typography
+                type="body"
+                variant="primary"
+                size="md"
+                weight="regular"
                 className={classes.subheading}
                 style={{ width: subheadingWidth }}
             >
                 {subheading}
-            </span>
-            
+            </Typography>
         </div>
     );
 };

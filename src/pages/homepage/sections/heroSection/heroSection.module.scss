@@ -13,27 +13,24 @@
   gap: 12px;
 }
 
-// .mainText {
-//   @include body-primary-medium-xxl;
-//   display: inline-block;
+.mainText {
+  @include body-primary-medium-xxl;
+  display: inline-block;
   
-//   background: linear-gradient(
-//     90deg,
-//     #454545 0%, 
-//     #a8a8a8 25%, 
-//     #ffffff 50%, 
-//     #a8a8a8 75%, 
-//     #454545 100%
-//   );
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%, 
+    #454545 50%
+  );
   
-//   background-size: 300% 100%; 
-//   -webkit-background-clip: text;
-//   -webkit-text-fill-color: transparent;
-//   background-clip: text;
-//   color: inherit;
+  background-size: 300% 100%; 
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: inherit;
   
-//   animation: gradientWave 8s cubic-bezier(0.7, 0, 0.17, 1) forwards;
-// }
+  animation: gradientWave 8s cubic-bezier(0.7, 0, 0.17, 1) forwards;
+}
 
 // @keyframes gradientWave {
 //   0% {
@@ -53,6 +50,7 @@
 
 .secondaryText {
   @include heading-italic-xl;
+  font-weight: 300;
   padding-bottom: 10px;
 }
 
@@ -69,4 +67,28 @@
 
 .button {
   margin-top: 50px;
+}
+
+.image {
+  width: 100vw;
+  height: 100vh;
+  margin-left: calc(-50vw + 50%);
+  display: block;
+  object-fit: contain;
+}
+
+.handsContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.handImage {
+  width: 50%;
+  height: auto;
+  object-fit: cover;
 }

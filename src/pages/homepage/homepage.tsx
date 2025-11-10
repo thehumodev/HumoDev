@@ -11,6 +11,7 @@ export function HomePage() {
         <HeroSection />
         <AboutSection/>
         <ServicesSection/>
+        <AboutSection/>
         
       </div>
     </div>

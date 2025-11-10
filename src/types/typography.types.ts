@@ -4,6 +4,7 @@ export interface TypographyBaseProps {
   children: ReactNode;
   className?: string;
   onClick?: () => void;
+  style?: React.CSSProperties;
 }
 
 export type HeadingVariant = "primary" | "secondary" | "italic";

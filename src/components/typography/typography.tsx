@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "./typography.module.scss";
+import classes from "./typography.module.scss";
 import {
   isBodyType,
   isHeadingType,
@@ -8,7 +8,7 @@ import {
 } from "@/types";
 
 export const Typography: React.FC<TypographyProps> = (props) => {
-  const { children, className = "", onClick } = props;
+  const { children, className = "", onClick, style } = props;
 
   const getTypographyClass = (): string => {
     if (isHeadingType(props)) {
@@ -24,12 +24,12 @@ export const Typography: React.FC<TypographyProps> = (props) => {
       return getMonoClass(props.variant, props.size);
     }
 
-    return styles.bodyPrimaryMediumMd;
+    return classes.bodyPrimaryMediumMd;
   };
 
   const getHeadingClass = (variant: string, size: string): string => {
     const key = `heading${capitalize(variant)}${capitalize(size)}`;
-    return styles[key] || styles.headingPrimaryMd;
+    return classes[key] || classes.headingPrimaryMd;
   };
 
   const getBodyClass = (
@@ -40,12 +40,12 @@ export const Typography: React.FC<TypographyProps> = (props) => {
     const key = `body${capitalize(variant)}${capitalize(weight)}${capitalize(
       size
     )}`;
-    return styles[key] || styles.bodyPrimaryMediumMd;
+    return classes[key] || classes.bodyPrimaryMediumMd;
   };
 
   const getMonoClass = (variant: string, size: string): string => {
     const key = `mono${capitalize(variant)}${capitalize(size)}`;
-    return styles[key] || styles.monoMediumMd;
+    return classes[key] || classes.monoMediumMd;
   };
 
   const capitalize = (str: string): string => {
@@ -53,7 +53,7 @@ export const Typography: React.FC<TypographyProps> = (props) => {
   };
 
   const typographyClass = getTypographyClass();
-  const clickableClass = onClick ? styles.clickable : "";
+  const clickableClass = onClick ? classes.clickable : "";
   const combinedClassName =
     `${typographyClass} ${clickableClass} ${className}`.trim();
 
@@ -73,6 +73,7 @@ export const Typography: React.FC<TypographyProps> = (props) => {
             }
           : undefined
       }
+      style={style}
     >
       {children}
     </div>

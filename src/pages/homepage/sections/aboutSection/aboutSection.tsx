@@ -15,6 +15,7 @@ export const AboutSection = () => {
                     flexDirection='column'
                     justifyContent='center'
                     className={classes.headingContainer}
+                    
                 />
                 </div>
             <Button size='md'
