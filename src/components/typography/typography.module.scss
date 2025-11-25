@@ -2,331 +2,331 @@
 
 // Heading Classes - Primary
 .headingPrimaryXl {
-  @include heading-primary-xl;
+	@include heading-primary-xl;
 }
 
 .headingPrimaryLg {
-  @include heading-primary-lg;
+	@include heading-primary-lg;
 }
 
 .headingPrimaryMd {
-  @include heading-primary-md;
+	@include heading-primary-md;
 }
 
 .headingPrimarySm {
-  @include heading-primary-sm;
+	@include heading-primary-sm;
 }
 
 // Heading Classes - Secondary
 .headingSecondaryXl {
-  @include heading-secondary-xl;
+	@include heading-secondary-xl;
 }
 
 .headingSecondaryLg {
-  @include heading-secondary-lg;
+	@include heading-secondary-lg;
 }
 
 .headingSecondaryMd {
-  @include heading-secondary-md;
+	@include heading-secondary-md;
 }
 
 .headingSecondarySm {
-  @include heading-secondary-sm;
+	@include heading-secondary-sm;
 }
 
 // Heading Classes - Italic
 .headingItalicXl {
-  @include heading-italic-xl;
+	@include heading-italic-xl;
 }
 
 .headingItalicLg {
-  @include heading-italic-lg;
+	@include heading-italic-lg;
 }
 
 .headingItalicMd {
-  @include heading-italic-md;
+	@include heading-italic-md;
 }
 
 .headingItalicSm {
-  @include heading-italic-sm;
+	@include heading-italic-sm;
 }
 
 // Body Classes - Primary Regular
 .bodyPrimaryRegularXxl {
-  @include body-primary-regular-xxl;
+	@include body-primary-regular-xxl;
 }
 
 .bodyPrimaryRegularXl {
-  @include body-primary-regular-xl;
+	@include body-primary-regular-xl;
 }
 
 .bodyPrimaryRegularLg {
-  @include body-primary-regular-lg;
+	@include body-primary-regular-lg;
 }
 
 .bodyPrimaryRegularMd {
-  @include body-primary-regular-md;
+	@include body-primary-regular-md;
 }
 
 .bodyPrimaryRegularSm {
-  @include body-secondary-regular-sm;
+	@include body-secondary-regular-sm;
 }
 
 .bodyPrimaryRegularXs {
-  @include body-secondary-regular-xs;
+	@include body-secondary-regular-xs;
 }
 
 // Body Classes - Primary Medium
 .bodyPrimaryMediumXxl {
-  @include body-primary-medium-xxl;
+	@include body-primary-medium-xxl;
 }
 
 .bodyPrimaryMediumXl {
-  @include body-primary-medium-xl;
+	@include body-primary-medium-xl;
 }
 
 .bodyPrimaryMediumLg {
-  @include body-primary-medium-lg;
+	@include body-primary-medium-lg;
 }
 
 .bodyPrimaryMediumMd {
-  @include body-primary-regular-md;
-  font-weight: $fw-medium;
+	@include body-primary-regular-md;
+	font-weight: $fw-medium;
 }
 
 .bodyPrimaryMediumSm {
-  @include body-secondary-regular-sm;
-  font-weight: $fw-medium;
+	@include body-secondary-regular-sm;
+	font-weight: $fw-medium;
 }
 
 .bodyPrimaryMediumXs {
-  @include body-secondary-regular-xs;
-  font-weight: $fw-medium;
+	@include body-secondary-regular-xs;
+	font-weight: $fw-medium;
 }
 
 // Body Classes - Primary Semibold
 .bodyPrimarySemiboldXxl {
-  @include body-primary-semibold-xxl;
+	@include body-primary-semibold-xxl;
 }
 
 .bodyPrimarySemiboldXl {
-  @include body-primary-semibold-xl;
+	@include body-primary-semibold-xl;
 }
 
 .bodyPrimarySemiboldLg {
-  @include body-primary-semibold-lg;
+	@include body-primary-semibold-lg;
 }
 
 .bodyPrimarySemiboldMd {
-  @include body-primary-regular-md;
-  font-weight: $fw-semibold;
+	@include body-primary-regular-md;
+	font-weight: $fw-semibold;
 }
 
 .bodyPrimarySemiboldSm {
-  @include body-secondary-regular-sm;
-  font-weight: $fw-semibold;
+	@include body-secondary-regular-sm;
+	font-weight: $fw-semibold;
 }
 
 .bodyPrimarySemiboldXs {
-  @include body-secondary-regular-xs;
-  font-weight: $fw-semibold;
+	@include body-secondary-regular-xs;
+	font-weight: $fw-semibold;
 }
 
 // Body Classes - Primary Bold
 .bodyPrimaryBoldXxl {
-  @include body-primary-bold-xxl;
+	@include body-primary-bold-xxl;
 }
 
 .bodyPrimaryBoldXl {
-  @include body-primary-bold-xl;
+	@include body-primary-bold-xl;
 }
 
 .bodyPrimaryBoldLg {
-  @include body-primary-bold-lg;
+	@include body-primary-bold-lg;
 }
 
 .bodyPrimaryBoldMd {
-  @include body-primary-bold-md;
+	@include body-primary-bold-md;
 }
 
 .bodyPrimaryBoldSm {
-  @include body-secondary-bold-sm;
+	@include body-secondary-bold-sm;
 }
 
 .bodyPrimaryBoldXs {
-  @include body-secondary-bold-xs;
+	@include body-secondary-bold-xs;
 }
 
 // Body Classes - Secondary Regular
 .bodySecondaryRegularXxl {
-  @include body-primary-regular-xxl;
-  color: $text-primary;
+	@include body-primary-regular-xxl;
+	color: $text-primary;
 }
 
 .bodySecondaryRegularXl {
-  @include body-primary-regular-xl;
-  color: $text-primary;
+	@include body-primary-regular-xl;
+	color: $text-primary;
 }
 
 .bodySecondaryRegularLg {
-  @include body-primary-regular-lg;
-  color: $text-primary;
+	@include body-primary-regular-lg;
+	color: $text-primary;
 }
 
 .bodySecondaryRegularMd {
-  @include body-primary-regular-md;
-  color: $text-primary;
+	@include body-primary-regular-md;
+	color: $text-primary;
 }
 
 .bodySecondaryRegularSm {
-  @include body-secondary-regular-sm;
+	@include body-secondary-regular-sm;
 }
 
 .bodySecondaryRegularXs {
-  @include body-secondary-regular-xs;
+	@include body-secondary-regular-xs;
 }
 
 // Body Classes - Secondary Medium
 .bodySecondaryMediumXxl {
-  @include body-primary-regular-xxl;
-  font-weight: $fw-medium;
-  color: $text-primary;
+	@include body-primary-regular-xxl;
+	font-weight: $fw-medium;
+	color: $text-primary;
 }
 
 .bodySecondaryMediumXl {
-  @include body-primary-regular-xl;
-  font-weight: $fw-medium;
-  color: $text-primary;
+	@include body-primary-regular-xl;
+	font-weight: $fw-medium;
+	color: $text-primary;
 }
 
 .bodySecondaryMediumLg {
-  @include body-primary-regular-lg;
-  font-weight: $fw-medium;
-  color: $text-primary;
+	@include body-primary-regular-lg;
+	font-weight: $fw-medium;
+	color: $text-primary;
 }
 
 .bodySecondaryMediumMd {
-  @include body-primary-regular-md;
-  font-weight: $fw-medium;
-  color: $text-primary;
+	@include body-primary-regular-md;
+	font-weight: $fw-medium;
+	color: $text-primary;
 }
 
 .bodySecondaryMediumSm {
-  @include body-secondary-regular-sm;
-  font-weight: $fw-medium;
+	@include body-secondary-regular-sm;
+	font-weight: $fw-medium;
 }
 
 .bodySecondaryMediumXs {
-  @include body-secondary-regular-xs;
-  font-weight: $fw-medium;
+	@include body-secondary-regular-xs;
+	font-weight: $fw-medium;
 }
 
 // Body Classes - Secondary Semibold
 .bodySecondarySemiboldXxl {
-  @include body-primary-regular-xxl;
-  font-weight: $fw-semibold;
-  color: $text-primary;
+	@include body-primary-regular-xxl;
+	font-weight: $fw-semibold;
+	color: $text-primary;
 }
 
 .bodySecondarySemiboldXl {
-  @include body-primary-regular-xl;
-  font-weight: $fw-semibold;
-  color: $text-primary;
+	@include body-primary-regular-xl;
+	font-weight: $fw-semibold;
+	color: $text-primary;
 }
 
 .bodySecondarySemiboldLg {
-  @include body-primary-regular-lg;
-  font-weight: $fw-semibold;
-  color: $text-primary;
+	@include body-primary-regular-lg;
+	font-weight: $fw-semibold;
+	color: $text-primary;
 }
 
 .bodySecondarySemiboldMd {
-  @include body-primary-regular-md;
-  font-weight: $fw-semibold;
-  color: $text-primary;
+	@include body-primary-regular-md;
+	font-weight: $fw-semibold;
+	color: $text-primary;
 }
 
 .bodySecondarySemiboldSm {
-  @include body-secondary-regular-sm;
-  font-weight: $fw-semibold;
+	@include body-secondary-regular-sm;
+	font-weight: $fw-semibold;
 }
 
 .bodySecondarySemiboldXs {
-  @include body-secondary-regular-xs;
-  font-weight: $fw-semibold;
+	@include body-secondary-regular-xs;
+	font-weight: $fw-semibold;
 }
 
 // Body Classes - Secondary Bold
 .bodySecondaryBoldXxl {
-  @include body-primary-regular-xxl;
-  font-weight: $fw-bold;
-  color: $text-primary;
+	@include body-primary-regular-xxl;
+	font-weight: $fw-bold;
+	color: $text-primary;
 }
 
 .bodySecondaryBoldXl {
-  @include body-primary-regular-xl;
-  font-weight: $fw-bold;
-  color: $text-primary;
+	@include body-primary-regular-xl;
+	font-weight: $fw-bold;
+	color: $text-primary;
 }
 
 .bodySecondaryBoldLg {
-  @include body-primary-regular-lg;
-  font-weight: $fw-bold;
-  color: $text-primary;
+	@include body-primary-regular-lg;
+	font-weight: $fw-bold;
+	color: $text-primary;
 }
 
 .bodySecondaryBoldMd {
-  @include body-primary-regular-md;
-  font-weight: $fw-bold;
-  color: $text-primary;
+	@include body-primary-regular-md;
+	font-weight: $fw-bold;
+	color: $text-primary;
 }
 
 .bodySecondaryBoldSm {
-  @include body-secondary-bold-sm;
+	@include body-secondary-bold-sm;
 }
 
 .bodySecondaryBoldXs {
-  @include body-secondary-bold-xs;
+	@include body-secondary-bold-xs;
 }
 
 // Mono Classes - Medium
 .monoMediumLg {
-  @include mono-medium-lg;
+	@include mono-medium-lg;
 }
 
 .monoMediumMd {
-  @include mono-medium-md;
+	@include mono-medium-md;
 }
 
 .monoMediumSm {
-  @include mono-medium-sm;
+	@include mono-medium-sm;
 }
 
 // Mono Classes - Bold
 .monoBoldMd {
-  @include mono-bold-md;
+	@include mono-bold-md;
 }
 
 .monoBoldSm {
-  @include mono-bold-sm;
+	@include mono-bold-sm;
 }
 
 .clickable {
-  cursor: pointer;
-  transition: opacity 0.2s ease-in-out;
-  user-select: none;
+	cursor: pointer;
+	transition: opacity 0.2s ease-in-out;
+	user-select: none;
 
-  &:hover {
-    opacity: 0.8;
-  }
+	&:hover {
+		opacity: 0.8;
+	}
 
-  &:active {
-    opacity: 0.6;
-  }
+	&:active {
+		opacity: 0.6;
+	}
 
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
 }

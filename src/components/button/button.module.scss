@@ -2,327 +2,327 @@
 
 // Base button styles - common to all variants
 .button {
-  @include base-typography;
-  font-family: $ff-mono;
-  font-weight: $fw-medium;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  outline: none;
-  user-select: none;
-  border: none;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  position: relative;
+	@include base-typography;
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	outline: none;
+	user-select: none;
+	border: none;
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	position: relative;
 
-  &:focus-visible {
-    outline: 2px solid $accent-brand-100;
-    outline-offset: 2px;
-  }
+	&:focus-visible {
+		outline: 2px solid $accent-brand-100;
+		outline-offset: 2px;
+	}
 
-  &:disabled,
-  &.disabled {
-    cursor: not-allowed;
-    transform: none !important;
-    box-shadow: none !important;
-  }
+	&:disabled,
+	&.disabled {
+		cursor: not-allowed;
+		transform: none !important;
+		box-shadow: none !important;
+	}
 
-  &.loading {
-    color: transparent;
-    cursor: default;
+	&.loading {
+		color: transparent;
+		cursor: default;
 
-    &:hover {
-      transform: none;
-      box-shadow: none;
-    }
-  }
+		&:hover {
+			transform: none;
+			box-shadow: none;
+		}
+	}
 }
 
 // Size variants
 .md {
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  padding: 10px 24px;
-  border-radius: 8px;
-  height: 40px;
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	padding: 10px 24px;
+	border-radius: 8px;
+	height: 40px;
 }
 
 .sm {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  padding: 0px 16px;
-  border-radius: 6px;
-  height: 32px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	padding: 0px 16px;
+	border-radius: 6px;
+	height: 32px;
 }
 
 // Primary Button (Filled)
 .primary {
-  background-color: $accent-brand-400;
-  color: $accent-brand-100;
-  font-weight: 500;
-  border: 2px solid $accent-brand-400;
+	background-color: $accent-brand-400;
+	color: $accent-brand-100;
+	font-weight: 500;
+	border: 2px solid $accent-brand-400;
 
-  &.md {
-    padding: 9px 23px;
-  }
+	&.md {
+		padding: 9px 23px;
+	}
 
-  &.sm {
-    padding: 7px 19px;
-  }
+	&.sm {
+		padding: 7px 19px;
+	}
 
-  &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $accent-brand-300;
-    border: 2px solid $accent-brand-300;
-    color: $text-primary;
-    box-shadow: 0 4px 12px rgba(22, 15, 253, 0.25);
-  }
+	&:hover:not(:disabled):not(.disabled):not(.loading) {
+		background-color: $accent-brand-300;
+		border: 2px solid $accent-brand-300;
+		color: $text-primary;
+		box-shadow: 0 4px 12px rgba(22, 15, 253, 0.25);
+	}
 
-  &:active:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $accent-brand-200;
-    color: $accent-brand-400;
-    box-shadow: 0 2px 4px rgba(22, 15, 253, 0.15);
-    transition: all 0.1s ease;
-    border: 2px solid $accent-brand-200;
-    outline: none;
-  }
+	&:active:not(:disabled):not(.disabled):not(.loading) {
+		background-color: $accent-brand-200;
+		color: $accent-brand-400;
+		box-shadow: 0 2px 4px rgba(22, 15, 253, 0.15);
+		transition: all 0.1s ease;
+		border: 2px solid $accent-brand-200;
+		outline: none;
+	}
 
-  &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
-    border: 2px solid $neutral-100;
-    outline: none;
-  }
+	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+		border: 2px solid $neutral-100;
+		outline: none;
+	}
 
-  &:disabled,
-  &.disabled {
-    background-color: $neutral-600;
-    color: $neutral-500;
-    border-color: $neutral-600;
-  }
+	&:disabled,
+	&.disabled {
+		background-color: $neutral-600;
+		color: $neutral-500;
+		border-color: $neutral-600;
+	}
 }
 
 .secondary {
-  background-color: $neutral-700;
-  color: $neutral-100;
-  font-weight: 500;
-  border: 2px solid $neutral-700;
+	background-color: $neutral-700;
+	color: $neutral-100;
+	font-weight: 500;
+	border: 2px solid $neutral-700;
 
-  &.md {
-    padding: 9px 23px;
-  }
+	&.md {
+		padding: 9px 23px;
+	}
 
-  &.sm {
-    padding: 7px 19px;
-  }
+	&.sm {
+		padding: 7px 19px;
+	}
 
-  &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $neutral-600;
-    box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
-  }
+	&:hover:not(:disabled):not(.disabled):not(.loading) {
+		background-color: $neutral-600;
+		box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
+	}
 
-  &:active:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $neutral-700;
-    color: $neutral-500;
-    border-color: $accent-brand-200;
-    box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
-    outline: none;
-  }
+	&:active:not(:disabled):not(.disabled):not(.loading) {
+		background-color: $neutral-700;
+		color: $neutral-500;
+		border-color: $accent-brand-200;
+		box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
+		outline: none;
+	}
 
-  &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
-    background-color: $neutral-700;
-    color: $neutral-100;
-    border: 2px solid $neutral-500;
-    outline: none;
-  }
+	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+		background-color: $neutral-700;
+		color: $neutral-100;
+		border: 2px solid $neutral-500;
+		outline: none;
+	}
 
-  &:disabled,
-  &.disabled {
-    background-color: $neutral-700;
-    color: $neutral-600;
-    border-color: $neutral-300;
-  }
+	&:disabled,
+	&.disabled {
+		background-color: $neutral-700;
+		color: $neutral-600;
+		border-color: $neutral-300;
+	}
 }
 
 // Tertiary/Outlined Buttons
 .tertiary {
-  background-color: transparent;
-  color: $neutral-100;
-  border: 2px solid $neutral-100;
-  font-weight: 600;
+	background-color: transparent;
+	color: $neutral-100;
+	border: 2px solid $neutral-100;
+	font-weight: 600;
 
-  &.md {
-    padding: 9px 23px;
-  }
+	&.md {
+		padding: 9px 23px;
+	}
 
-  &.sm {
-    padding: 7px 19px;
-  }
+	&.sm {
+		padding: 7px 19px;
+	}
 
-  &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $neutral-700;
-    box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
-  }
+	&:hover:not(:disabled):not(.disabled):not(.loading) {
+		background-color: $neutral-700;
+		box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
+	}
 
-  &:active:not(:disabled):not(.disabled):not(.loading) {
-    background-color: $neutral-700;
-    color: $accent-brand-200;
-    border-color: $accent-brand-200;
-    box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
-    outline: none;
-  }
+	&:active:not(:disabled):not(.disabled):not(.loading) {
+		background-color: $neutral-700;
+		color: $accent-brand-200;
+		border-color: $accent-brand-200;
+		box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
+		outline: none;
+	}
 
-  &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
-    border: 2px solid $neutral-500;
-    outline: none;
-  }
+	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+		border: 2px solid $neutral-500;
+		outline: none;
+	}
 
-  &:disabled,
-  &.disabled {
-    background-color: transparent;
-    color: $neutral-500;
-    border-color: $neutral-300;
-  }
+	&:disabled,
+	&.disabled {
+		background-color: transparent;
+		color: $neutral-500;
+		border-color: $neutral-300;
+	}
 }
 
 // Ghost Button (link)
 .ghost {
-  @include body-primary-medium-lg;
-  background-color: transparent;
-  color: $accent-success-400;
-  padding: 0;
-  font-size: 16px;
-  transition: $transition-fast;
-  border-radius: 0;
-  border: 2px solid transparent;
+	@include body-primary-medium-lg;
+	background-color: transparent;
+	color: $accent-success-400;
+	padding: 0;
+	font-size: 16px;
+	transition: $transition-fast;
+	border-radius: 0;
+	border: 2px solid transparent;
 
-  // Add animated underline setup
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: left calc(100% - 8px);
-  background-repeat: no-repeat;
-  background-size: 0 0px;
-  text-decoration: none;
+	// Add animated underline setup
+	background-image: linear-gradient(currentColor, currentColor);
+	background-position: left calc(100% - 8px);
+	background-repeat: no-repeat;
+	background-size: 0 0px;
+	text-decoration: none;
 
-  &:hover:not(:disabled):not(.disabled):not(.loading) {
-    background-size: 80% 1px;
-    transition: $transition-fast;
-  }
+	&:hover:not(:disabled):not(.disabled):not(.loading) {
+		background-size: 80% 1px;
+		transition: $transition-fast;
+	}
 
-  &:active:not(:disabled):not(.disabled):not(.loading) {
-    color: $accent-success-300;
-  }
+	&:active:not(:disabled):not(.disabled):not(.loading) {
+		color: $accent-success-300;
+	}
 
-  &:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
-    outline: none;
-    color: $accent-success-500;
-  }
+	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+		outline: none;
+		color: $accent-success-500;
+	}
 
-  &:disabled,
-  &.disabled {
-    background-color: transparent;
-    color: $neutral-600;
-    background-size: 0 2px;
-  }
+	&:disabled,
+	&.disabled {
+		background-color: transparent;
+		color: $neutral-600;
+		background-size: 0 2px;
+	}
 }
 
 // Pop-up Button (like secondary but with subtle effects)
 .pop-up {
-  background-color: $neutral-700;
-  color: $neutral-100;
-  font-weight: 600;
+	background-color: $neutral-700;
+	color: $neutral-100;
+	font-weight: 600;
 
-  &.md {
-    padding: 7px 19px;
-    border-radius: 29px;
-  }
+	&.md {
+		padding: 7px 19px;
+		border-radius: 29px;
+	}
 
-  &.sm {
-    padding: 5px 13px;
-    border-radius: 82px;
-  }
- 
-  &:focus:not(:disabled):not(.disabled):not(.loading) {
-    border:none;
-    outline: none;
-  }
+	&.sm {
+		padding: 5px 13px;
+		border-radius: 82px;
+	}
+
+	&:focus:not(:disabled):not(.disabled):not(.loading) {
+		border: none;
+		outline: none;
+	}
 }
 
 .loadingSpinner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
 
-  &.md {
-    width: 20px;
-    height: 20px;
-  }
+	&.md {
+		width: 20px;
+		height: 20px;
+	}
 
-  &.sm {
-    width: 16px;
-    height: 16px;
-  }
+	&.sm {
+		width: 16px;
+		height: 16px;
+	}
 }
 
 .spinner {
-  width: 100%;
-  height: 100%;
-  border: 2px solid transparent;
-  border-top: 2px solid currentColor;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+	width: 100%;
+	height: 100%;
+	border: 2px solid transparent;
+	border-top: 2px solid currentColor;
+	border-radius: 50%;
+	animation: spin 1s linear infinite;
 }
 
 @keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
 }
 
 .arrowIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-  padding: 0;
-  &.md {
-    width: 12px;
-    height: 16px;
-  }
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: transform 0.2s ease;
+	padding: 0;
+	&.md {
+		width: 12px;
+		height: 16px;
+	}
 
-  &.sm {
-    width: 14px;
-    height: 14px;
-    font-size: 10px;
-  }
+	&.sm {
+		width: 14px;
+		height: 14px;
+		font-size: 10px;
+	}
 
-  .button:hover &:not(.loading) {
-    transform: translateX(2px);
-  }
+	.button:hover &:not(.loading) {
+		transform: translateX(2px);
+	}
 }
 
 .linkButton {
-  &.hasArrow {
-    padding-right: 0px;
+	&.hasArrow {
+		padding-right: 0px;
 
-    &.sm {
-      padding-right: 4px;
-    }
-  }
+		&.sm {
+			padding-right: 4px;
+		}
+	}
 }
 
 .content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 500;
-  gap: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 500;
+	gap: 4px;
 
-  .loading & {
-    opacity: 0;
-  }
+	.loading & {
+		opacity: 0;
+	}
 }

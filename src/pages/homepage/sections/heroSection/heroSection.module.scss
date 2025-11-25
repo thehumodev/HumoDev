@@ -1,35 +1,31 @@
 @import '../../../../styles/variables.scss';
 
 .mainContainer {
-  margin-top: 94px;
+	margin-top: 94px;
 }
 .headerContainer {
-  @include flex-center;
-  flex-direction: column;
+	@include flex-center;
+	flex-direction: column;
 }
 
 .textContainer {
-  @include flex-center;
-  gap: 12px;
+	@include flex-center;
+	gap: 12px;
 }
 
 .mainText {
-  @include body-primary-medium-xxl;
-  display: inline-block;
-  
-  background: linear-gradient(
-    90deg,
-    #ffffff 0%, 
-    #454545 50%
-  );
-  
-  background-size: 300% 100%; 
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: inherit;
-  
-  // animation: gradientWave 8s cubic-bezier(0.7, 0, 0.17, 1) forwards;
+	@include body-primary-medium-xxl;
+	display: inline-block;
+
+	background: linear-gradient(90deg, #ffffff 0%, #454545 50%);
+
+	background-size: 300% 100%;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	color: inherit;
+
+	// animation: gradientWave 8s cubic-bezier(0.7, 0, 0.17, 1) forwards;
 }
 
 // @keyframes gradientWave {
@@ -43,52 +39,51 @@
 //     background: linear-gradient(90deg, #454545, white);
 //     background-size: 100%;
 //     background-position: center;
-//     background-clip:text; 
+//     background-clip:text;
 //   }
 // }
 
-
 .secondaryText {
-  @include heading-italic-xl;
-  font-weight: 300;
-  padding-bottom: 10px;
+	@include heading-italic-xl;
+	font-weight: 300;
+	padding-bottom: 10px;
 }
 
 .subTextContainer {
-  @include flex-center;
-  @include heading-primary-md;
-  text-align: center;
-  margin-top: 30px;
-  max-width: 50%;
+	@include flex-center;
+	@include heading-primary-md;
+	text-align: center;
+	margin-top: 30px;
+	max-width: 50%;
 }
 .subText {
-  color: $neutral-500;
+	color: $neutral-500;
 }
 
 .button {
-  margin-top: 50px;
+	margin-top: 50px;
 }
 
 .image {
-  width: 100vw;
-  height: 100vh;
-  margin-left: calc(-50vw + 50%);
-  display: block;
-  object-fit: contain;
+	width: 100vw;
+	height: 100vh;
+	margin-left: calc(-50vw + 50%);
+	display: block;
+	object-fit: contain;
 }
 
 .handsContainer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  gap: 40px;
-  margin-top: 50px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100vw;
+	margin-left: calc(-50vw + 50%);
+	gap: 40px;
+	margin-top: 50px;
 }
 
 .handImage {
-  width: 50%;
-  height: auto;
-  object-fit: cover;
+	width: 50%;
+	height: auto;
+	object-fit: cover;
 }

@@ -1,2 +1,2 @@
-export { HomePage } from "./homepage";
-export { HeroSection } from "./sections";
+export { HomePage } from './homepage';
+export { HeroSection } from './sections';

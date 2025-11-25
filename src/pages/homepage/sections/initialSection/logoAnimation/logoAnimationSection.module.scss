@@ -1,65 +1,65 @@
 @import '../../../../../styles/variables.scss';
 
 .container {
-  @include fixed-full;
-  @include flex-center;
-  @include gpu-accelerated;
-  
-  z-index: 50;
-  
-  // Ensure it covers everything
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+	@include fixed-full;
+	@include flex-center;
+	@include gpu-accelerated;
+
+	z-index: 50;
+
+	// Ensure it covers everything
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
 }
 
 .logoContainer {
-  @include flex-center;
-  @include gpu-accelerated;
-  
-  // Ensure container stays properly positioned during animation
-  position: relative;
-  
-  // Allow interactions (clicks, hovers, etc.)
-  pointer-events: auto;
-  
-  // Ensure container has proper size for interaction
-  min-width: 80px;
-  min-height: 80px;
-  user-select: none;
-  
-  // Smooth hover effect for interactivity
-  transition: filter 0.3s ease;
-  
-  // Make sure logo appears in front of navbar
-  z-index: 100;
+	@include flex-center;
+	@include gpu-accelerated;
+
+	// Ensure container stays properly positioned during animation
+	position: relative;
+
+	// Allow interactions (clicks, hovers, etc.)
+	pointer-events: auto;
+
+	// Ensure container has proper size for interaction
+	min-width: 80px;
+	min-height: 80px;
+	user-select: none;
+
+	// Smooth hover effect for interactivity
+	transition: filter 0.3s ease;
+
+	// Make sure logo appears in front of navbar
+	z-index: 100;
 }
 
 .logo {
-  @include no-select;
-  @include gpu-accelerated;
-  
-  // Default sizing (can be overridden by props)
-  max-width: 90vw;
-  max-height: 90vh;
-  
-  // Maintain aspect ratio
-  object-fit: contain;
-  
-  // Remove transitions since Framer Motion handles animations
-  transition: none;
-  
-  // Don't interfere with container's pointer events
-  pointer-events: none;
-  
-  // Ensure crisp rendering
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-  
-  // Ensure proper positioning for animation
-  position: relative;
-  
-  // Prevent any layout shifts
-  display: block;
+	@include no-select;
+	@include gpu-accelerated;
+
+	// Default sizing (can be overridden by props)
+	max-width: 90vw;
+	max-height: 90vh;
+
+	// Maintain aspect ratio
+	object-fit: contain;
+
+	// Remove transitions since Framer Motion handles animations
+	transition: none;
+
+	// Don't interfere with container's pointer events
+	pointer-events: none;
+
+	// Ensure crisp rendering
+	image-rendering: -webkit-optimize-contrast;
+	image-rendering: crisp-edges;
+
+	// Ensure proper positioning for animation
+	position: relative;
+
+	// Prevent any layout shifts
+	display: block;
 }

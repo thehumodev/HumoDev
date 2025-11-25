@@ -1,44 +1,44 @@
 // HUMO Color System v2.1 - Updated with Large Body Text Sizes
 
 // Neutrals
-$neutral-100: #FFFFFF;
-$neutral-200: #F2F2F2;
-$neutral-300: #DADAD8;
-$neutral-500: #ACACAC;
+$neutral-100: #ffffff;
+$neutral-200: #f2f2f2;
+$neutral-300: #dadad8;
+$neutral-500: #acacac;
 $neutral-600: #464646;
-$neutral-700: #28282C;
-$neutral-800: #0E0E0E;
+$neutral-700: #28282c;
+$neutral-800: #0e0e0e;
 
 // Accent Brand
-$accent-brand-100: #E7E7FE;
-$accent-brand-200: #D0CFFE;
-$accent-brand-300: #5B57FD;
-$accent-brand-400: #160FFD;
+$accent-brand-100: #e7e7fe;
+$accent-brand-200: #d0cffe;
+$accent-brand-300: #5b57fd;
+$accent-brand-400: #160ffd;
 
 // Accent Error
-$accent-error-100: #FFEBE5;
-$accent-error-200: #FFD8CC;
-$accent-error-300: #FF784C;
-$accent-error-400: #FF3F00;
-$accent-error-500: #CC3200;
+$accent-error-100: #ffebe5;
+$accent-error-200: #ffd8cc;
+$accent-error-300: #ff784c;
+$accent-error-400: #ff3f00;
+$accent-error-500: #cc3200;
 $accent-error-600: #661900;
-$accent-error-700: #4C1200;
+$accent-error-700: #4c1200;
 
 // Accent Success
-$accent-success-100: #E5FFF0;
-$accent-success-200: #CCFFE2;
-$accent-success-300: #4CFF9A;
-$accent-success-400: #00FF6F;
-$accent-success-500: #00CC58;
-$accent-success-600: #00662C;
-$accent-success-700: #004C21;
+$accent-success-100: #e5fff0;
+$accent-success-200: #ccffe2;
+$accent-success-300: #4cff9a;
+$accent-success-400: #00ff6f;
+$accent-success-500: #00cc58;
+$accent-success-600: #00662c;
+$accent-success-700: #004c21;
 
 // Accent Warning
-$accent-warning-100: #FFF7E5;
-$accent-warning-200: #FFF0CC;
-$accent-warning-300: #FFCA4C;
-$accent-warning-400: #FFB400;
-$accent-warning-500: #CC9000;
+$accent-warning-100: #fff7e5;
+$accent-warning-200: #fff0cc;
+$accent-warning-300: #ffca4c;
+$accent-warning-400: #ffb400;
+$accent-warning-500: #cc9000;
 
 // Semantic Colors - Dark Mode (Default)
 $bg-primary: $neutral-800;
@@ -109,7 +109,12 @@ $breakpoint-2xl: 1536px;
 // Typography - Font Families
 $ff-heading: 'Awesome Serif VAR', serif;
 $ff-heading-primary: 'Awesome Serif Light Tall', serif;
-$ff-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$ff-body:
+	'Poppins',
+	-apple-system,
+	BlinkMacSystemFont,
+	'Segoe UI',
+	sans-serif;
 $ff-mono: 'SplineSansMono', 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
 
 // Typography - Font Weights
@@ -120,56 +125,56 @@ $fw-bold: 700;
 
 // Typography - Heading Sizes (Awesome Serif VAR)
 $font-size-heading-primary-xl: 72px;
-$lh-heading-primary-xl: 1.10;
+$lh-heading-primary-xl: 1.1;
 
 $font-size-heading-secondary-xl: 72px;
-$lh-heading-secondary-xl: 1.10;
+$lh-heading-secondary-xl: 1.1;
 
 $font-size-heading-primary-lg: 48px;
 $lh-heading-primary-lg: 1.15;
 
 $font-size-heading-secondary-lg: 48px;
-$lh-heading-secondary-lg: 1.10;
+$lh-heading-secondary-lg: 1.1;
 
 $font-size-heading-primary-md: 36px;
-$lh-heading-primary-md: 1.20;
+$lh-heading-primary-md: 1.2;
 
 $font-size-heading-secondary-md: 36px;
-$lh-heading-secondary-md: 1.10;
+$lh-heading-secondary-md: 1.1;
 
 $font-size-heading-primary-sm: 24px;
 $lh-heading-primary-sm: 1.25;
 
 $font-size-heading-secondary-sm: 24px;
-$lh-heading-secondary-sm: 1.10;
+$lh-heading-secondary-sm: 1.1;
 
 // Typography - Body Text Sizes (Poppins)
 $font-size-body-primary-xxl: 72px;
-$lh-body-primary-xxl: 1.10;
+$lh-body-primary-xxl: 1.1;
 
 $font-size-body-primary-xl: 48px;
 $lh-body-primary-xl: 1.15;
 
 $font-size-body-primary-lg: 18px;
-$lh-body-primary-lg: 1.60;
+$lh-body-primary-lg: 1.6;
 
 $font-size-body-primary-md: 16px;
-$lh-body-primary-md: 1.60;
+$lh-body-primary-md: 1.6;
 
 $font-size-body-secondary-sm: 14px;
-$lh-body-secondary-sm: 1.50;
+$lh-body-secondary-sm: 1.5;
 
 $font-size-body-secondary-xs: 12px;
-$lh-body-secondary-xs: 1.40;
+$lh-body-secondary-xs: 1.4;
 
 // Typography - UI & Meta Sizes (SplineSansMono)
 $font-size-mono-lg: 16px;
 $font-size-mono-md: 14px;
-$lh-mono-md: 1.30;
+$lh-mono-md: 1.3;
 $ls-mono-md: -0.02em;
 
 $font-size-mono-sm: 12px;
-$lh-mono-sm: 1.20;
+$lh-mono-sm: 1.2;
 $ls-mono-sm: -0.01em;
 
 // Smooth Scrolling Variables
@@ -179,526 +184,524 @@ $scroll-offset: 80px; // For fixed header offset
 
 // Typography - Mixins
 @mixin base-typography {
-  margin: 0;
-  padding: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	margin: 0;
+	padding: 0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 // Color Theme Mixins
 @mixin dark-theme {
-  background-color: $bg-primary;
-  color: $text-primary;
+	background-color: $bg-primary;
+	color: $text-primary;
 }
 
 @mixin light-theme {
-  background-color: $bg-light-primary;
-  color: $text-light-primary;
+	background-color: $bg-light-primary;
+	color: $text-light-primary;
 }
 
 @mixin accent-button($accent-bg, $accent-text) {
-  background-color: $accent-bg;
-  color: $accent-text;
-  border: none;
-  border-radius: 8px;
-  padding: 12px 24px;
-  font-weight: $fw-medium;
-  cursor: pointer;
-  transition: all 0.2s ease;
+	background-color: $accent-bg;
+	color: $accent-text;
+	border: none;
+	border-radius: 8px;
+	padding: 12px 24px;
+	font-weight: $fw-medium;
+	cursor: pointer;
+	transition: all 0.2s ease;
 
-  &:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
-  }
+	&:hover {
+		opacity: 0.9;
+		transform: translateY(-1px);
+	}
 
-  &:active {
-    transform: translateY(0);
-  }
+	&:active {
+		transform: translateY(0);
+	}
 }
 
 // Smooth Scrolling Mixins
 @mixin smooth-scroll-container {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  overflow-y: auto;
+	scroll-behavior: smooth;
+	overflow-x: hidden;
+	overflow-y: auto;
 }
 
 @mixin scroll-snap-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
+	scroll-snap-align: start;
+	scroll-snap-stop: always;
 }
 
 @mixin parallax-element($speed: 0.5) {
-  will-change: transform;
-  transform: translateZ(0);
-  transition: transform $scroll-duration $scroll-easing;
+	will-change: transform;
+	transform: translateZ(0);
+	transition: transform $scroll-duration $scroll-easing;
 }
 
 // Heading Mixins
 @mixin heading-primary-xl {
-  @include base-typography;
-  font-family: $ff-heading-primary;
-  font-size: $font-size-heading-primary-xl;
-  line-height: $lh-heading-primary-xl;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading-primary;
+	font-size: $font-size-heading-primary-xl;
+	line-height: $lh-heading-primary-xl;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin heading-secondary-xl {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-secondary-xl;
-  line-height: $lh-heading-secondary-xl;
-  font-weight: $fw-regular;
-  font-style: italic;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-secondary-xl;
+	line-height: $lh-heading-secondary-xl;
+	font-weight: $fw-regular;
+	font-style: italic;
+	color: $text-primary;
 }
 
 @mixin heading-italic-xl {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-primary-xl;
-  line-height: $lh-heading-primary-xl;
-  font-weight: $fw-regular;
-  font-style: italic;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-primary-xl;
+	line-height: $lh-heading-primary-xl;
+	font-weight: $fw-regular;
+	font-style: italic;
+	color: $text-primary;
 }
 
 @mixin heading-primary-lg {
-  @include base-typography;
-  font-family: $ff-heading-primary;
-  font-size: $font-size-heading-primary-lg;
-  line-height: $lh-heading-primary-lg;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading-primary;
+	font-size: $font-size-heading-primary-lg;
+	line-height: $lh-heading-primary-lg;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin heading-secondary-lg {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-secondary-lg;
-  line-height: $lh-heading-secondary-lg;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-secondary-lg;
+	line-height: $lh-heading-secondary-lg;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin heading-italic-lg {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-primary-lg;
-  line-height: $lh-heading-primary-lg;
-  font-weight: $fw-regular;
-  font-style: italic;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-primary-lg;
+	line-height: $lh-heading-primary-lg;
+	font-weight: $fw-regular;
+	font-style: italic;
+	color: $text-primary;
 }
 
 @mixin heading-primary-md {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-primary-md;
-  line-height: $lh-heading-primary-md;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-primary-md;
+	line-height: $lh-heading-primary-md;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin heading-secondary-md {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-secondary-md;
-  line-height: $lh-heading-secondary-md;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-secondary-md;
+	line-height: $lh-heading-secondary-md;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin heading-italic-md {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-primary-md;
-  line-height: $lh-heading-primary-md;
-  font-weight: $fw-regular;
-  font-style: italic;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-primary-md;
+	line-height: $lh-heading-primary-md;
+	font-weight: $fw-regular;
+	font-style: italic;
+	color: $text-primary;
 }
 
 @mixin heading-primary-sm {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-primary-sm;
-  line-height: $lh-heading-primary-sm;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-primary-sm;
+	line-height: $lh-heading-primary-sm;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin heading-secondary-sm {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-secondary-sm;
-  line-height: $lh-heading-secondary-sm;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-secondary-sm;
+	line-height: $lh-heading-secondary-sm;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin heading-italic-sm {
-  @include base-typography;
-  font-family: $ff-heading;
-  font-size: $font-size-heading-primary-sm;
-  line-height: $lh-heading-primary-sm;
-  font-weight: $fw-regular;
-  font-style: italic;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-heading;
+	font-size: $font-size-heading-primary-sm;
+	line-height: $lh-heading-primary-sm;
+	font-weight: $fw-regular;
+	font-style: italic;
+	color: $text-primary;
 }
 
 // Body Text Mixins - XXL (72px)
 @mixin body-primary-bold-xxl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xxl;
-  line-height: $lh-body-primary-xxl;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xxl;
+	line-height: $lh-body-primary-xxl;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-semibold-xxl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xxl;
-  line-height: $lh-body-primary-xxl;
-  font-weight: $fw-semibold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xxl;
+	line-height: $lh-body-primary-xxl;
+	font-weight: $fw-semibold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-medium-xxl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xxl;
-  line-height: $lh-body-primary-xxl;
-  font-weight: $fw-medium;
-  font-style: normal;
-  color: $text-primary;
-  letter-spacing: -4px;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xxl;
+	line-height: $lh-body-primary-xxl;
+	font-weight: $fw-medium;
+	font-style: normal;
+	color: $text-primary;
+	letter-spacing: -4px;
 }
 
 @mixin body-primary-regular-xxl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xxl;
-  line-height: $lh-body-primary-xxl;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xxl;
+	line-height: $lh-body-primary-xxl;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 // Body Text Mixins - XL (48px)
 @mixin body-primary-bold-xl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xl;
-  line-height: $lh-body-primary-xl;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xl;
+	line-height: $lh-body-primary-xl;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-semibold-xl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xl;
-  line-height: $lh-body-primary-xl;
-  font-weight: $fw-semibold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xl;
+	line-height: $lh-body-primary-xl;
+	font-weight: $fw-semibold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-medium-xl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xl;
-  line-height: $lh-body-primary-xl;
-  font-weight: $fw-medium;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xl;
+	line-height: $lh-body-primary-xl;
+	font-weight: $fw-medium;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-regular-xl {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-xl;
-  line-height: $lh-body-primary-xl;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-xl;
+	line-height: $lh-body-primary-xl;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 // Body Text Mixins - LG (18px)
 @mixin body-primary-bold-lg {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-lg;
-  line-height: $lh-body-primary-lg;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-lg;
+	line-height: $lh-body-primary-lg;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-semibold-lg {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-lg;
-  line-height: $lh-body-primary-lg;
-  font-weight: $fw-semibold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-lg;
+	line-height: $lh-body-primary-lg;
+	font-weight: $fw-semibold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-medium-lg {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-lg;
-  line-height: $lh-body-primary-lg;
-  font-weight: $fw-medium;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-lg;
+	line-height: $lh-body-primary-lg;
+	font-weight: $fw-medium;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-regular-lg {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-lg;
-  line-height: $lh-body-primary-lg;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-lg;
+	line-height: $lh-body-primary-lg;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-bold-md {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-md;
-  line-height: $lh-body-primary-md;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-md;
+	line-height: $lh-body-primary-md;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-primary-regular-md {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-primary-md;
-  line-height: $lh-body-primary-md;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-primary-md;
+	line-height: $lh-body-primary-md;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin body-secondary-bold-sm {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-secondary-sm;
-  line-height: $lh-body-secondary-sm;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-secondary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-secondary-sm;
+	line-height: $lh-body-secondary-sm;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-secondary;
 }
 
 @mixin body-secondary-regular-sm {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-secondary-sm;
-  line-height: $lh-body-secondary-sm;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-secondary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-secondary-sm;
+	line-height: $lh-body-secondary-sm;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-secondary;
 }
 
 @mixin body-secondary-bold-xs {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-secondary-xs;
-  line-height: $lh-body-secondary-xs;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-secondary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-secondary-xs;
+	line-height: $lh-body-secondary-xs;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-secondary;
 }
 
 @mixin body-secondary-regular-xs {
-  @include base-typography;
-  font-family: $ff-body;
-  font-size: $font-size-body-secondary-xs;
-  line-height: $lh-body-secondary-xs;
-  font-weight: $fw-regular;
-  font-style: normal;
-  color: $text-secondary;
+	@include base-typography;
+	font-family: $ff-body;
+	font-size: $font-size-body-secondary-xs;
+	line-height: $lh-body-secondary-xs;
+	font-weight: $fw-regular;
+	font-style: normal;
+	color: $text-secondary;
 }
 
 // Mono Text Mixins
 @mixin mono-bold-md {
-  @include base-typography;
-  font-family: $ff-mono;
-  font-size: $font-size-mono-md;
-  line-height: $lh-mono-md;
-  letter-spacing: $ls-mono-md;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-mono;
+	font-size: $font-size-mono-md;
+	line-height: $lh-mono-md;
+	letter-spacing: $ls-mono-md;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin mono-medium-lg {
-  @include base-typography;
-  font-family: $ff-mono;
-  font-size: $font-size-mono-lg;
-  line-height: $lh-mono-md;
-  letter-spacing: $ls-mono-md;
-  font-weight: $fw-medium;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-mono;
+	font-size: $font-size-mono-lg;
+	line-height: $lh-mono-md;
+	letter-spacing: $ls-mono-md;
+	font-weight: $fw-medium;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin mono-medium-md {
-  @include base-typography;
-  font-family: $ff-mono;
-  font-size: $font-size-mono-md;
-  line-height: $lh-mono-md;
-  letter-spacing: $ls-mono-md;
-  font-weight: $fw-medium;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-mono;
+	font-size: $font-size-mono-md;
+	line-height: $lh-mono-md;
+	letter-spacing: $ls-mono-md;
+	font-weight: $fw-medium;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin mono-bold-sm {
-  @include base-typography;
-  font-family: $ff-mono;
-  font-size: $font-size-mono-sm;
-  line-height: $lh-mono-sm;
-  letter-spacing: $ls-mono-sm;
-  font-weight: $fw-bold;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-mono;
+	font-size: $font-size-mono-sm;
+	line-height: $lh-mono-sm;
+	letter-spacing: $ls-mono-sm;
+	font-weight: $fw-bold;
+	font-style: normal;
+	color: $text-primary;
 }
 
 @mixin mono-medium-sm {
-  @include base-typography;
-  font-family: $ff-mono;
-  font-size: $font-size-mono-sm;
-  line-height: $lh-mono-sm;
-  letter-spacing: $ls-mono-sm;
-  font-weight: $fw-medium;
-  font-style: normal;
-  color: $text-primary;
+	@include base-typography;
+	font-family: $ff-mono;
+	font-size: $font-size-mono-sm;
+	line-height: $lh-mono-sm;
+	letter-spacing: $ls-mono-sm;
+	font-weight: $fw-medium;
+	font-style: normal;
+	color: $text-primary;
 }
 
 // Existing Mixins
 @mixin flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 @mixin fixed-full {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
 }
 
 @mixin gpu-accelerated {
-  transform: translateZ(0);
-  will-change: transform, opacity;
+	transform: translateZ(0);
+	will-change: transform, opacity;
 }
 
 @mixin no-select {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
 }
 
 @mixin text-shadow {
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 // Animations
 @keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+	to {
+		transform: rotate(360deg);
+	}
 }
 
 @keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
 
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
+	50% {
+		opacity: 0.5;
+	}
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
+	from {
+		opacity: 0;
+	}
 
-  to {
-    opacity: 1;
-  }
+	to {
+		opacity: 1;
+	}
 }
 
 @keyframes slideUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
 
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
 }
 
 @keyframes bounce {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
 
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
+	50% {
+		transform: translateY(-10px);
+	}
 }
 
 @keyframes smoothScroll {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
+	from {
+		transform: translateY(20px);
+		opacity: 0;
+	}
 
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
 }
 
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }

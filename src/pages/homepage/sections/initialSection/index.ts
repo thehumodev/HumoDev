@@ -1,1 +1,1 @@
-export { InitialSection } from "./initialSection";
+export { InitialSection } from './initialSection';

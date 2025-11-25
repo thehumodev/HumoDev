@@ -1,1 +1,1 @@
-export { AutoPlaySection } from "./autoPlaySection";
+export { AutoPlaySection } from './autoPlaySection';

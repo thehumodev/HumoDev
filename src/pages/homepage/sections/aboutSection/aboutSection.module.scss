@@ -1,15 +1,13 @@
-
-.mainContainer{
-    @include flex-center;
-    flex-direction: column;
-    margin-top: 50px
-
+.mainContainer {
+	@include flex-center;
+	flex-direction: column;
+	margin-top: 50px;
 }
 
-.textContainer{
-    @include flex-center;
-    flex-direction: column;
-    width: 50%;
-    margin-bottom: 30px;
-    gap: 30px;
+.textContainer {
+	@include flex-center;
+	flex-direction: column;
+	width: 50%;
+	margin-bottom: 30px;
+	gap: 30px;
 }

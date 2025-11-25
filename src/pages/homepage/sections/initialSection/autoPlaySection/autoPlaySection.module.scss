@@ -1,34 +1,34 @@
-@import "../../../../../styles/variables.scss";
+@import '../../../../../styles/variables.scss';
 
 .container {
-  @include fixed-full;
-  background-color: $color-black;
-  @include flex-center;
-  z-index: 10;
+	@include fixed-full;
+	background-color: $color-black;
+	@include flex-center;
+	z-index: 10;
 }
 
 .background {
-  position: absolute;
-  inset: 0;
-  background-color: $color-black;
+	position: absolute;
+	inset: 0;
+	background-color: $color-black;
 }
 
 .videoContainer {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  @include flex-center;
-  overflow: hidden; // Important for cover behavior
+	position: relative;
+	width: 100%;
+	height: 100%;
+	@include flex-center;
+	overflow: hidden; // Important for cover behavior
 }
 
 .video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; // Changed from contain
-  transition: opacity 0.5s ease;
-  opacity: 0;
-  
-  &.videoLoaded {
-    opacity: 1;
-  }
+	width: 100%;
+	height: 100%;
+	object-fit: cover; // Changed from contain
+	transition: opacity 0.5s ease;
+	opacity: 0;
+
+	&.videoLoaded {
+		opacity: 1;
+	}
 }
