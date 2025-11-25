@@ -13,7 +13,7 @@ interface Props {
 }
 
 const STORAGE_KEYS = {
-  VIDEO_PLAYED: 'videoPlayed',
+  VIDEO_PLAYED: "videoPlayed",
 } as const;
 
 export const LogoAnimation: React.FC<Props> = ({
@@ -26,12 +26,14 @@ export const LogoAnimation: React.FC<Props> = ({
 }) => {
   const backgroundControls = useAnimationControls();
   const logoControls = useAnimationControls();
-  const isFirstLoad = sessionStorage.getItem(STORAGE_KEYS.VIDEO_PLAYED) !== "true";
+  const isFirstLoad =
+    sessionStorage.getItem(STORAGE_KEYS.VIDEO_PLAYED) !== "true";
 
   // Apply the same scale as the video
-  const scaledLogoSize = typeof logoSize === "number" 
-    ? logoSize * videoScaleData.scale 
-    : parseFloat(String(logoSize)) * videoScaleData.scale;
+  const scaledLogoSize =
+    typeof logoSize === "number"
+      ? logoSize * videoScaleData.scale
+      : parseFloat(String(logoSize)) * videoScaleData.scale;
 
   useEffect(() => {
     const runAnimationSequence = async () => {
@@ -59,7 +61,7 @@ export const LogoAnimation: React.FC<Props> = ({
         });
 
         await new Promise((resolve) => setTimeout(resolve, 250));
-        
+
         sessionStorage.setItem(STORAGE_KEYS.VIDEO_PLAYED, "true");
         setShowMainPage(true);
 

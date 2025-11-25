@@ -5,7 +5,7 @@ import { InitialSection } from "./pages/initialSection";
 
 function App() {
   const [showMainPage, setShowMainPage] = useState<boolean>(false);
-  
+
   return (
     <div className={styles.app}>
       {showMainPage ? (

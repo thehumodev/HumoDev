@@ -16,7 +16,12 @@ export function Navbar() {
           }}
         />
         <div className={classes.linkContainer}>
-          <Typography size="lg" type="mono" variant="medium" onClick={() => console.log('Clicked ABOUT')}>
+          <Typography
+            size="lg"
+            type="mono"
+            variant="medium"
+            onClick={() => console.log("Clicked ABOUT")}
+          >
             ABOUT
           </Typography>
           <Typography size="lg" type="mono" variant="medium">
@@ -32,7 +37,9 @@ export function Navbar() {
             PEOPLE
           </Typography>
         </div>
-        <Button as="link" size="md" variant="ghost" href="gay">Let's Talk</Button>
+        <Button as="link" size="md" variant="ghost" href="gay">
+          Let's Talk
+        </Button>
       </div>
     </div>
   );

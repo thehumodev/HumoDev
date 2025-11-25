@@ -1,23 +1,23 @@
-import React from 'react';
-import { ButtonProps, isLinkButton, isButtonElement } from './buttonTypes';
-import styles from './Button.module.scss';
+import React from "react";
+import { ButtonProps, isLinkButton, isButtonElement } from "./buttonTypes";
+import styles from "./Button.module.scss";
 
 // Loading Spinner Component
-const LoadingSpinner: React.FC<{ size: 'md' | 'sm' }> = ({ size }) => (
+const LoadingSpinner: React.FC<{ size: "md" | "sm" }> = ({ size }) => (
   <div className={`${styles.loadingSpinner} ${styles[size]}`}>
     <div className={styles.spinner} />
   </div>
 );
 
 export const Button: React.FC<ButtonProps> = (props) => {
-  const { 
-    children, 
-    className = '', 
-    variant, 
-    size, 
-    loading = false, 
+  const {
+    children,
+    className = "",
+    variant,
+    size,
+    loading = false,
     disabled = false,
-    ...restProps 
+    ...restProps
   } = props;
 
   // Generate CSS classes
@@ -26,11 +26,13 @@ export const Button: React.FC<ButtonProps> = (props) => {
     styles[variant],
     styles[size],
     loading && styles.loading,
-    (disabled && styles.disabled) || '',
+    (disabled && styles.disabled) || "",
     isLinkButton(props) && styles.linkButton,
     isLinkButton(props) && styles.hasArrow,
-    className
-  ].filter(Boolean).join(' ');
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   // Common content for both button and link
   const buttonContent = (
@@ -38,7 +40,9 @@ export const Button: React.FC<ButtonProps> = (props) => {
       {loading && <LoadingSpinner size={size} />}
       <span className={styles.content}>
         {children}
-        {(isLinkButton(props)|| variant==="pop-up" )&& !loading && <span className={`${styles.arrowIcon} ${styles[size]}`}>{">"}</span>}
+        {(isLinkButton(props) || variant === "pop-up") && !loading && (
+          <span className={`${styles.arrowIcon} ${styles[size]}`}>{">"}</span>
+        )}
       </span>
     </>
   );
@@ -46,13 +50,13 @@ export const Button: React.FC<ButtonProps> = (props) => {
   // Render as link/anchor
   if (isLinkButton(props)) {
     const { href, target, rel, onClick, ...linkProps } = restProps as any;
-    
+
     return (
       <a
         className={buttonClasses}
         href={disabled || loading ? undefined : href}
         target={disabled || loading ? undefined : target}
-        rel={rel || (target === '_blank' ? 'noopener noreferrer' : undefined)}
+        rel={rel || (target === "_blank" ? "noopener noreferrer" : undefined)}
         onClick={disabled || loading ? undefined : onClick}
         aria-disabled={disabled || loading}
         role="button"
@@ -66,8 +70,8 @@ export const Button: React.FC<ButtonProps> = (props) => {
 
   // Render as button (default)
   if (isButtonElement(props)) {
-    const { type = 'button', onClick, ...buttonProps } = restProps as any;
-    
+    const { type = "button", onClick, ...buttonProps } = restProps as any;
+
     return (
       <button
         className={buttonClasses}

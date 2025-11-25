@@ -9,7 +9,8 @@ interface Props {
 
 export function InitialSection(props: Props) {
   const { setShowMainPage } = props;
-  const { showVideo, showLogoAnimation, handleVideoComplete, videoScaleData } = useInitialSection();
+  const { showVideo, showLogoAnimation, handleVideoComplete, videoScaleData } =
+    useInitialSection();
 
   return (
     <>
@@ -33,7 +34,7 @@ export function InitialSection(props: Props) {
             zIndex: 30,
           }}
         >
-          <LogoAnimation 
+          <LogoAnimation
             setShowMainPage={setShowMainPage}
             videoScaleData={videoScaleData}
           />
