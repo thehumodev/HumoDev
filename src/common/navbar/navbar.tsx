@@ -26,10 +26,10 @@ export function Navbar() {
 						SERVICES
 					</Typography>
 					<Typography size="lg" type="mono" variant="medium">
-						PROCESS
+						PEOPLE
 					</Typography>
 					<Typography size="lg" type="mono" variant="medium">
-						PEOPLE
+						PROCESS
 					</Typography>
 				</div>
 				<Button as="link" size="md" variant="ghost" href="gay">

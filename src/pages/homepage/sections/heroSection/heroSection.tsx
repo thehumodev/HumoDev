@@ -1,6 +1,5 @@
-import { Typography } from '@/components';
+import { Button, Typography } from '@/components';
 import classes from './heroSection.module.scss';
-import { Button } from '@/components/button/button';
 
 export function HeroSection() {
 	return (
@@ -26,8 +25,8 @@ export function HeroSection() {
 				</Button>
 			</div>
 			<div className={classes.handsContainer}>
-				<img src="/assets/images/leftHand.png" alt="Left hand" className={classes.handImage} />
-				<img src="/assets/images/rightHand.png" alt="Right hand" className={classes.handImage} />
+				<img src="/assets/images/leftHand.webp" alt="Left hand" className={classes.handImage} />
+				<img src="/assets/images/rightHand.webp" alt="Right hand" className={classes.handImage} />
 			</div>
 		</div>
 	);
