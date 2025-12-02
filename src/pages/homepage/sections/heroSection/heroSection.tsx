@@ -16,7 +16,7 @@ export function HeroSection() {
 					<span className={classes.secondaryText}>together.</span>
 				</div>
 				<div className={classes.subTextContainer}>
-					<Typography className={classes.subText} size="md" type="body" variant="primary" weight="medium">
+					<Typography className={classes.subText} size="md" type="body" variant="primary" weight="regular">
 						We work together with businesses (of all sizes), to help them thrive with tailored digital solutions.
 					</Typography>
 				</div>

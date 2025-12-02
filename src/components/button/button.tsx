@@ -1,5 +1,5 @@
 import React from 'react';
-import { ButtonProps, isLinkButton, isButtonElement } from './buttonTypes';
+import { ButtonProps, isLinkButton, isButtonElement } from '../../types/buttonTypes';
 import styles from './Button.module.scss';
 
 // Loading Spinner Component

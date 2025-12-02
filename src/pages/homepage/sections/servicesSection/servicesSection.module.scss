@@ -1,5 +1,51 @@
 @import '../../../../styles/variables.scss';
 
 .mainContainer {
+	@include flex-center;
 	margin-top: 140px;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.headingContainer {
+	width: 100%;
+}
+
+.cardsWrapper {
+	position: relative;
+	width: 100%;
+	max-height: 380px;
+	overflow: hidden;
+}
+
+.cardsContainer {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	width: 100%;
+	align-items: end;
+}
+
+.seeMoreButtonWrapper {
+	position: absolute;
+	bottom: 8%;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+}
+
+.seeMoreButton {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 12px 24px;
+	font-family: $ff-body;
+	font-size: 14px;
+	font-weight: $fw-medium;
+	white-space: nowrap;
+}
+
+.arrow {
+	font-size: 18px;
+	line-height: 1;
 }

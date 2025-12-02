@@ -3,7 +3,6 @@ import classes from './navbar.module.scss';
 
 export function Navbar() {
 	return (
-		<div className={classes.mainContainer}>
 			<div className={classes.container}>
 				<img
 					src="../../../public/assets/icons/HumoLogo.svg"
@@ -11,31 +10,30 @@ export function Navbar() {
 					// className={`${styles.logo} ${logoClassName}`}
 					style={{
 						width: 80,
-						height: 80,
+						height: 67,
 						marginTop: 0,
 					}}
 				/>
 				<div className={classes.linkContainer}>
-					<Typography size="lg" type="mono" variant="medium" onClick={() => console.log('Clicked ABOUT')}>
+					<Typography size="md" type="mono" variant="medium" onClick={() => console.log('Clicked ABOUT')}>
 						ABOUT
 					</Typography>
-					<Typography size="lg" type="mono" variant="medium">
+					<Typography size="md" type="mono" variant="medium">
 						PROJECTS
 					</Typography>
-					<Typography size="lg" type="mono" variant="medium">
+					<Typography size="md" type="mono" variant="medium">
 						SERVICES
 					</Typography>
-					<Typography size="lg" type="mono" variant="medium">
+					<Typography size="md" type="mono" variant="medium">
 						PEOPLE
 					</Typography>
-					<Typography size="lg" type="mono" variant="medium">
+					<Typography size="md" type="mono" variant="medium">
 						PROCESS
 					</Typography>
 				</div>
-				<Button as="link" size="md" variant="ghost" href="gay">
+				<Button as="link" size="md" className={classes.button} variant="ghost" href="gay">
 					Let's Talk
 				</Button>
 			</div>
-		</div>
 	);
 }

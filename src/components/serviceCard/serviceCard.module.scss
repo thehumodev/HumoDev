@@ -1,0 +1,84 @@
+@import '../../styles/variables.scss';
+
+.card {
+	position: relative;
+	padding: 20px 12px;
+	border: 2px solid $neutral-600;
+	border-radius: 20px;
+	display: flex;
+	flex-direction: column;
+	background-color: transparent;
+}
+
+.featured {
+	padding-top: 20px;
+}
+
+.featuredBadge {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 14px;
+	background-color: $accent-success-700;
+	border-radius: 20px;
+	font-family: $ff-body;
+	font-size: 12px;
+	font-weight: $fw-semibold;
+	color: $accent-success-400;
+	letter-spacing: 0.5px;
+	width: fit-content;
+	margin-bottom: 16px;
+}
+
+.featuredIcon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 14px;
+	height: 14px;
+}
+
+.cardContent {
+	display: flex;
+	flex-direction: column;
+}
+
+.cardTitleContainer {
+	@include flex-center;
+	justify-content: flex-start;
+	flex-direction: row;
+	gap: 8px;
+}
+
+.title {
+	font-size: 24px;
+	margin-bottom: 10px;
+}
+
+.titleDescription {
+	font-size: 14px;
+	color: $text-secondary;
+	margin: 0;
+}
+
+.description {
+	margin-bottom: 10px;
+}
+
+.buttonContainer {
+	width: 100%;
+	border-top: 2px solid $neutral-700;
+}
+
+.button {
+	width: 100%;
+	margin-top: 16px;
+}
+
+// Blurred variant
+.blurred {
+	filter: blur(4px);
+	pointer-events: none;
+	user-select: none;
+	align-self: start;
+}

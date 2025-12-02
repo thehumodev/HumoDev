@@ -13,7 +13,7 @@ export type {
 	LinkHTMLProps,
 	LoadingSpinnerProps,
 	ArrowIconProps,
-} from './buttonTypes';
+} from '../../types/buttonTypes';
 
 // Export type guards for advanced usage
-export { isLinkButton, isButtonElement } from './buttonTypes';
+export { isLinkButton, isButtonElement } from '../../types/buttonTypes';

@@ -319,8 +319,8 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-weight: 500;
-	gap: 4px;
+	// font-weight: 500;
+	gap: 0px;
 
 	.loading & {
 		opacity: 0;
