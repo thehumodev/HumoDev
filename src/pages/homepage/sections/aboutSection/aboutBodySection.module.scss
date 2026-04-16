@@ -1,0 +1,25 @@
+@import '../../../../styles/variables.scss';
+
+.mainContainer {
+	@include flex-center;
+	flex-direction: column;
+	gap: 40px;
+	text-align: center;
+}
+
+.body {
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 36px;
+	line-height: 110%;
+	letter-spacing: -0.03em;
+	color: $neutral-200;
+	text-align: center;
+	margin: 0;
+	max-width: 80%;
+}
+
+.humo {
+	font-family: $ff-mono;
+	font-weight: $fw-semibold;
+}

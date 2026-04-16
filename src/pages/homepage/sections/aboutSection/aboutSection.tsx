@@ -1,27 +1,50 @@
-import { Button, SectionHeading } from '@/components';
+import { motion } from 'framer-motion';
+import { Typography } from '@/components';
 import classes from './aboutSection.module.scss';
 
-export const AboutSection = () => {
+type Props = { isActive?: boolean };
+
+export const AboutSection = ({ isActive = false }: Props) => {
 	return (
 		<div className={classes.mainContainer}>
-			<div className={classes.textContainer}>
-				<SectionHeading
-					label="ABOUT"
-					heading="Harmony in Unified Modern Operations"
-					subheading="HUMO™ is a brand and technology agency that brings together design excellence, technical precision, and strategic clarity."
-					align="center"
-					highlightedText="HUMO™"
-					contentFlexDirection="column"
-					justifyContent="center"
-					className={classes.headingContainer}
-					subheadingWidth="80%"
-					button={
-						<Button size="md" variant="ghost" as="link" href="" className={classes.button}>
-							Know More
-						</Button>
-					}
-				/>
-			</div>
+			<span className={classes.labelContainer}>
+				<motion.span
+					className={classes.labelText}
+					initial={{ opacity: 0 }}
+					animate={{ opacity: isActive ? 1 : 0 }}
+					transition={{ duration: 0.4, ease: 'linear' }}
+				>
+					ABOUT
+				</motion.span>
+				<motion.span
+					initial={{ opacity: 0, filter: 'blur(8px)' }}
+					animate={{
+						opacity: isActive ? 1 : 0,
+						filter: isActive ? 'blur(0px)' : 'blur(8px)',
+					}}
+					transition={{ duration: 0.5, delay: isActive ? 0.4 : 0, ease: 'easeOut' }}
+				>
+					<Typography size="md" variant="bold" type="mono">
+						HUMO
+					</Typography>
+				</motion.span>
+			</span>
+			<motion.h2
+				className={classes.heading}
+				initial={{ y: 40, filter: 'blur(12px)', opacity: 0 }}
+				animate={{
+					y: isActive ? 0 : 40,
+					filter: isActive ? 'blur(0px)' : 'blur(12px)',
+					opacity: isActive ? 1 : 0,
+				}}
+				transition={{
+					duration: 1.4,
+					delay: isActive ? 0.9 : 0,
+					ease: 'easeOut',
+				}}
+			>
+				Harmony in Unified Modern Operations
+			</motion.h2>
 		</div>
 	);
 };

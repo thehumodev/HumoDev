@@ -102,6 +102,23 @@
 	font-display: swap;
 }
 
+// SplineSansMono - SemiBold (600)
+@font-face {
+	font-family: 'SplineSansMono';
+	src: url('/fonts/SplineSansMono/static/SplineSansMono-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'SplineSansMono';
+	src: url('/fonts/SplineSansMono/static/SplineSansMono-SemiBoldItalic.ttf') format('truetype');
+	font-weight: 600;
+	font-style: italic;
+	font-display: swap;
+}
+
 // SplineSansMono - Bold (700)
 @font-face {
 	font-family: 'SplineSansMono';

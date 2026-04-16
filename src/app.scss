@@ -108,13 +108,6 @@ body {
 	}
 }
 
-/* Smooth transitions for all elements */
-* {
-	transition:
-		opacity 0.3s ease,
-		transform 0.3s ease;
-}
-
 /* Hide scrollbar during loading */
 .hideScrollbar {
 	overflow: hidden;

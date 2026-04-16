@@ -3,7 +3,7 @@
 // Base button styles - common to all variants
 .button {
 	@include base-typography;
-	font-family: $ff-mono;
+	font-family: $ff-body;
 	font-weight: $fw-medium;
 	cursor: pointer;
 	transition: all 0.2s ease;
@@ -44,54 +44,37 @@
 .md {
 	font-size: 16px;
 	font-weight: 500;
-	letter-spacing: -0.02em;
-	padding: 10px 24px;
+	letter-spacing: -0.03em;
+	padding: 6px 24px;
 	border-radius: 8px;
-	height: 40px;
+	height: 36px;
 }
 
 .sm {
 	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: -0.01em;
-	padding: 0px 16px;
+	font-weight: 500;
+	padding: 4px 18px;
 	border-radius: 6px;
-	height: 32px;
+	height: 26px;
 }
 
 // Primary Button (Filled)
 .primary {
 	background-color: $accent-brand-400;
-	color: $accent-brand-100;
+	color: $neutral-100;
 	font-weight: 500;
-	border: 2px solid $accent-brand-400;
-
-	&.md {
-		padding: 9px 23px;
-	}
-
-	&.sm {
-		padding: 7px 19px;
-	}
 
 	&:hover:not(:disabled):not(.disabled):not(.loading) {
 		background-color: $accent-brand-300;
-		border: 2px solid $accent-brand-300;
-		color: $text-primary;
-		box-shadow: 0 4px 12px rgba(22, 15, 253, 0.25);
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
-		background-color: $accent-brand-200;
-		color: $accent-brand-400;
-		box-shadow: 0 2px 4px rgba(22, 15, 253, 0.15);
-		transition: all 0.1s ease;
-		border: 2px solid $accent-brand-200;
-		outline: none;
+		background-color: $accent-brand-100;
+		color: $neutral-800;
 	}
 
 	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
-		border: 2px solid $neutral-100;
+		box-shadow: inset 0 0 0 2px $accent-brand-100;
 		outline: none;
 	}
 
@@ -99,7 +82,6 @@
 	&.disabled {
 		background-color: $neutral-600;
 		color: $neutral-500;
-		border-color: $neutral-600;
 	}
 }
 
@@ -107,33 +89,20 @@
 	background-color: $neutral-700;
 	color: $neutral-100;
 	font-weight: 500;
-	border: 2px solid $neutral-700;
-
-	&.md {
-		padding: 9px 23px;
-	}
-
-	&.sm {
-		padding: 7px 19px;
-	}
 
 	&:hover:not(:disabled):not(.disabled):not(.loading) {
 		background-color: $neutral-600;
-		box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
+		box-shadow: 0px 2px 4px rgba(22, 15, 253, 0.15);
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
 		background-color: $neutral-700;
 		color: $neutral-500;
-		border-color: $accent-brand-200;
-		box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
-		outline: none;
+		box-shadow: 0px 2px 4px rgba(22, 15, 253, 0.15);
 	}
 
 	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
-		background-color: $neutral-700;
-		color: $neutral-100;
-		border: 2px solid $neutral-500;
+		box-shadow: inset 0 0 0 2px $neutral-500;
 		outline: none;
 	}
 
@@ -141,7 +110,6 @@
 	&.disabled {
 		background-color: $neutral-700;
 		color: $neutral-600;
-		border-color: $neutral-300;
 	}
 }
 
@@ -149,40 +117,29 @@
 .tertiary {
 	background-color: transparent;
 	color: $neutral-100;
-	border: 2px solid $neutral-100;
-	font-weight: 600;
-
-	&.md {
-		padding: 9px 23px;
-	}
-
-	&.sm {
-		padding: 7px 19px;
-	}
+	border: 1px solid $neutral-500;
+	font-weight: 500;
 
 	&:hover:not(:disabled):not(.disabled):not(.loading) {
 		background-color: $neutral-700;
-		box-shadow: 0 4px 12px rgba(208, 207, 254, 0.25);
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
-		background-color: $neutral-700;
-		color: $accent-brand-200;
-		border-color: $accent-brand-200;
-		box-shadow: 0 2px 4px rgba(91, 87, 253, 0.15);
-		outline: none;
+		background-color: $neutral-600;
+		border-color: $neutral-500;
+		box-shadow: 0px 2px 4px rgba(22, 15, 253, 0.15);
 	}
 
 	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
-		border: 2px solid $neutral-500;
+		box-shadow: inset 0 0 0 2px $neutral-500;
 		outline: none;
 	}
 
 	&:disabled,
 	&.disabled {
 		background-color: transparent;
-		color: $neutral-500;
-		border-color: $neutral-300;
+		color: $neutral-600;
+		border-color: $neutral-600;
 	}
 }
 
@@ -201,12 +158,11 @@
 	background-image: linear-gradient(currentColor, currentColor);
 	background-position: left calc(100% - 8px);
 	background-repeat: no-repeat;
-	background-size: 0 0px;
+	background-size: 0% 1px;
 	text-decoration: none;
 
 	&:hover:not(:disabled):not(.disabled):not(.loading) {
-		background-size: 80% 1px;
-		transition: $transition-fast;
+		background-size: 100% 1px;
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
@@ -214,14 +170,15 @@
 	}
 
 	&:focus:not(:disabled):not(.disabled):not(.loading):not(:active) {
+		border: 2px solid $neutral-500;
+		border-radius: 6px;
 		outline: none;
-		color: $accent-success-500;
 	}
 
 	&:disabled,
 	&.disabled {
 		background-color: transparent;
-		color: $neutral-600;
+		color: $accent-success-700;
 		background-size: 0 2px;
 	}
 }
@@ -230,7 +187,7 @@
 .pop-up {
 	background-color: $neutral-700;
 	color: $neutral-100;
-	font-weight: 600;
+	font-weight: 500;
 
 	&.md {
 		padding: 7px 19px;
@@ -240,6 +197,18 @@
 	&.sm {
 		padding: 5px 13px;
 		border-radius: 82px;
+	}
+
+	&:hover:not(:disabled):not(.disabled):not(.loading) {
+		background: rgba(172, 172, 172, 0.8);
+		backdrop-filter: blur(2px);
+		color: #0E0E0E;
+	}
+
+	&:active:not(:disabled):not(.disabled):not(.loading) {
+		background: rgba(172, 172, 172, 0.8);
+		backdrop-filter: blur(2px);
+		color: #0E0E0E;
 	}
 
 	&:focus:not(:disabled):not(.disabled):not(.loading) {

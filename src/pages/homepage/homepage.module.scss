@@ -1,10 +1,32 @@
 @import '../../styles/variables.scss';
 
-// Main container
-.container {
-	margin: auto;
+.viewport {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.section {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	padding-top: 100px; // reserve space for fixed navbar so content isn't pushed up
+}
+
+.sectionInner {
 	width: 50%;
+	height: 100%;
+	margin: 0 auto;
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
+}
+
+.centered .sectionInner {
+	justify-content: center;
+	padding-bottom: 220px; // bias content slightly above geometric center for better optical balance
 }

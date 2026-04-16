@@ -1,5 +1,20 @@
 @import '../../styles/variables.scss';
 
+.wrapper {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	padding: 10px 0;
+}
+
+.frosted {
+	background: rgba(0, 0, 0, 0.3);
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+}
+
 .mainContainer {
 	justify-content: space-between;
 	width: 100%;
@@ -26,5 +41,5 @@
 }
 
 .button {
-	font-weight: 400;
+	border-radius: 7px !important;
 }
