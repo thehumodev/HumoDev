@@ -107,8 +107,8 @@ $breakpoint-xl: 1280px;
 $breakpoint-2xl: 1536px;
 
 // Typography - Font Families
-$ff-heading: 'Awesome Serif VAR', serif;
-$ff-heading-primary: 'Awesome Serif Light Tall', serif;
+$ff-heading: 'Instrument Serif', serif;
+$ff-heading-primary: 'Instrument Serif', serif;
 $ff-body:
 	'Poppins',
 	-apple-system,
@@ -252,11 +252,11 @@ $scroll-offset: 80px; // For fixed header offset
 
 @mixin heading-secondary-xl {
 	@include base-typography;
-	font-family: $ff-heading;
+	font-family: $ff-body;
 	font-size: $font-size-heading-secondary-xl;
 	line-height: $lh-heading-secondary-xl;
-	font-weight: $fw-regular;
-	font-style: italic;
+	font-weight: $fw-bold;
+	font-style: normal;
 	color: $text-primary;
 }
 
@@ -282,10 +282,10 @@ $scroll-offset: 80px; // For fixed header offset
 
 @mixin heading-secondary-lg {
 	@include base-typography;
-	font-family: $ff-heading;
+	font-family: $ff-body;
 	font-size: $font-size-heading-secondary-lg;
 	line-height: $lh-heading-secondary-lg;
-	font-weight: $fw-regular;
+	font-weight: $fw-bold;
 	font-style: normal;
 	color: $text-primary;
 }
@@ -312,10 +312,10 @@ $scroll-offset: 80px; // For fixed header offset
 
 @mixin heading-secondary-md {
 	@include base-typography;
-	font-family: $ff-heading;
+	font-family: $ff-body;
 	font-size: $font-size-heading-secondary-md;
 	line-height: $lh-heading-secondary-md;
-	font-weight: $fw-regular;
+	font-weight: $fw-bold;
 	font-style: normal;
 	color: $text-primary;
 }
@@ -342,10 +342,10 @@ $scroll-offset: 80px; // For fixed header offset
 
 @mixin heading-secondary-sm {
 	@include base-typography;
-	font-family: $ff-heading;
+	font-family: $ff-body;
 	font-size: $font-size-heading-secondary-sm;
 	line-height: $lh-heading-secondary-sm;
-	font-weight: $fw-regular;
+	font-weight: $fw-bold;
 	font-style: normal;
 	color: $text-primary;
 }
