@@ -11,6 +11,8 @@ import {
 	HeroSection,
 	LAUNCH_GRADIENT,
 	LaunchSection,
+	PROJECT_GRADIENT,
+	ProjectSection,
 	SCALE_GRADIENT,
 	ScaleSection,
 	TeamHeroSection,
@@ -21,6 +23,7 @@ const SECTIONS = [
 	HeroSection,
 	AboutSection,
 	AboutBodySection,
+	ProjectSection,
 	LaunchSection,
 	ScaleSection,
 	EvolveSection,
@@ -28,9 +31,10 @@ const SECTIONS = [
 	TeamHeroSection,
 ];
 const SECTION_GRADIENTS: Record<number, string> = {
-	3: LAUNCH_GRADIENT,
-	4: SCALE_GRADIENT,
-	5: EVOLVE_GRADIENT,
+	3: PROJECT_GRADIENT,
+	4: LAUNCH_GRADIENT,
+	5: SCALE_GRADIENT,
+	6: EVOLVE_GRADIENT,
 };
 
 const WHEEL_THRESHOLD = 200; // ~2 wheel notches (Windows wheel ~100px/notch)
@@ -40,6 +44,8 @@ const BLACK_GAP_MS = 100;
 const FADE_IN_MS = 350;
 const RESET_MS = 180;
 const PARTIAL_FADE_AMOUNT = 0.3; // active section dims to 0.7 at full accumulation
+// ServiceItemSection's internal gradient: 300ms delay + 1000ms duration after its 'in' phase begins.
+const SERVICE_GRADIENT_FADE_IN_MS = 1300;
 
 type Phase = 'idle' | 'out' | 'in';
 
@@ -55,6 +61,7 @@ export function HomePage() {
 	const phaseRef = useRef(phase);
 	const prevActiveRef = useRef(active);
 	const [pendingActive, setPendingActive] = useState(active);
+	const [blueUnderlay, setBlueUnderlay] = useState(false);
 
 	useEffect(() => {
 		activeRef.current = active;
@@ -77,11 +84,15 @@ export function HomePage() {
 		if (next === activeRef.current) return;
 		if (phaseRef.current !== 'idle') return;
 
+		const curr = activeRef.current;
+		const isBlueTransition = (curr === 3 && next === 4) || (curr === 4 && next === 3);
+
 		accumulatorRef.current = 0;
 		setPartial(0);
-		prevActiveRef.current = activeRef.current;
+		prevActiveRef.current = curr;
 		setPendingActive(next);
 		setPhase('out');
+		if (isBlueTransition) setBlueUnderlay(true);
 
 		window.setTimeout(() => {
 			setActive(next);
@@ -94,6 +105,15 @@ export function HomePage() {
 			},
 			FADE_OUT_MS + BLACK_GAP_MS + FADE_IN_MS,
 		);
+
+		if (isBlueTransition) {
+			// Hold underlay until launch's internal gradient is fully visible; otherwise black
+			// shows through while launch fades in its own gradient.
+			window.setTimeout(
+				() => setBlueUnderlay(false),
+				FADE_OUT_MS + BLACK_GAP_MS + SERVICE_GRADIENT_FADE_IN_MS,
+			);
+		}
 	}, []);
 
 	// Wheel / trackpad
@@ -198,8 +218,8 @@ export function HomePage() {
 		};
 	}, [goTo]);
 
-	const SERVICE_CLUSTER_START = 3;
-	const SERVICE_CLUSTER_END = 5;
+	const SERVICE_CLUSTER_START = 4;
+	const SERVICE_CLUSTER_END = 6;
 	const inCluster = (idx: number) => idx >= SERVICE_CLUSTER_START && idx <= SERVICE_CLUSTER_END;
 
 	const getOpacity = (i: number): number => {
@@ -241,17 +261,21 @@ export function HomePage() {
 
 	return (
 		<div className={classes.viewport}>
+			{blueUnderlay && (
+				<div className={classes.transitionUnderlay} style={{ background: LAUNCH_GRADIENT }} />
+			)}
 			{SECTIONS.map((Section, i) => {
 				const isActive = i === active;
 				const isGradientExpanded = inCluster(i) && active >= i;
 				let content: React.ReactNode;
 				if (i === 1) content = <AboutSection isActive={isActive} />;
 				else if (i === 2) content = <AboutBodySection isActive={isActive} />;
-				else if (i === 3) content = <LaunchSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
-				else if (i === 4) content = <ScaleSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
-				else if (i === 5) content = <EvolveSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
-				else if (i === 6) content = <ApproachSection isActive={isActive} />;
-				else if (i === 7) content = <TeamHeroSection isActive={isActive} />;
+				else if (i === 3) content = <ProjectSection isActive={isActive} />;
+				else if (i === 4) content = <LaunchSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+				else if (i === 5) content = <ScaleSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+				else if (i === 6) content = <EvolveSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+				else if (i === 7) content = <ApproachSection isActive={isActive} />;
+				else if (i === 8) content = <TeamHeroSection isActive={isActive} />;
 				else content = <Section />;
 				return (
 					<motion.div
@@ -271,7 +295,7 @@ export function HomePage() {
 			})}
 			<Navbar
 				frosted={active > 0}
-				onService={inCluster(active)}
+				onService={inCluster(active) || active === 3}
 				buttonTint={SECTION_GRADIENTS[active] ? getNavbarTintFromGradient(SECTION_GRADIENTS[active]) : undefined}
 			/>
 		</div>

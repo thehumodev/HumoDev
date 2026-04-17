@@ -21,10 +21,13 @@ const LINES: Word[][] = [
 const WORDS: Word[] = LINES.flat();
 
 const LABEL_DELAY = 0.3;
-const FIRST_WORD_DELAY = 0.8;
-const WORD_STAGGER = 0.15;
-const WORD_DURATION = 0.6;
+const FIRST_WORD_DELAY = 1.0;
+const WORD_STAGGER = 0.22;
+const WORD_DURATION = 0.9;
 const FADE_OUT_DURATION = 0.25;
+// Extra breath after the comma in "...journey,"
+const COMMA_PAUSE = 0.45;
+const COMMA_AFTER_INDEX = 5;
 
 export const ApproachSection = ({ isActive = false }: Props) => {
 	let wordIndex = 0;
@@ -58,7 +61,11 @@ export const ApproachSection = ({ isActive = false }: Props) => {
 									}}
 									transition={{
 										duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
-										delay: isActive ? FIRST_WORD_DELAY + currentIndex * WORD_STAGGER : 0,
+										delay: isActive
+											? FIRST_WORD_DELAY +
+											  currentIndex * WORD_STAGGER +
+											  (currentIndex > COMMA_AFTER_INDEX ? COMMA_PAUSE : 0)
+											: 0,
 										ease: 'easeOut',
 									}}
 								>

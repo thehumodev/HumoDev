@@ -8,6 +8,13 @@
 	overflow: hidden;
 }
 
+.transitionUnderlay {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+
 .section {
 	position: fixed;
 	inset: 0;
