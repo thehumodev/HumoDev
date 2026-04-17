@@ -51,7 +51,9 @@ export function HeroSection() {
 					transition={{ duration: 0.5, ease: 'linear', delay: 3.5 }}
 				>
 					<Typography className={classes.subText} size="md" type="body" variant="primary" weight="regular">
-						We work together with businesses (of all sizes), to help them thrive with tailored digital solutions.
+						We work together with businesses (of all sizes), to help them thrive
+						<br />
+						with tailored digital solutions.
 					</Typography>
 				</motion.div>
 				<motion.div

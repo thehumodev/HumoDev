@@ -2,9 +2,36 @@ import { Navbar } from '@/common';
 import { motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import classes from './homepage.module.scss';
-import { AboutBodySection, AboutSection, HeroSection, ServicesSection } from './sections';
+import {
+	AboutBodySection,
+	AboutSection,
+	ApproachSection,
+	EVOLVE_GRADIENT,
+	EvolveSection,
+	HeroSection,
+	LAUNCH_GRADIENT,
+	LaunchSection,
+	SCALE_GRADIENT,
+	ScaleSection,
+	TeamHeroSection,
+} from './sections';
+import { getNavbarTintFromGradient } from '@/utils';
 
-const SECTIONS = [HeroSection, AboutSection, AboutBodySection, ServicesSection];
+const SECTIONS = [
+	HeroSection,
+	AboutSection,
+	AboutBodySection,
+	LaunchSection,
+	ScaleSection,
+	EvolveSection,
+	ApproachSection,
+	TeamHeroSection,
+];
+const SECTION_GRADIENTS: Record<number, string> = {
+	3: LAUNCH_GRADIENT,
+	4: SCALE_GRADIENT,
+	5: EVOLVE_GRADIENT,
+};
 
 const WHEEL_THRESHOLD = 200; // ~2 wheel notches (Windows wheel ~100px/notch)
 const TOUCH_THRESHOLD = 100;
@@ -26,6 +53,8 @@ export function HomePage() {
 	const touchStartRef = useRef<number | null>(null);
 	const activeRef = useRef(active);
 	const phaseRef = useRef(phase);
+	const prevActiveRef = useRef(active);
+	const [pendingActive, setPendingActive] = useState(active);
 
 	useEffect(() => {
 		activeRef.current = active;
@@ -50,6 +79,8 @@ export function HomePage() {
 
 		accumulatorRef.current = 0;
 		setPartial(0);
+		prevActiveRef.current = activeRef.current;
+		setPendingActive(next);
 		setPhase('out');
 
 		window.setTimeout(() => {
@@ -167,14 +198,42 @@ export function HomePage() {
 		};
 	}, [goTo]);
 
+	const SERVICE_CLUSTER_START = 3;
+	const SERVICE_CLUSTER_END = 5;
+	const inCluster = (idx: number) => idx >= SERVICE_CLUSTER_START && idx <= SERVICE_CLUSTER_END;
+
 	const getOpacity = (i: number): number => {
+		if (inCluster(i)) {
+			// Exiting the cluster: fade out during 'out' instead of snapping at 'in'.
+			if (phase === 'out' && inCluster(active) && !inCluster(pendingActive)) return 0;
+			// Entering the cluster: only the target (active) fades in. Keep the other
+			// cluster siblings at 0 during the 'in' phase so we don't see their gradients
+			// bleed through before the active one reaches full opacity.
+			if (phase === 'in' && !inCluster(prevActiveRef.current) && inCluster(active) && i !== active) {
+				return 0;
+			}
+			if (!inCluster(active)) return 0;
+			if (i === active) return 1 - partial * PARTIAL_FADE_AMOUNT;
+			return 1;
+		}
 		if (i !== active) return 0;
 		if (phase === 'out') return 0;
 		if (phase === 'in') return 1;
 		return 1 - partial * PARTIAL_FADE_AMOUNT;
 	};
 
-	const getDuration = (): number => {
+	const getDuration = (i: number): number => {
+		// When exiting the cluster, snap non-active cluster sections to 0 instantly so they
+		// don't bleed through as the active one fades — avoids color mixing during transition.
+		if (
+			phase === 'out' &&
+			inCluster(active) &&
+			!inCluster(pendingActive) &&
+			inCluster(i) &&
+			i !== active
+		) {
+			return 0;
+		}
 		if (phase === 'out') return FADE_OUT_MS / 1000;
 		if (phase === 'in') return FADE_IN_MS / 1000;
 		return 0.15;
@@ -182,12 +241,17 @@ export function HomePage() {
 
 	return (
 		<div className={classes.viewport}>
-			<Navbar frosted={active > 0} />
 			{SECTIONS.map((Section, i) => {
 				const isActive = i === active;
+				const isGradientExpanded = inCluster(i) && active >= i;
 				let content: React.ReactNode;
 				if (i === 1) content = <AboutSection isActive={isActive} />;
 				else if (i === 2) content = <AboutBodySection isActive={isActive} />;
+				else if (i === 3) content = <LaunchSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+				else if (i === 4) content = <ScaleSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+				else if (i === 5) content = <EvolveSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+				else if (i === 6) content = <ApproachSection isActive={isActive} />;
+				else if (i === 7) content = <TeamHeroSection isActive={isActive} />;
 				else content = <Section />;
 				return (
 					<motion.div
@@ -199,12 +263,17 @@ export function HomePage() {
 						}}
 						initial={{ opacity: i === 0 ? 1 : 0 }}
 						animate={{ opacity: getOpacity(i) }}
-						transition={{ duration: getDuration(), ease: 'linear' }}
+						transition={{ duration: getDuration(i), ease: 'linear' }}
 					>
 						<div className={classes.sectionInner}>{content}</div>
 					</motion.div>
 				);
 			})}
+			<Navbar
+				frosted={active > 0}
+				onService={inCluster(active)}
+				buttonTint={SECTION_GRADIENTS[active] ? getNavbarTintFromGradient(SECTION_GRADIENTS[active]) : undefined}
+			/>
 		</div>
 	);
 }

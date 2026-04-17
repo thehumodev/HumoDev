@@ -12,7 +12,7 @@ export const AboutSection = ({ isActive = false }: Props) => {
 					className={classes.labelText}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: isActive ? 1 : 0 }}
-					transition={{ duration: 0.4, ease: 'linear' }}
+					transition={{ duration: isActive ? 0.4 : 0, ease: 'linear' }}
 				>
 					ABOUT
 				</motion.span>
@@ -22,7 +22,11 @@ export const AboutSection = ({ isActive = false }: Props) => {
 						opacity: isActive ? 1 : 0,
 						filter: isActive ? 'blur(0px)' : 'blur(8px)',
 					}}
-					transition={{ duration: 0.5, delay: isActive ? 0.4 : 0, ease: 'easeOut' }}
+					transition={{
+						duration: isActive ? 0.5 : 0,
+						delay: isActive ? 0.4 : 0,
+						ease: 'easeOut',
+					}}
 				>
 					<Typography size="md" variant="bold" type="mono">
 						HUMO
@@ -38,12 +42,14 @@ export const AboutSection = ({ isActive = false }: Props) => {
 					opacity: isActive ? 1 : 0,
 				}}
 				transition={{
-					duration: 1.4,
+					duration: isActive ? 1.4 : 0,
 					delay: isActive ? 0.9 : 0,
 					ease: 'easeOut',
 				}}
 			>
-				Harmony in Unified Modern Operations
+				Harmony in Unified
+				<br />
+				Modern Operations
 			</motion.h2>
 		</div>
 	);

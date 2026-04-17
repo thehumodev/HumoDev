@@ -1,0 +1,53 @@
+@import '../../../../styles/variables.scss';
+
+.mainContainer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 20px;
+	text-align: center;
+	padding: 0 40px;
+	width: 100%;
+}
+
+.label {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	color: $neutral-500;
+}
+
+.heading {
+	font-family: $ff-heading-primary;
+	font-weight: 400;
+	font-size: 48px;
+	line-height: 115%;
+	letter-spacing: -0.05em;
+	color: $neutral-200;
+	margin: 0;
+	max-width: 560px;
+}
+
+.line {
+	display: block;
+}
+
+.italic {
+	font-style: italic;
+}
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

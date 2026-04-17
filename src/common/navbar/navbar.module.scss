@@ -5,14 +5,34 @@
 	top: 0;
 	left: 0;
 	right: 0;
-	z-index: 100;
+	height: 70px;
 	padding: 10px 0;
+	box-sizing: border-box;
+	animation: navbarDrop 0.5s linear 3.5s backwards;
 }
 
-.frosted {
-	background: rgba(0, 0, 0, 0.3);
-	backdrop-filter: blur(20px);
-	-webkit-backdrop-filter: blur(20px);
+@keyframes navbarDrop {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.frostedLayer {
+	position: absolute;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.1);
+	opacity: 0;
+	transition: opacity 0.4s ease;
+	pointer-events: none;
+}
+
+.frosted .frostedLayer {
+	opacity: 1;
 }
 
 .mainContainer {
@@ -24,22 +44,46 @@
 }
 
 .container {
-	@include flex-center;
-	justify-content: space-between;
-	width: 50%;
-	margin: auto;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 170px;
+	width: 100%;
+	height: 100%;
+	box-sizing: border-box;
+}
+
+.logo {
+	mix-blend-mode: luminosity;
 }
 
 .linkContainer {
-	@include flex-center;
+	display: flex;
+	align-items: center;
 	flex-direction: row;
-	gap: 42px;
+	gap: 41px;
+	white-space: nowrap;
 
 	& > * {
 		color: $neutral-500;
+		mix-blend-mode: plus-lighter;
+		transition: color 0.4s ease;
 	}
+}
+
+.onService .linkContainer > * {
+	color: $neutral-200;
 }
 
 .button {
 	border-radius: 7px !important;
+	background: var(--button-tint, rgba(0, 0, 0, 0.4)) !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	height: 30px !important;
+	padding: 8px 16px !important;
+	font-size: 14px !important;
+	color: $neutral-200 !important;
+	transition: background 1s ease !important;
 }

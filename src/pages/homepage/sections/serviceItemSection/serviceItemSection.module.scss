@@ -1,0 +1,75 @@
+@import '../../../../styles/variables.scss';
+
+.mainContainer {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background: transparent;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.gradient {
+	position: absolute;
+	inset: 0;
+}
+
+.content {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 50px;
+	text-align: center;
+	padding: 0 40px;
+}
+
+.textGroup {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.label {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #ffffff;
+	letter-spacing: 0.05em;
+}
+
+.title {
+	font-family: $ff-heading-primary;
+	font-style: italic;
+	font-weight: 400;
+	font-size: 195px;
+	line-height: 110%;
+	letter-spacing: -0.05em;
+	color: #ffffff;
+	margin: 0;
+}
+
+.subtext {
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 18px;
+	line-height: 27px;
+	letter-spacing: -0.03em;
+	color: #ffffff;
+	margin: 0;
+	max-width: 400px;
+}
+
+.exploreButton {
+	background: rgba(0, 0, 0, 0.15) !important;
+
+	&:hover,
+	&:active {
+		color: #ffffff !important;
+	}
+}
