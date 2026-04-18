@@ -1,27 +1,38 @@
 @import '../../styles/variables.scss';
 
+.pageContainer {
+	position: relative;
+	width: 100%;
+}
+
 .viewport {
-	position: fixed;
-	inset: 0;
+	position: sticky;
+	top: 0;
 	width: 100vw;
 	height: 100vh;
 	overflow: hidden;
 }
 
 .transitionUnderlay {
-	position: fixed;
+	position: absolute;
 	inset: 0;
 	z-index: 0;
 	pointer-events: none;
 }
 
 .section {
-	position: fixed;
+	position: absolute;
 	inset: 0;
 	width: 100vw;
 	height: 100vh;
 	overflow: hidden;
 	padding-top: 100px; // reserve space for fixed navbar so content isn't pushed up
+}
+
+.footerWrapper {
+	position: relative;
+	width: 100%;
+	padding: 80px 0 40px;
 }
 
 .sectionInner {
@@ -35,5 +46,5 @@
 
 .centered .sectionInner {
 	justify-content: center;
-	padding-bottom: 220px; // bias content slightly above geometric center for better optical balance
+	padding-bottom: 10vh; // bias content slightly above geometric center for better optical balance (viewport-relative)
 }

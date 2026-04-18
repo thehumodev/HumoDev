@@ -1,0 +1,113 @@
+@import '../../../../styles/variables.scss';
+
+.mainContainer {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 50px;
+	// padding-top intentionally a touch less than the parent's padding-bottom (10vh)
+	// so the section sits slightly above true-center, matching the desired visual.
+	padding: 7vh 40px 0;
+	width: 100%;
+	max-width: 940px;
+	margin: 0 auto;
+}
+
+.header {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.eyebrow {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	font-family: $ff-mono;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+}
+
+.eyebrowLabel {
+	font-weight: $fw-medium;
+	color: $neutral-500;
+}
+
+.eyebrowBold {
+	font-weight: $fw-semibold;
+	color: #ffffff;
+}
+
+.heading {
+	font-family: $ff-heading-primary;
+	font-weight: 400;
+	font-size: 72px;
+	line-height: 110%;
+	letter-spacing: -0.05em;
+	color: #ffffff;
+	text-align: center;
+	margin: 0;
+}
+
+.italic {
+	font-style: italic;
+}
+
+.cardsRow {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: flex-end;
+	gap: 12px;
+	width: 100%;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+	width: 305px;
+}
+
+.cardImage {
+	width: 305px;
+	height: 381px;
+	border-radius: 20px;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.cardMeta {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 5px;
+}
+
+.cardName {
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 24px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	color: #f2f2f2;
+	margin: 0;
+	text-align: center;
+}
+
+.cardRole {
+	font-family: $ff-mono;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 14px;
+	text-transform: uppercase;
+	color: $neutral-500;
+	margin: 0;
+	text-align: center;
+}

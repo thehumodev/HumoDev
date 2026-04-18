@@ -1,0 +1,62 @@
+@import '../../../../styles/variables.scss';
+
+.section {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 0 40px;
+}
+
+.inner {
+	width: 100%;
+	max-width: 924px;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: flex-start;
+	gap: 126px;
+}
+
+.column {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.label {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.textGroup {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 21px;
+}
+
+.heading {
+	margin: 0;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 24px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	color: #f2f2f2;
+}
+
+.body {
+	margin: 0;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: #acacac;
+}

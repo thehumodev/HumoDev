@@ -1,0 +1,78 @@
+@import '../../../../styles/variables.scss';
+
+.section {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 0 40px;
+}
+
+.inner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.label {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.content {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 30px;
+}
+
+.heading {
+	margin: 0;
+	max-width: 389px;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 24px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	color: #f2f2f2;
+}
+
+.columns {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.column {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+}
+
+.body {
+	margin: 0;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: #acacac;
+}
+
+.emphasis {
+	// Keep weight at 500 (matches Figma body); emphasis comes from lighter color.
+	font-weight: $fw-medium;
+	color: #f2f2f2;
+}
+

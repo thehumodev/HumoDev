@@ -1,0 +1,85 @@
+import { motion } from 'framer-motion';
+import classes from './heroSection.module.scss';
+
+type Props = { isActive?: boolean };
+
+// Entrance: eyebrow (Services then HUMO) → phrase1 (From, idea, to, impact,
+// each staggered) → short pause → together.
+const SERVICES_DELAY = 0.15;
+const HUMO_DELAY = 0.5;
+const PHRASE1_START = 1.0;
+const WORD_STAGGER = 0.22;
+const TOGETHER_GAP = 0.5; // breath after "impact," before "together."
+
+const EYEBROW_DURATION = 0.55;
+const WORD_DURATION = 0.9;
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const init = { opacity: 0, y: 24, filter: 'blur(12px)' };
+const anim = { opacity: 1, y: 0, filter: 'blur(0px)' };
+
+type Word = { text: string; lineBreakAfter?: boolean };
+
+const PHRASE1: Word[] = [
+	{ text: 'From' },
+	{ text: 'idea' },
+	{ text: 'to', lineBreakAfter: true },
+	{ text: 'impact,' },
+];
+
+// Index after the last phrase1 word determines where "together" sits in the stagger.
+const TOGETHER_DELAY = PHRASE1_START + (PHRASE1.length - 1) * WORD_STAGGER + TOGETHER_GAP;
+
+export function HeroSection({ isActive = true }: Props) {
+	return (
+		<section className={classes.hero}>
+			<div className={classes.eyebrow}>
+				<motion.span
+					className={classes.eyebrowLabel}
+					initial={init}
+					animate={isActive ? anim : init}
+					transition={{ delay: SERVICES_DELAY, duration: EYEBROW_DURATION, ease: EASE }}
+				>
+					Services
+				</motion.span>
+				<motion.span
+					className={classes.eyebrowBold}
+					initial={init}
+					animate={isActive ? anim : init}
+					transition={{ delay: HUMO_DELAY, duration: EYEBROW_DURATION, ease: EASE }}
+				>
+					HUMO
+				</motion.span>
+			</div>
+
+			<h1 className={classes.heading}>
+				{PHRASE1.map((word, i) => (
+					<span key={i}>
+						<motion.span
+							className={classes.word}
+							initial={init}
+							animate={isActive ? anim : init}
+							transition={{
+								delay: PHRASE1_START + i * WORD_STAGGER,
+								duration: WORD_DURATION,
+								ease: EASE,
+							}}
+						>
+							{word.text}
+						</motion.span>
+						{word.lineBreakAfter ? <br /> : i < PHRASE1.length - 1 ? ' ' : ''}
+					</span>
+				))}
+				{' '}
+				<motion.span
+					className={classes.word}
+					initial={init}
+					animate={isActive ? anim : init}
+					transition={{ delay: TOGETHER_DELAY, duration: WORD_DURATION, ease: EASE }}
+				>
+					together.
+				</motion.span>
+			</h1>
+		</section>
+	);
+}

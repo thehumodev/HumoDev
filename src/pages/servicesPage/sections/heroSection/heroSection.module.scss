@@ -1,0 +1,53 @@
+@import '../../../../styles/variables.scss';
+
+// Flows as a block inside the parent .sectionInner, which applies
+// justify-content: center (via .centered) to vertically center the hero.
+.hero {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+	padding: 0 40px;
+	text-align: center;
+}
+
+.eyebrow {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	font-family: $ff-mono;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+}
+
+.eyebrowLabel {
+	display: inline-block;
+	font-weight: $fw-medium;
+	color: #acacac;
+}
+
+.eyebrowBold {
+	display: inline-block;
+	font-weight: $fw-semibold;
+	color: #ffffff;
+}
+
+.heading {
+	margin: 0;
+	max-width: 620px;
+	font-family: $ff-heading;
+	font-weight: 400;
+	font-size: 72px;
+	line-height: 110%;
+	letter-spacing: -0.05em;
+	color: #ffffff;
+}
+
+.word {
+	// inline-block lets framer-motion animate transform / filter / opacity
+	// on each word without disrupting the inline flow.
+	display: inline-block;
+}

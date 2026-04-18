@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components';
 import classes from './aboutBodySection.module.scss';
 
@@ -25,6 +26,7 @@ const PHRASE_DELAYS = PHRASES.reduce<number[]>((acc, phrase, i) => {
 }, []);
 
 export const AboutBodySection = ({ isActive = false }: Props) => {
+	const navigate = useNavigate();
 	const buttonDelay = PHRASE_DELAYS[PHRASE_DELAYS.length - 1] + PHRASE_DURATION + 0.3;
 
 	let phraseIndex = 0;
@@ -70,7 +72,7 @@ export const AboutBodySection = ({ isActive = false }: Props) => {
 					ease: 'easeOut',
 				}}
 			>
-				<Button size="md" variant="pop-up">
+				<Button size="md" variant="pop-up" onClick={() => navigate('/about')}>
 					Know More
 				</Button>
 			</motion.div>

@@ -1,0 +1,79 @@
+@import '../../../../styles/variables.scss';
+
+.hero {
+	width: 100%;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	// Top padding reserves space for the fixed navbar; bottom padding keeps content
+	// optically centered slightly above true middle for better balance.
+	padding: 70px 40px 40px;
+}
+
+.content {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.eyebrow {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	font-family: $ff-mono;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+}
+
+.eyebrowLabel {
+	font-weight: $fw-medium;
+	color: #acacac;
+}
+
+.eyebrowBold {
+	font-weight: $fw-semibold;
+	color: #ffffff;
+}
+
+.heading {
+	width: 100%;
+	margin: 0;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 72px;
+	line-height: 96.55%;
+	letter-spacing: -0.07em;
+	text-align: center;
+	color: #ffffff;
+}
+
+.word {
+	// inline-block lets framer-motion apply transform (y) and filter (blur) to the word.
+	display: inline-block;
+}
+
+.italic {
+	font-family: $ff-heading;
+	font-style: italic;
+	font-weight: 400;
+	letter-spacing: normal;
+}
+
+.subtext {
+	max-width: 457px;
+	margin: 0;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	text-align: center;
+	color: #dadad8;
+}

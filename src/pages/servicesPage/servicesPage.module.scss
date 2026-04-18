@@ -1,0 +1,52 @@
+@import '../../styles/variables.scss';
+
+.pageContainer {
+	position: relative;
+	width: 100%;
+	background-color: #000000;
+	color: $text-primary;
+}
+
+.viewport {
+	position: sticky;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.transitionUnderlay {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.section {
+	position: absolute;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	padding-top: 100px; // reserve space for fixed navbar
+}
+
+.sectionInner {
+	width: 50%;
+	height: 100%;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+}
+
+.centered .sectionInner {
+	justify-content: center;
+	padding-bottom: 10vh;
+}
+
+.footerWrapper {
+	position: relative;
+	width: 100%;
+	padding: 80px 0 40px;
+}

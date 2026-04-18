@@ -1,4 +1,5 @@
 import { Navbar } from '@/common';
+import { Footer } from '@/components';
 import { motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import classes from './homepage.module.scss';
@@ -6,11 +7,13 @@ import {
 	AboutBodySection,
 	AboutSection,
 	ApproachSection,
+	ContactSection,
 	EVOLVE_GRADIENT,
 	EvolveSection,
 	HeroSection,
 	LAUNCH_GRADIENT,
 	LaunchSection,
+	MeetTheTeamSection,
 	PROJECT_GRADIENT,
 	ProjectSection,
 	SCALE_GRADIENT,
@@ -28,7 +31,9 @@ const SECTIONS = [
 	ScaleSection,
 	EvolveSection,
 	ApproachSection,
+	MeetTheTeamSection,
 	TeamHeroSection,
+	ContactSection,
 ];
 const SECTION_GRADIENTS: Record<number, string> = {
 	3: PROJECT_GRADIENT,
@@ -70,14 +75,8 @@ export function HomePage() {
 		phaseRef.current = phase;
 	}, [phase]);
 
-	// Disable body scroll while homepage is mounted
-	useEffect(() => {
-		const prev = document.body.style.overflow;
-		document.body.style.overflow = 'hidden';
-		return () => {
-			document.body.style.overflow = prev;
-		};
-	}, []);
+	// Body scrolls normally now — page is tall enough for the footer to live below
+	// the sticky section viewport.
 
 	const goTo = useCallback((next: number) => {
 		if (next < 0 || next >= SECTIONS.length) return;
@@ -119,18 +118,19 @@ export function HomePage() {
 	// Wheel / trackpad
 	useEffect(() => {
 		const handle = (e: WheelEvent) => {
+			const curr = activeRef.current;
+			const atLast = curr >= SECTIONS.length - 1;
+			// Release scroll lock once the user is on the last section and wants to
+			// go further down (footer territory), or has already scrolled away from
+			// the top — in both cases browser default scroll should handle it.
+			if ((atLast && e.deltaY > 0) || window.scrollY > 0) return;
+
 			e.preventDefault();
 			if (phaseRef.current !== 'idle') return;
 
 			accumulatorRef.current += e.deltaY;
-			const curr = activeRef.current;
 
-			// Hard stops at boundaries
-			if (accumulatorRef.current > 0 && curr >= SECTIONS.length - 1) {
-				accumulatorRef.current = 0;
-				setPartial(0);
-				return;
-			}
+			// Hard stop at top boundary (bottom is handled by the release above).
 			if (accumulatorRef.current < 0 && curr <= 0) {
 				accumulatorRef.current = 0;
 				setPartial(0);
@@ -160,10 +160,15 @@ export function HomePage() {
 		const handle = (e: KeyboardEvent) => {
 			if (phaseRef.current !== 'idle') return;
 			const curr = activeRef.current;
+			const atLast = curr >= SECTIONS.length - 1;
+			// Same release rules as wheel — allow native scroll to take over when
+			// moving past the last section or when the footer is already in view.
 			if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+				if (atLast || window.scrollY > 0) return;
 				e.preventDefault();
 				goTo(curr + 1);
 			} else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+				if (window.scrollY > 0) return;
 				e.preventDefault();
 				goTo(curr - 1);
 			}
@@ -179,13 +184,22 @@ export function HomePage() {
 			accumulatorRef.current = 0;
 		};
 		const onMove = (e: TouchEvent) => {
-			e.preventDefault();
 			if (phaseRef.current !== 'idle' || touchStartRef.current === null) return;
 			const curr = activeRef.current;
+			const atLast = curr >= SECTIONS.length - 1;
 			const delta = touchStartRef.current - e.touches[0].clientY;
+
+			// Release touch scroll past last section or when footer is in view.
+			if ((atLast && delta > 0) || window.scrollY > 0) {
+				accumulatorRef.current = 0;
+				setPartial(0);
+				return;
+			}
+
+			e.preventDefault();
 			accumulatorRef.current = delta;
 
-			if ((delta > 0 && curr >= SECTIONS.length - 1) || (delta < 0 && curr <= 0)) {
+			if (delta < 0 && curr <= 0) {
 				setPartial(0);
 				return;
 			}
@@ -260,11 +274,12 @@ export function HomePage() {
 	};
 
 	return (
-		<div className={classes.viewport}>
-			{blueUnderlay && (
-				<div className={classes.transitionUnderlay} style={{ background: LAUNCH_GRADIENT }} />
-			)}
-			{SECTIONS.map((Section, i) => {
+		<div className={classes.pageContainer}>
+			<div className={classes.viewport}>
+				{blueUnderlay && (
+					<div className={classes.transitionUnderlay} style={{ background: LAUNCH_GRADIENT }} />
+				)}
+				{SECTIONS.map((Section, i) => {
 				const isActive = i === active;
 				const isGradientExpanded = inCluster(i) && active >= i;
 				let content: React.ReactNode;
@@ -275,7 +290,9 @@ export function HomePage() {
 				else if (i === 5) content = <ScaleSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
 				else if (i === 6) content = <EvolveSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
 				else if (i === 7) content = <ApproachSection isActive={isActive} />;
-				else if (i === 8) content = <TeamHeroSection isActive={isActive} />;
+				else if (i === 8) content = <MeetTheTeamSection isActive={isActive} />;
+				else if (i === 9) content = <TeamHeroSection isActive={isActive} />;
+				else if (i === 10) content = <ContactSection isActive={isActive} />;
 				else content = <Section />;
 				return (
 					<motion.div
@@ -293,6 +310,10 @@ export function HomePage() {
 					</motion.div>
 				);
 			})}
+			</div>
+			<div className={classes.footerWrapper}>
+				<Footer />
+			</div>
 			<Navbar
 				frosted={active > 0}
 				onService={inCluster(active) || active === 3}
