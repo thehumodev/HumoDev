@@ -42,7 +42,9 @@
 
 .centered .sectionInner {
 	justify-content: center;
-	padding-bottom: 10vh;
+	// Pushes content above true center so sections sit closer to the top of
+	// the viewport rather than dead-centered.
+	padding-bottom: 34vh;
 }
 
 .footerWrapper {

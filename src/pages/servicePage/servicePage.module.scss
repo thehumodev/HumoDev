@@ -1,0 +1,793 @@
+@import '../../styles/variables.scss';
+
+.pageContainer {
+	position: relative;
+	width: 100%;
+	background-color: #000000;
+	color: $text-primary;
+}
+
+.viewport {
+	position: sticky;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+}
+
+// Gradient backdrop that spans BOTH feature sections (200vh tall). The
+// feature-title view sees the top half; the feature-description view sees the
+// bottom half. Translating it up by 100vh when the user scrolls into the
+// description section creates a "scroll-through-one-gradient" effect instead
+// of the gradient looking identical in both sections.
+.featureUnderlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 200vh;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.section {
+	position: absolute;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	padding-top: 100px; // reserve space for fixed navbar
+}
+
+.sectionInner {
+	width: 100%;
+	height: 100%;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	padding-bottom: 10vh;
+}
+
+.footerWrapper {
+	position: relative;
+	width: 100%;
+	padding: 80px 0 40px;
+}
+
+// -------- Section 0: Hero ("Services" + italic title) --------
+
+.hero {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}
+
+.heroInner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	// Horizontal padding scales with viewport — italic titles need breathing
+	// room on narrow screens where 40px costs a lot of space.
+	padding: 0 clamp(16px, 3vw, 40px);
+}
+
+.eyebrow {
+	display: inline-block;
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #ffffff;
+}
+
+.title {
+	margin: 0;
+	font-family: $ff-heading;
+	font-style: italic;
+	font-weight: 400;
+	// Responsive: 195px at Figma's 1920-wide mock, scaling down on narrower
+	// viewports so italic characters (with their right-leaning side bearings)
+	// don't overflow the page.
+	font-size: clamp(64px, 10vw, 195px);
+	line-height: 110%;
+	letter-spacing: -0.05em;
+	text-align: center;
+	// Italic glyphs lean right — their visual ink extends beyond the character
+	// advance width. Add em-based side padding so the rightmost char's slant
+	// never hits (and gets clipped by) the container edge.
+	padding-right: 0.18em;
+	padding-left: 0.05em;
+	// Radial fade matching Figma spec: white in the right side, fading to
+	// transparent at the far left edge.
+	background: radial-gradient(
+		132.31% 221.26% at 97.89% 50%,
+		#ffffff 37.99%,
+		rgba(69, 69, 69, 0) 98.56%
+	);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	color: transparent;
+}
+
+// -------- Section 1: Sub-hero (tagline) --------
+
+.subHero {
+	width: 100%;
+	padding: 0 40px;
+}
+
+.tagline {
+	margin: 0 auto;
+	width: 50%;
+	max-width: 50vw;
+	font-family: $ff-heading;
+	font-weight: 400;
+	font-size: 72px;
+	line-height: 110%;
+	letter-spacing: -0.05em;
+	text-align: center;
+	color: #f2f2f2;
+}
+
+.italic {
+	font-style: italic;
+}
+
+// -------- Sections 2 & 3: Feature halves (title + description) --------
+
+.featureHalf {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0 40px;
+}
+
+.featureHalfInner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 30px;
+}
+
+.featureLabel {
+	display: inline-block;
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #f2f2f2;
+}
+
+.featureTitle {
+	margin: 0;
+	font-family: $ff-heading;
+	font-weight: 400;
+	letter-spacing: -0.05em;
+	text-align: center;
+	color: #ffffff;
+	// font-size + line-height come from inline style (varies per service)
+}
+
+.featureDescription {
+	margin: 0;
+	max-width: 940px;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 36px;
+	line-height: 110%;
+	letter-spacing: -0.03em;
+	text-align: center;
+	color: #f2f2f2;
+
+	em {
+		// Match Instrument Serif italic accent on emphasized body fragments
+		// (used in the MaaS description's "fast" / "confidence").
+		font-family: $ff-heading;
+		font-style: italic;
+		font-weight: 400;
+	}
+}
+
+// -------- Capabilities section ----------------------------------------------
+
+.capabilities {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 0 40px;
+}
+
+.capabilitiesInner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+}
+
+.capabilitiesHeader {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 20px;
+	padding: 12px 0;
+}
+
+.capabilitiesLabel {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.comingSoonBadge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 8px;
+	background: #28282c;
+	border-radius: 8px;
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.capabilitiesList {
+	display: flex;
+	flex-direction: column;
+	gap: 50px;
+}
+
+.capabilityItem {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.capabilityNumber {
+	display: inline-block;
+	padding: 5px 0;
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	color: #acacac;
+}
+
+.capabilityRow {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 50px;
+}
+
+.capabilityTitle {
+	margin: 0;
+	flex: 0 0 auto;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 24px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	color: #ffffff;
+}
+
+.capabilityDesc {
+	margin: 0;
+	flex: 0 0 auto;
+	max-width: 393px;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: #acacac;
+}
+
+// -------- Metadata section --------------------------------------------------
+
+.metadata {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 0 40px;
+}
+
+.metadataInner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 312px;
+}
+
+.metadataBlock {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+	flex: 0 0 auto;
+}
+
+.metadataLabel {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.metadataText {
+	margin: 0;
+	max-width: 345px;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 18px;
+	line-height: 27px;
+	letter-spacing: -0.03em;
+	color: #f2f2f2;
+}
+
+.metadataLine {
+	// Each line is its own block so the author-specified line breaks hold,
+	// regardless of max-width / wrap heuristics.
+	display: block;
+}
+
+.metadataWord {
+	// inline-block lets framer-motion animate transform / filter / opacity on
+	// each word without breaking inline flow inside a line.
+	display: inline-block;
+}
+
+// -------- Engagement Models (Launch only) ----------------------------------
+
+.engagement {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 0 40px;
+}
+
+.engagementInner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 56px;
+}
+
+.engagementHeader {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.engagementEyebrow {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.engagementHeading {
+	margin: 0;
+	max-width: 260px;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 24px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	text-align: center;
+	color: #f2f2f2;
+}
+
+.engagementCards {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+	gap: 24px;
+}
+
+.engagementCard {
+	flex: 1 1 0;
+	min-height: 320px;
+	box-sizing: border-box;
+	// Tightened horizontal padding from 40px → 24px so the HPP card's
+	// "HUMO Partners Program" title fits on one line at 48px italic.
+	padding: 30px 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+	background: #0e0e0e;
+	border: 1px solid #28282c;
+	border-radius: 35px;
+}
+
+.engagementCardHighlighted {
+	// Solid border removed — gradient border is drawn by the ::before pseudo
+	// using the mask-composite trick so the blue-purple glow can be carried
+	// into the bottom-left & bottom-right corners of the border itself.
+	border: none;
+	border-radius: 35px;
+	position: relative;
+	// Two corner glows anchored OUTSIDE the card. Bright lavender core sits
+	// off-canvas; the card shows a richer, more saturated blue-purple
+	// shoulder. Larger ellipse radii (85% × 70%) give more spread into the
+	// lower portion of the card so the two glows nearly meet at the center.
+	background:
+		radial-gradient(
+			ellipse 85% 70% at -15% 115%,
+			rgba(200, 195, 255, 1) 0%,
+			rgba(120, 115, 255, 0.85) 20%,
+			rgba(91, 87, 253, 0.55) 45%,
+			rgba(91, 87, 253, 0.2) 70%,
+			rgba(91, 87, 253, 0) 100%
+		),
+		radial-gradient(
+			ellipse 85% 70% at 115% 115%,
+			rgba(200, 195, 255, 1) 0%,
+			rgba(120, 115, 255, 0.85) 20%,
+			rgba(91, 87, 253, 0.55) 45%,
+			rgba(91, 87, 253, 0.2) 70%,
+			rgba(91, 87, 253, 0) 100%
+		),
+		#0e0e0e;
+
+	// Gradient border via the mask-composite trick. The pseudo fills the
+	// card's box; padding:1px + mask-composite:exclude carves the inner
+	// content area out so only a 1px ring renders. The background is a
+	// lighter neutral gray with two blue-purple radials at the bottom
+	// corners, matching the inner glow.
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		padding: 1px;
+		// No base color — the ring is transparent EXCEPT where the two
+		// bottom-corner gradients paint, so the border only shows at the
+		// bottom-left and bottom-right; top and sides stay invisible.
+		background:
+			radial-gradient(
+				ellipse 50% 45% at 0% 100%,
+				rgba(210, 205, 255, 1) 0%,
+				rgba(140, 130, 255, 1) 18%,
+				rgba(91, 87, 253, 0.5) 45%,
+				rgba(91, 87, 253, 0) 72%
+			),
+			radial-gradient(
+				ellipse 50% 45% at 100% 100%,
+				rgba(210, 205, 255, 1) 0%,
+				rgba(140, 130, 255, 1) 18%,
+				rgba(91, 87, 253, 0.5) 45%,
+				rgba(91, 87, 253, 0) 72%
+			);
+		-webkit-mask:
+			linear-gradient(#fff 0 0) content-box,
+			linear-gradient(#fff 0 0);
+		-webkit-mask-composite: xor;
+		mask-composite: exclude;
+		pointer-events: none;
+	}
+}
+
+// Highlighted (HPP) card wants its description to span the full card width —
+// the non-highlighted card keeps its 70% cap.
+.engagementCardHighlighted .engagementCardDescription {
+	max-width: 100%;
+}
+
+.engagementCardEyebrow {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.engagementCardBody {
+	flex: 1 1 auto;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 30px;
+}
+
+.engagementCardTitle {
+	margin: 0;
+	font-family: $ff-heading;
+	font-weight: 400;
+	font-size: 48px;
+	line-height: 115%;
+	letter-spacing: -0.05em;
+	color: #ffffff;
+	mix-blend-mode: hard-light;
+
+	&.italic {
+		font-style: italic;
+	}
+}
+
+.engagementCardDescription {
+	margin: 0;
+	// Figma caps the description at ~284px of a ~410px inner card → ~70%.
+	// Keeps the body copy in a compact column below the big headline.
+	max-width: 70%;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: #ffffff;
+}
+
+.engagementCardCtas {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 20px;
+}
+
+.engagementCardPrimary {
+	padding: 8px 20px !important;
+	border-radius: 29px !important;
+	background: #28282c !important;
+	color: #ffffff !important;
+
+	&:hover,
+	&:focus {
+		color: #ffffff !important;
+	}
+}
+
+.engagementCardPrimaryLight {
+	padding: 8px 20px !important;
+	border-radius: 29px !important;
+	background: #ffffff !important;
+	color: #0e0e0e !important;
+
+	&:hover,
+	&:focus {
+		background: #f2f2f2 !important;
+		color: #0e0e0e !important;
+	}
+}
+
+.engagementCardSecondary {
+	color: #f2f2f2 !important;
+}
+
+// -------- Why HUMO (Launch only) -------------------------------------------
+
+.why {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 0 40px;
+}
+
+.whyInner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.whyEyebrow {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.whyContent {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 56px;
+}
+
+.whyHeading {
+	margin: 0;
+	max-width: 500px;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 36px;
+	line-height: 110%;
+	letter-spacing: -0.03em;
+	text-align: center;
+	color: #f2f2f2;
+}
+
+.whyCards {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+	gap: 38px;
+}
+
+.whyCard {
+	flex: 1 1 0;
+	box-sizing: border-box;
+	min-height: 186px;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+	background: #0e0e0e;
+	border: 2px solid #28282c;
+	border-radius: 20px;
+}
+
+.whyCardHeader {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.whyCardNumber {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	color: #acacac;
+}
+
+.whyCardTitle {
+	margin: 0;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 24px;
+	line-height: 120%;
+	letter-spacing: -0.03em;
+	color: #f2f2f2;
+}
+
+.whyCardDesc {
+	margin: 0;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: #acacac;
+}
+
+// -------- Fit Check (Launch only) ------------------------------------------
+
+.fit {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding: 0 40px;
+}
+
+.fitInner {
+	width: 100%;
+	max-width: 940px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 20px;
+}
+
+.fitEyebrow {
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: #acacac;
+}
+
+.fitContent {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 80px;
+}
+
+.fitHeading {
+	margin: 0;
+	max-width: 320px;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 36px;
+	line-height: 110%;
+	letter-spacing: -0.03em;
+	text-align: center;
+	color: #f2f2f2;
+}
+
+.fitColumns {
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 198px;
+}
+
+.fitColumn {
+	flex: 0 1 auto;
+	box-sizing: border-box;
+	padding: 20px;
+	border-radius: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.fitColumnLabel {
+	font-family: $ff-mono;
+	font-weight: $fw-semibold;
+	font-size: 16px;
+	line-height: 19px;
+	text-transform: uppercase;
+	color: #f2f2f2;
+}
+
+.fitColumnItem {
+	margin: 0;
+	display: flex;
+	flex-direction: row;
+	gap: 0.4em;
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: #dadad8;
+}
+
+.fitColumnBullet {
+	flex-shrink: 0;
+}
+
+// -------- Contact wrapper (reuses homepage's ContactSection) ---------------
+
+.contactWrapper {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+}

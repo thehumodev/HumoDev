@@ -28,6 +28,9 @@ const FADE_OUT_DURATION = 0.25;
 // Extra breath after the comma in "...journey,"
 const COMMA_PAUSE = 0.45;
 const COMMA_AFTER_INDEX = 5;
+// Extra breath before "together." — word index 9 comes after "forward" (8).
+const FORWARD_PAUSE = 0.8;
+const FORWARD_AFTER_INDEX = 8;
 
 export const ApproachSection = ({ isActive = false }: Props) => {
 	let wordIndex = 0;
@@ -64,7 +67,8 @@ export const ApproachSection = ({ isActive = false }: Props) => {
 										delay: isActive
 											? FIRST_WORD_DELAY +
 											  currentIndex * WORD_STAGGER +
-											  (currentIndex > COMMA_AFTER_INDEX ? COMMA_PAUSE : 0)
+											  (currentIndex > COMMA_AFTER_INDEX ? COMMA_PAUSE : 0) +
+											  (currentIndex > FORWARD_AFTER_INDEX ? FORWARD_PAUSE : 0)
 											: 0,
 										ease: 'easeOut',
 									}}

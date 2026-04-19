@@ -15,8 +15,14 @@ const CARD_OVERLAY = 'linear-gradient(180deg, rgba(0, 0, 0, 0) 69.08%, rgba(0, 0
 
 const EYEBROW_DELAY = 0.3;
 const HEADING_DELAY = 0.7;
-const CARDS_BASE_DELAY = 1.3;
-const CARD_STAGGER = 0.2;
+// Images fade in one by one first…
+const IMAGES_BASE_DELAY = 1.3;
+const IMAGE_STAGGER = 0.2;
+const IMAGE_DURATION = 0.6;
+// …then the name/role text blocks follow in the same left→right order.
+const TEXT_BASE_DELAY = 2.1;
+const TEXT_STAGGER = 0.15;
+const TEXT_DURATION = 0.5;
 const FADE_OUT_DURATION = 0.25;
 
 export const MeetTheTeamSection = ({ isActive = false }: Props) => (
@@ -54,26 +60,32 @@ export const MeetTheTeamSection = ({ isActive = false }: Props) => (
 		</div>
 		<div className={classes.cardsRow}>
 			{MEMBERS.map((m, i) => (
-				<motion.div
-					key={m.name}
-					className={classes.card}
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 20 }}
-					transition={{
-						duration: isActive ? 0.6 : FADE_OUT_DURATION,
-						delay: isActive ? CARDS_BASE_DELAY + i * CARD_STAGGER : 0,
-						ease: 'easeOut',
-					}}
-				>
-					<div
+				<div key={m.name} className={classes.card}>
+					<motion.div
 						className={classes.cardImage}
 						style={{ backgroundImage: `${CARD_OVERLAY}, url('${m.image}')` }}
+						initial={{ opacity: 0, y: 20 }}
+						animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 20 }}
+						transition={{
+							duration: isActive ? IMAGE_DURATION : FADE_OUT_DURATION,
+							delay: isActive ? IMAGES_BASE_DELAY + i * IMAGE_STAGGER : 0,
+							ease: 'easeOut',
+						}}
 					/>
-					<div className={classes.cardMeta}>
+					<motion.div
+						className={classes.cardMeta}
+						initial={{ opacity: 0, y: 10 }}
+						animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
+						transition={{
+							duration: isActive ? TEXT_DURATION : FADE_OUT_DURATION,
+							delay: isActive ? TEXT_BASE_DELAY + i * TEXT_STAGGER : 0,
+							ease: 'easeOut',
+						}}
+					>
 						<p className={classes.cardName}>{m.name}</p>
 						<p className={classes.cardRole}>{m.role}</p>
-					</div>
-				</motion.div>
+					</motion.div>
+				</div>
 			))}
 		</div>
 	</div>

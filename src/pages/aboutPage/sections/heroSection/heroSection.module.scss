@@ -7,9 +7,9 @@
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	// Top padding reserves space for the fixed navbar; bottom padding keeps content
-	// optically centered slightly above true middle for better balance.
-	padding: 70px 40px 40px;
+	// Top padding reserves space for the fixed navbar; generous bottom padding
+	// biases content upward so the hero sits closer to the top, not dead-center.
+	padding: 70px 40px 22vh;
 }
 
 .content {

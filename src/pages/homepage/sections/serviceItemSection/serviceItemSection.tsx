@@ -12,6 +12,8 @@ type Props = {
 	isActive?: boolean;
 	/** Whether this section's gradient should be fully revealed (crossfade opacity). */
 	isGradientExpanded?: boolean;
+	/** Fires when the CTA button is clicked. Typically navigates to the service's detail page. */
+	onButtonClick?: () => void;
 };
 
 const GRADIENT_DELAY = 0.3;
@@ -30,6 +32,7 @@ export const ServiceItemSection = ({
 	gradient,
 	isActive = false,
 	isGradientExpanded = false,
+	onButtonClick,
 }: Props) => {
 	return (
 		<div className={classes.mainContainer}>
@@ -96,7 +99,7 @@ export const ServiceItemSection = ({
 						ease: 'easeOut',
 					}}
 				>
-					<Button size="md" variant="pop-up" className={classes.exploreButton}>
+					<Button size="md" variant="pop-up" className={classes.exploreButton} onClick={onButtonClick}>
 						{buttonLabel}
 					</Button>
 				</motion.div>

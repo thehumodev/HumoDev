@@ -1,0 +1,1089 @@
+import { motion } from 'framer-motion';
+import { Fragment, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { Navigate, useParams } from 'react-router-dom';
+import { Navbar } from '@/common';
+import { Button, Footer } from '@/components';
+import { ContactSection } from '@/pages/homepage/sections';
+import { getNavbarTintFromGradient } from '@/utils';
+import classes from './servicePage.module.scss';
+
+type FeatureData = {
+	label: string;
+	title: string;
+	titleSize: number;
+	titleLineHeight: string;
+	description: ReactNode;
+	descriptionWidth: string;
+	gradient: string;
+};
+
+type CapabilityItem = { title: string; description: string };
+
+type CapabilitiesData = {
+	items: CapabilityItem[];
+	comingSoon?: boolean;
+};
+
+type MetadataPhrase = {
+	text: string;
+	/** Seconds of silence between the previous phrase's last word and this phrase's first word. */
+	gapBefore?: number;
+};
+
+type MetadataBlock = {
+	label: string;
+	/** Phrases animate word-by-word; `gapBefore` inserts a pause before the phrase without
+	 *  forcing a visible line break. Text wraps naturally at the paragraph's max-width. */
+	phrases: MetadataPhrase[];
+};
+
+type MetadataData = {
+	builtFor: MetadataBlock;
+	timeline: MetadataBlock;
+};
+
+type EngagementCta = { label: string; href: string };
+
+type EngagementCard = {
+	eyebrow: string;
+	title: string;
+	titleItalic?: boolean;
+	description: string;
+	primaryCta: EngagementCta;
+	secondaryCta?: EngagementCta;
+	/** Visual emphasis — white border + subtle gradient accent. */
+	highlighted?: boolean;
+};
+
+type EngagementModelsData = {
+	eyebrow: string;
+	heading: string;
+	cards: EngagementCard[];
+};
+
+type WhyItem = {
+	title: string;
+	description: string;
+};
+
+type WhyHumoData = {
+	eyebrow: string;
+	heading: string;
+	items: WhyItem[];
+};
+
+type FitColumnData = {
+	label: string;
+	items: string[];
+};
+
+type FitCheckData = {
+	eyebrow: string;
+	heading: string;
+	forYou: FitColumnData;
+	notForYou: FitColumnData;
+};
+
+type ServiceData = {
+	title: string;
+	tagline: string;
+	taglineItalic?: boolean;
+	taglineWidth: string;
+	feature: FeatureData;
+	capabilities: CapabilitiesData;
+	metadata?: MetadataData;
+	engagementModels?: EngagementModelsData;
+	whyHumo?: WhyHumoData;
+	fitCheck?: FitCheckData;
+};
+
+const SERVICES: Record<string, ServiceData> = {
+	launch: {
+		title: 'Launch',
+		tagline: 'Built for founders who move fast',
+		taglineWidth: '20%',
+		feature: {
+			label: 'MVP as a Service',
+			title: 'MaaS',
+			titleSize: 200,
+			titleLineHeight: '110%',
+			description: (
+				<>
+					Validate <em>fast</em>, ship with <em>confidence</em> and build a foundation that scales with
+					you.
+				</>
+			),
+			descriptionWidth: '28%',
+			gradient: 'radial-gradient(60.15% 76.37% at 50% 57.64%, #160FFD 1.44%, #D0CFFE 98.08%)',
+		},
+		capabilities: {
+			items: [
+				{
+					title: 'Product Strategy',
+					description: 'Shape the vision, scope the build, and move with clarity from day one.',
+				},
+				{
+					title: 'Product Design',
+					description: "Every screen is intentional. Every flow is felt before it's seen.",
+				},
+				{
+					title: 'Development',
+					description: 'Crafted to ship fast and architected to grow without a rebuild.',
+				},
+				{
+					title: 'QA & Testing',
+					description: 'We don\u2019t ship until it\u2019s right and we define what \u201cright\u201d means together.',
+				},
+			],
+		},
+		metadata: {
+			builtFor: {
+				label: 'Built for',
+				phrases: [
+					{ text: 'Early-stage founders, pre-seed to Seed' },
+					{ text: 'teams, and established companies', gapBefore: 0.15 },
+					{ text: 'launching new products.', gapBefore: 0.15 },
+				],
+			},
+			timeline: {
+				label: 'Timeline',
+				phrases: [{ text: 'Ship in weeks,' }, { text: 'not in months.', gapBefore: 0.5 }],
+			},
+		},
+		engagementModels: {
+			eyebrow: 'Engagement Model',
+			heading: 'Two ways to engage with HUMO',
+			cards: [
+				{
+					eyebrow: 'Direct Build',
+					title: 'Project Based',
+					description:
+						'Bring a brief. HUMO scopes, designs, and builds your MVP end to end. Fixed price, full ownership.',
+					primaryCta: { label: 'Start a Project', href: '#' },
+				},
+				{
+					eyebrow: 'HPP',
+					title: 'HUMO Partners Program',
+					titleItalic: true,
+					description:
+						'HUMO backs your idea with time, craft, and a full team. You compensate us only when it starts working, through equity or revenue share.',
+					primaryCta: { label: 'Apply for HPP', href: '#' },
+					secondaryCta: { label: 'See how it works', href: '#' },
+					highlighted: true,
+				},
+			],
+		},
+		whyHumo: {
+			eyebrow: 'Why HUMO',
+			heading: 'Built different. On purpose.',
+			items: [
+				{
+					title: 'Weeks, Not Months.',
+					description:
+						'Knowing exactly what to build is what makes us fast. Not cutting scope. Not cutting corners.',
+				},
+				{
+					title: 'Integrated Team',
+					description:
+						'No handoffs between strategy, design, and dev, one focused team, one vision.',
+				},
+				{
+					title: 'Built to Evolve',
+					description:
+						"MVPs designed to grow into platforms, not prototypes you'll need to rebuild.",
+				},
+			],
+		},
+		fitCheck: {
+			eyebrow: 'Right Fit',
+			heading: 'Not for everyone. Maybe for you.',
+			forYou: {
+				label: 'For you',
+				items: [
+					'Pre-revenue or early stage',
+					'You need a partner, not a contractor',
+					'Equity feels like the right trade',
+					'You decide fast and commit',
+				],
+			},
+			notForYou: {
+				label: 'Not for you',
+				items: [
+					'You need a quick turnaround site',
+					"You won't share upside under any terms",
+					"You haven't defined what you're building",
+					'You prefer traditional billing',
+				],
+			},
+		},
+	},
+	scale: {
+		title: 'Scale',
+		tagline: 'For businesses ready to build what lasts.',
+		taglineWidth: '23%',
+		feature: {
+			label: 'Product',
+			title: 'Product Development',
+			titleSize: 128,
+			titleLineHeight: '86%',
+			description:
+				'From complex web platforms to cross-platform mobile apps, built with craft, shipped with precision, and engineered to hold up as you grow.',
+			descriptionWidth: '50%',
+			gradient: 'radial-gradient(60.15% 76.37% at 50% 57.64%, #004C21 1.44%, #CCFFE2 98.08%)',
+		},
+		capabilities: {
+			items: [
+				{
+					title: 'Web Development',
+					description:
+						'Websites and web apps built for the real world fast, scalable, and designed to convert before a word is read.',
+				},
+				{
+					title: 'Mobile Apps',
+					description:
+						'iOS, Android, and cross-platform built to feel native and hold up at every screen size, every load.',
+				},
+				{
+					title: 'Product Design',
+					description: 'Every interaction is considered. Every screen earns its place.',
+				},
+				{
+					title: 'Design Systems',
+					description:
+						'A shared language between design and code so your product scales without losing consistency.',
+				},
+				{
+					title: 'QA & Testing',
+					description: 'We test like users, not like machines. Nothing ships until it holds.',
+				},
+				{
+					title: 'Infrastructure & Deployment',
+					description:
+						'Cloud setup, CI/CD pipelines, and deployment so your product is live, and stays live.',
+				},
+			],
+		},
+		metadata: {
+			builtFor: {
+				label: 'Built for',
+				phrases: [
+					{ text: 'Seed-stage startups, funded teams,' },
+					{ text: 'and established businesses launching', gapBefore: 0.15 },
+					{ text: 'or rebuilding a core digital product.', gapBefore: 0.15 },
+				],
+			},
+			timeline: {
+				label: 'Timeline',
+				phrases: [
+					{ text: '8\u201320 weeks,' },
+					{ text: 'depending on scope and complexity.', gapBefore: 0.5 },
+				],
+			},
+		},
+	},
+	evolve: {
+		title: 'Evolve',
+		tagline: "Systems that work harder, so your team doesn't have to.",
+		taglineItalic: true,
+		taglineWidth: '35%',
+		feature: {
+			label: 'Tech',
+			title: 'Advanced Technology',
+			titleSize: 128,
+			titleLineHeight: '86%',
+			description:
+				'Your product works. Now make it think. HUMO integrates AI and automation into existing systems so your team does less of the repetitive and more of the irreplaceable.',
+			descriptionWidth: '39%',
+			gradient: 'radial-gradient(60.15% 76.37% at 50% 57.64%, #4C1200 1.44%, #FFD8CC 98.08%)',
+		},
+		capabilities: {
+			comingSoon: true,
+			items: [
+				{
+					title: 'AI Integration',
+					description:
+						'Embedding AI into existing products and workflows, from intelligent search to recommendation engines to generative features.',
+				},
+				{
+					title: 'Business Process Automation',
+					description: 'Mapping and automating the operational tasks that eat time without adding value.',
+				},
+				{
+					title: 'Data Pipeline & Analytics',
+					description:
+						'Turning raw data into structured insight, so decisions are made on evidence, not instinct.',
+				},
+				{
+					title: 'API Integrations & Connectors',
+					description:
+						'Connecting your product to the tools your team already uses, without rebuilding the stack.',
+				},
+			],
+		},
+		// Evolve skips the metadata block per the Figma spec.
+	},
+};
+
+type SectionType =
+	| 'hero'
+	| 'subHero'
+	| 'featureTitle'
+	| 'featureDesc'
+	| 'capabilities'
+	| 'metadata'
+	| 'engagementModels'
+	| 'whyHumo'
+	| 'fitCheck'
+	| 'contact';
+
+const getSections = (service: ServiceData): SectionType[] => {
+	const list: SectionType[] = ['hero', 'subHero', 'featureTitle', 'featureDesc', 'capabilities'];
+	if (service.metadata) list.push('metadata');
+	if (service.engagementModels) list.push('engagementModels');
+	if (service.whyHumo) list.push('whyHumo');
+	if (service.fitCheck) list.push('fitCheck');
+	list.push('contact');
+	return list;
+};
+
+// Feature section indices are always 2 and 3 across all services.
+const FEATURE_TITLE_INDEX = 2;
+const FEATURE_DESC_INDEX = 3;
+
+const WHEEL_THRESHOLD = 200;
+const TOUCH_THRESHOLD = 100;
+const FADE_OUT_MS = 500;
+const BLACK_GAP_MS = 100;
+const FADE_IN_MS = 350;
+const RESET_MS = 180;
+
+// Hero entrance is intentionally slowed down — first impression of the page
+// should land gently rather than snap in.
+const EYEBROW_DELAY = 0.5;
+const TITLE_DELAY = 1.2;
+const TAGLINE_DELAY = 0.3;
+const FEATURE_LABEL_DELAY = 0.15;
+const FEATURE_TITLE_DELAY = 0.4;
+const FEATURE_DESC_DELAY = 0.2;
+const CAPABILITIES_LABEL_DELAY = 0.15;
+const CAPABILITIES_ITEM_BASE_DELAY = 0.35;
+const CAPABILITIES_ITEM_STAGGER = 0.12;
+// Metadata section has a tight, narrated cadence: labels animate as a unit;
+// body text animates word-by-word with per-line gaps.
+const METADATA_LABEL_DELAY = 0.15;
+const METADATA_POST_LABEL_GAP = 0.5;
+const METADATA_WORD_STAGGER = 0.12;
+const METADATA_WORD_DURATION = 1.1;
+const METADATA_BLOCK_GAP = 0.5;
+
+const ENGAGEMENT_EYEBROW_DELAY = 0.15;
+const ENGAGEMENT_HEADING_DELAY = 0.35;
+const ENGAGEMENT_CARD_BASE_DELAY = 0.65;
+const ENGAGEMENT_CARD_STAGGER = 0.2;
+const ENGAGEMENT_DURATION = 0.8;
+
+const WHY_EYEBROW_DELAY = 0.15;
+const WHY_HEADING_DELAY = 0.35;
+const WHY_CARD_BASE_DELAY = 0.65;
+const WHY_CARD_STAGGER = 0.15;
+const WHY_DURATION = 0.8;
+
+const FIT_EYEBROW_DELAY = 0.15;
+const FIT_HEADING_DELAY = 0.35;
+const FIT_COLUMN_BASE_DELAY = 0.65;
+const FIT_COLUMN_STAGGER = 0.18;
+const FIT_DURATION = 0.8;
+
+const EYEBROW_DURATION = 0.9;
+const TITLE_DURATION = 1.6;
+const TAGLINE_DURATION = 0.9;
+const FEATURE_LABEL_DURATION = 0.6;
+const FEATURE_TITLE_DURATION = 1.0;
+const FEATURE_DESC_DURATION = 0.9;
+const CAPABILITIES_DURATION = 0.8;
+const EXIT_DURATION = 0.45;
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const init = { opacity: 0, y: 24, filter: 'blur(12px)' };
+const anim = { opacity: 1, y: 0, filter: 'blur(0px)' };
+
+type Phase = 'idle' | 'out' | 'in';
+
+const formatCapabilityIndex = (i: number): string => `${String(i + 1).padStart(2, '0')} /`;
+
+export function ServicePage() {
+	const { slug } = useParams();
+	const service = slug ? SERVICES[slug] : undefined;
+	const sections: SectionType[] = service ? getSections(service) : [];
+
+	// Keep the current section count in a ref so the wheel/key/touch handlers
+	// (attached once) always read the correct value when the slug changes.
+	const sectionCountRef = useRef(sections.length);
+	sectionCountRef.current = sections.length;
+
+	const [active, setActive] = useState(0);
+	const [phase, setPhase] = useState<Phase>('idle');
+
+	const accumulatorRef = useRef(0);
+	const resetTimeoutRef = useRef<number | null>(null);
+	const touchStartRef = useRef<number | null>(null);
+	const activeRef = useRef(active);
+	const phaseRef = useRef(phase);
+
+	useEffect(() => {
+		activeRef.current = active;
+	}, [active]);
+	useEffect(() => {
+		phaseRef.current = phase;
+	}, [phase]);
+
+	useEffect(() => {
+		window.scrollTo(0, 0);
+		setActive(0);
+		setPhase('idle');
+		accumulatorRef.current = 0;
+	}, [slug]);
+
+	const goTo = useCallback((next: number) => {
+		if (next < 0 || next >= sectionCountRef.current) return;
+		if (next === activeRef.current) return;
+		if (phaseRef.current !== 'idle') return;
+
+		accumulatorRef.current = 0;
+		setPhase('out');
+
+		window.setTimeout(() => {
+			setActive(next);
+			setPhase('in');
+		}, FADE_OUT_MS + BLACK_GAP_MS);
+
+		window.setTimeout(
+			() => {
+				setPhase('idle');
+			},
+			FADE_OUT_MS + BLACK_GAP_MS + FADE_IN_MS,
+		);
+	}, []);
+
+	useEffect(() => {
+		const handle = (e: WheelEvent) => {
+			const curr = activeRef.current;
+			const atLast = curr >= sectionCountRef.current - 1;
+			if ((atLast && e.deltaY > 0) || window.scrollY > 0) return;
+
+			e.preventDefault();
+			if (phaseRef.current !== 'idle') return;
+
+			accumulatorRef.current += e.deltaY;
+
+			if (accumulatorRef.current < 0 && curr <= 0) {
+				accumulatorRef.current = 0;
+				return;
+			}
+
+			if (Math.abs(accumulatorRef.current) >= WHEEL_THRESHOLD) {
+				const dir = accumulatorRef.current > 0 ? 1 : -1;
+				goTo(curr + dir);
+			} else {
+				if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
+				resetTimeoutRef.current = window.setTimeout(() => {
+					accumulatorRef.current = 0;
+				}, RESET_MS);
+			}
+		};
+		window.addEventListener('wheel', handle, { passive: false });
+		return () => window.removeEventListener('wheel', handle);
+	}, [goTo]);
+
+	useEffect(() => {
+		const handle = (e: KeyboardEvent) => {
+			if (phaseRef.current !== 'idle') return;
+			const curr = activeRef.current;
+			const atLast = curr >= sectionCountRef.current - 1;
+			if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+				if (atLast || window.scrollY > 0) return;
+				e.preventDefault();
+				goTo(curr + 1);
+			} else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+				if (window.scrollY > 0) return;
+				e.preventDefault();
+				goTo(curr - 1);
+			}
+		};
+		window.addEventListener('keydown', handle);
+		return () => window.removeEventListener('keydown', handle);
+	}, [goTo]);
+
+	useEffect(() => {
+		const onStart = (e: TouchEvent) => {
+			touchStartRef.current = e.touches[0].clientY;
+			accumulatorRef.current = 0;
+		};
+		const onMove = (e: TouchEvent) => {
+			if (phaseRef.current !== 'idle' || touchStartRef.current === null) return;
+			const curr = activeRef.current;
+			const atLast = curr >= sectionCountRef.current - 1;
+			const delta = touchStartRef.current - e.touches[0].clientY;
+
+			if ((atLast && delta > 0) || window.scrollY > 0) {
+				accumulatorRef.current = 0;
+				return;
+			}
+
+			e.preventDefault();
+			accumulatorRef.current = delta;
+		};
+		const onEnd = () => {
+			if (phaseRef.current !== 'idle' || touchStartRef.current === null) {
+				touchStartRef.current = null;
+				return;
+			}
+			const curr = activeRef.current;
+			const delta = accumulatorRef.current;
+			if (Math.abs(delta) >= TOUCH_THRESHOLD) {
+				const dir = delta > 0 ? 1 : -1;
+				goTo(curr + dir);
+			} else {
+				accumulatorRef.current = 0;
+			}
+			touchStartRef.current = null;
+		};
+		window.addEventListener('touchstart', onStart);
+		window.addEventListener('touchmove', onMove, { passive: false });
+		window.addEventListener('touchend', onEnd);
+		return () => {
+			window.removeEventListener('touchstart', onStart);
+			window.removeEventListener('touchmove', onMove);
+			window.removeEventListener('touchend', onEnd);
+		};
+	}, [goTo]);
+
+	if (!service) {
+		return <Navigate to="/services" replace />;
+	}
+
+	const { feature, capabilities, metadata } = service;
+
+	const getOpacity = (i: number): number => {
+		if (i !== active) return 0;
+		if (phase === 'out') return 0;
+		return 1;
+	};
+
+	const getDuration = (): number => {
+		if (phase === 'out') return FADE_OUT_MS / 1000;
+		if (phase === 'in') return FADE_IN_MS / 1000;
+		return 0.15;
+	};
+
+	const isFeatureActive = active === FEATURE_TITLE_INDEX || active === FEATURE_DESC_INDEX;
+
+	// Track the underlay's y position only while we're inside the feature range.
+	// When leaving (e.g., featureDesc → capabilities), we DON'T retarget y —
+	// otherwise the gradient would visibly slide back to 0vh while opacity
+	// fades. Keeping the last value means the gradient simply fades in place.
+	const lastFeatureYRef = useRef('0vh');
+	if (active === FEATURE_TITLE_INDEX) lastFeatureYRef.current = '0vh';
+	else if (active === FEATURE_DESC_INDEX) lastFeatureYRef.current = '-100vh';
+
+	const renderSection = (type: SectionType, isActive: boolean): ReactNode => {
+		switch (type) {
+			case 'hero':
+				return (
+					<div className={classes.hero}>
+						<div className={classes.heroInner}>
+							<motion.span
+								className={classes.eyebrow}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? EYEBROW_DELAY : 0,
+									duration: isActive ? EYEBROW_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								Services
+							</motion.span>
+							<motion.h1
+								className={classes.title}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? TITLE_DELAY : 0,
+									duration: isActive ? TITLE_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								{service.title}
+							</motion.h1>
+						</div>
+					</div>
+				);
+			case 'subHero':
+				return (
+					<div className={classes.subHero}>
+						<motion.p
+							className={`${classes.tagline} ${service.taglineItalic ? classes.italic : ''}`}
+							style={{ width: service.taglineWidth, maxWidth: service.taglineWidth }}
+							initial={init}
+							animate={isActive ? anim : init}
+							transition={{
+								delay: isActive ? TAGLINE_DELAY : 0,
+								duration: isActive ? TAGLINE_DURATION : EXIT_DURATION,
+								ease: EASE,
+							}}
+						>
+							{service.tagline}
+						</motion.p>
+					</div>
+				);
+			case 'featureTitle':
+				return (
+					<div className={classes.featureHalf}>
+						<div className={classes.featureHalfInner}>
+							<motion.span
+								className={classes.featureLabel}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? FEATURE_LABEL_DELAY : 0,
+									duration: isActive ? FEATURE_LABEL_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								{feature.label}
+							</motion.span>
+							<motion.h2
+								className={classes.featureTitle}
+								style={{
+									fontSize: feature.titleSize,
+									lineHeight: feature.titleLineHeight,
+								}}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? FEATURE_TITLE_DELAY : 0,
+									duration: isActive ? FEATURE_TITLE_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								{feature.title}
+							</motion.h2>
+						</div>
+					</div>
+				);
+			case 'featureDesc':
+				return (
+					<div className={classes.featureHalf}>
+						<motion.p
+							className={classes.featureDescription}
+							style={{ width: feature.descriptionWidth, maxWidth: feature.descriptionWidth }}
+							initial={init}
+							animate={isActive ? anim : init}
+							transition={{
+								delay: isActive ? FEATURE_DESC_DELAY : 0,
+								duration: isActive ? FEATURE_DESC_DURATION : EXIT_DURATION,
+								ease: EASE,
+							}}
+						>
+							{feature.description}
+						</motion.p>
+					</div>
+				);
+			case 'capabilities':
+				return (
+					<div className={classes.capabilities}>
+						<div className={classes.capabilitiesInner}>
+							<motion.div
+								className={classes.capabilitiesHeader}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? CAPABILITIES_LABEL_DELAY : 0,
+									duration: isActive ? CAPABILITIES_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								<span className={classes.capabilitiesLabel}>Capabilities</span>
+								{capabilities.comingSoon && (
+									<span className={classes.comingSoonBadge}>Coming Soon</span>
+								)}
+							</motion.div>
+							<div className={classes.capabilitiesList}>
+								{capabilities.items.map((item, idx) => (
+									<motion.div
+										key={item.title}
+										className={classes.capabilityItem}
+										initial={init}
+										animate={isActive ? anim : init}
+										transition={{
+											delay: isActive
+												? CAPABILITIES_ITEM_BASE_DELAY + idx * CAPABILITIES_ITEM_STAGGER
+												: 0,
+											duration: isActive ? CAPABILITIES_DURATION : EXIT_DURATION,
+											ease: EASE,
+										}}
+									>
+										<span className={classes.capabilityNumber}>{formatCapabilityIndex(idx)}</span>
+										<div className={classes.capabilityRow}>
+											<h3 className={classes.capabilityTitle}>{item.title}</h3>
+											<p className={classes.capabilityDesc}>{item.description}</p>
+										</div>
+									</motion.div>
+								))}
+							</div>
+						</div>
+					</div>
+				);
+			case 'metadata': {
+				if (!metadata) return null;
+
+				// Build a sequential narration:
+				//   label word-stagger → postLabelGap → phrase1 word-stagger → (phrase2 gapBefore) → phrase2 … → blockGap → next block
+				type WordInfo = { word: string; delay: number };
+				type BlockTiming = { labelWords: WordInfo[]; bodyWords: WordInfo[] };
+
+				const buildBlockTiming = (block: MetadataBlock, startT: number): [BlockTiming, number] => {
+					// Label: animate word-by-word.
+					const labelWords = block.label.split(' ');
+					const labelInfos = labelWords.map((word, idx) => ({
+						word,
+						delay: startT + idx * METADATA_WORD_STAGGER,
+					}));
+					// Cursor advances past the label words + post-label gap.
+					let t = startT + labelWords.length * METADATA_WORD_STAGGER + METADATA_POST_LABEL_GAP;
+
+					// Phrases flatten into one continuous stream of words; gapBefore adds a
+					// timing pause between phrases without forcing a visible line break.
+					const bodyInfos: WordInfo[] = [];
+					block.phrases.forEach((phrase) => {
+						t += phrase.gapBefore ?? 0;
+						const words = phrase.text.split(' ');
+						words.forEach((word, wIdx) => {
+							bodyInfos.push({ word, delay: t + wIdx * METADATA_WORD_STAGGER });
+						});
+						t += words.length * METADATA_WORD_STAGGER;
+					});
+					return [{ labelWords: labelInfos, bodyWords: bodyInfos }, t];
+				};
+
+				const [builtForTiming, afterBuiltForT] = buildBlockTiming(
+					metadata.builtFor,
+					METADATA_LABEL_DELAY,
+				);
+				const [timelineTiming] = buildBlockTiming(
+					metadata.timeline,
+					afterBuiltForT + METADATA_BLOCK_GAP,
+				);
+
+				const renderWords = (words: WordInfo[], className: string) =>
+					words.map((info, idx) => (
+						// Space lives OUTSIDE the span so the browser can break between inline-block
+						// words at each space (enables natural text wrapping at the container's max-width).
+						<Fragment key={idx}>
+							<motion.span
+								className={className}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? info.delay : 0,
+									duration: isActive ? METADATA_WORD_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								{info.word}
+							</motion.span>
+							{idx < words.length - 1 ? ' ' : ''}
+						</Fragment>
+					));
+
+				const renderBlock = (timing: BlockTiming) => (
+					<div className={classes.metadataBlock}>
+						<span className={classes.metadataLabel}>
+							{renderWords(timing.labelWords, classes.metadataWord)}
+						</span>
+						<div className={classes.metadataText}>
+							{renderWords(timing.bodyWords, classes.metadataWord)}
+						</div>
+					</div>
+				);
+
+				return (
+					<div className={classes.metadata}>
+						<div className={classes.metadataInner}>
+							{renderBlock(builtForTiming)}
+							{renderBlock(timelineTiming)}
+						</div>
+					</div>
+				);
+			}
+			case 'engagementModels': {
+				const em = service.engagementModels;
+				if (!em) return null;
+				return (
+					<div className={classes.engagement}>
+						<div className={classes.engagementInner}>
+							<div className={classes.engagementHeader}>
+								<motion.span
+									className={classes.engagementEyebrow}
+									initial={init}
+									animate={isActive ? anim : init}
+									transition={{
+										delay: isActive ? ENGAGEMENT_EYEBROW_DELAY : 0,
+										duration: isActive ? ENGAGEMENT_DURATION : EXIT_DURATION,
+										ease: EASE,
+									}}
+								>
+									{em.eyebrow}
+								</motion.span>
+								<motion.h2
+									className={classes.engagementHeading}
+									initial={init}
+									animate={isActive ? anim : init}
+									transition={{
+										delay: isActive ? ENGAGEMENT_HEADING_DELAY : 0,
+										duration: isActive ? ENGAGEMENT_DURATION : EXIT_DURATION,
+										ease: EASE,
+									}}
+								>
+									{em.heading}
+								</motion.h2>
+							</div>
+							<div className={classes.engagementCards}>
+								{em.cards.map((card, idx) => (
+									<motion.div
+										key={card.title}
+										className={`${classes.engagementCard} ${card.highlighted ? classes.engagementCardHighlighted : ''}`}
+										initial={init}
+										animate={isActive ? anim : init}
+										transition={{
+											delay: isActive
+												? ENGAGEMENT_CARD_BASE_DELAY + idx * ENGAGEMENT_CARD_STAGGER
+												: 0,
+											duration: isActive ? ENGAGEMENT_DURATION : EXIT_DURATION,
+											ease: EASE,
+										}}
+									>
+										<span className={classes.engagementCardEyebrow}>{card.eyebrow}</span>
+										<div className={classes.engagementCardBody}>
+											<h3
+												className={`${classes.engagementCardTitle} ${card.titleItalic ? classes.italic : ''}`}
+											>
+												{card.title}
+											</h3>
+											<p className={classes.engagementCardDescription}>{card.description}</p>
+											<div className={classes.engagementCardCtas}>
+												<Button
+													as="link"
+													size="md"
+													variant="pop-up"
+													href={card.primaryCta.href}
+													className={
+														card.highlighted
+															? classes.engagementCardPrimaryLight
+															: classes.engagementCardPrimary
+													}
+												>
+													{card.primaryCta.label}
+												</Button>
+												{card.secondaryCta && (
+													<Button
+														as="link"
+														size="md"
+														variant="ghost"
+														href={card.secondaryCta.href}
+														className={classes.engagementCardSecondary}
+													>
+														{card.secondaryCta.label}
+													</Button>
+												)}
+											</div>
+										</div>
+									</motion.div>
+								))}
+							</div>
+						</div>
+					</div>
+				);
+			}
+			case 'whyHumo': {
+				const why = service.whyHumo;
+				if (!why) return null;
+				return (
+					<div className={classes.why}>
+						<div className={classes.whyInner}>
+							<motion.span
+								className={classes.whyEyebrow}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? WHY_EYEBROW_DELAY : 0,
+									duration: isActive ? WHY_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								{why.eyebrow}
+							</motion.span>
+							<div className={classes.whyContent}>
+								<motion.h2
+									className={classes.whyHeading}
+									initial={init}
+									animate={isActive ? anim : init}
+									transition={{
+										delay: isActive ? WHY_HEADING_DELAY : 0,
+										duration: isActive ? WHY_DURATION : EXIT_DURATION,
+										ease: EASE,
+									}}
+								>
+									{why.heading}
+								</motion.h2>
+								<div className={classes.whyCards}>
+									{why.items.map((item, idx) => (
+										<motion.div
+											key={item.title}
+											className={classes.whyCard}
+											initial={init}
+											animate={isActive ? anim : init}
+											transition={{
+												delay: isActive ? WHY_CARD_BASE_DELAY + idx * WHY_CARD_STAGGER : 0,
+												duration: isActive ? WHY_DURATION : EXIT_DURATION,
+												ease: EASE,
+											}}
+										>
+											<div className={classes.whyCardHeader}>
+												<span className={classes.whyCardNumber}>{formatCapabilityIndex(idx)}</span>
+												<h3 className={classes.whyCardTitle}>{item.title}</h3>
+											</div>
+											<p className={classes.whyCardDesc}>{item.description}</p>
+										</motion.div>
+									))}
+								</div>
+							</div>
+						</div>
+					</div>
+				);
+			}
+			case 'fitCheck': {
+				const fit = service.fitCheck;
+				if (!fit) return null;
+
+				const renderColumn = (col: FitColumnData, idx: number) => (
+					<motion.div
+						className={classes.fitColumn}
+						initial={init}
+						animate={isActive ? anim : init}
+						transition={{
+							delay: isActive ? FIT_COLUMN_BASE_DELAY + idx * FIT_COLUMN_STAGGER : 0,
+							duration: isActive ? FIT_DURATION : EXIT_DURATION,
+							ease: EASE,
+						}}
+					>
+						<span className={classes.fitColumnLabel}>{col.label}</span>
+						{col.items.map((item, iIdx) => (
+							<p key={iIdx} className={classes.fitColumnItem}>
+								<span className={classes.fitColumnBullet}>—</span>
+								{item}
+							</p>
+						))}
+					</motion.div>
+				);
+
+				return (
+					<div className={classes.fit}>
+						<div className={classes.fitInner}>
+							<motion.span
+								className={classes.fitEyebrow}
+								initial={init}
+								animate={isActive ? anim : init}
+								transition={{
+									delay: isActive ? FIT_EYEBROW_DELAY : 0,
+									duration: isActive ? FIT_DURATION : EXIT_DURATION,
+									ease: EASE,
+								}}
+							>
+								{fit.eyebrow}
+							</motion.span>
+							<div className={classes.fitContent}>
+								<motion.h2
+									className={classes.fitHeading}
+									initial={init}
+									animate={isActive ? anim : init}
+									transition={{
+										delay: isActive ? FIT_HEADING_DELAY : 0,
+										duration: isActive ? FIT_DURATION : EXIT_DURATION,
+										ease: EASE,
+									}}
+								>
+									{fit.heading}
+								</motion.h2>
+								<div className={classes.fitColumns}>
+									{renderColumn(fit.forYou, 0)}
+									{renderColumn(fit.notForYou, 1)}
+								</div>
+							</div>
+						</div>
+					</div>
+				);
+			}
+			case 'contact':
+				return (
+					<div className={classes.contactWrapper}>
+						<ContactSection isActive={isActive} />
+					</div>
+				);
+			default:
+				return null;
+		}
+	};
+
+	return (
+		<div className={classes.pageContainer}>
+			<div className={classes.viewport}>
+				<motion.div
+					className={classes.featureUnderlay}
+					style={{ background: feature.gradient }}
+					initial={{ opacity: 0, y: 0 }}
+					animate={{
+						opacity: isFeatureActive ? 1 : 0,
+						y: lastFeatureYRef.current,
+					}}
+					transition={{
+						opacity: { duration: 0.6, ease: 'easeOut' },
+						y: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+					}}
+				/>
+				{sections.map((type, i) => {
+					const isCurrentActive = i === active;
+					const isFeatureSection = i === FEATURE_TITLE_INDEX || i === FEATURE_DESC_INDEX;
+					const isActive = isFeatureSection
+						? isCurrentActive && phase !== 'out'
+						: isCurrentActive;
+					return (
+						<motion.div
+							key={`${slug}-${i}`}
+							className={classes.section}
+							style={{
+								pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',
+							}}
+							initial={{ opacity: i === 0 ? 1 : 0 }}
+							animate={{ opacity: getOpacity(i) }}
+							transition={{ duration: getDuration(), ease: 'linear' }}
+						>
+							<div className={classes.sectionInner}>{renderSection(type, isActive)}</div>
+						</motion.div>
+					);
+				})}
+			</div>
+			<div className={classes.footerWrapper}>
+				<Footer />
+			</div>
+			<Navbar
+				frosted
+				instant
+				onService={isFeatureActive}
+				buttonTint={isFeatureActive ? getNavbarTintFromGradient(feature.gradient) : undefined}
+			/>
+		</div>
+	);
+}
