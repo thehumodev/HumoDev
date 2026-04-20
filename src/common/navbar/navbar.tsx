@@ -63,7 +63,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 					<Typography size="md" type="mono" variant="medium">
 						PROCESS<ExternalArrow />
 					</Typography>
-					<Typography size="md" type="mono" variant="medium">
+					<Typography size="md" type="mono" variant="medium" onClick={() => navigate('/team')}>
 						TEAM
 					</Typography>
 				</div>

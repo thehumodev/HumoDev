@@ -1,0 +1,22 @@
+@import '../../styles/variables.scss';
+
+.page {
+	min-height: 100vh;
+	width: 100%;
+	background-color: #000000;
+	color: $text-primary;
+	display: flex;
+	flex-direction: column;
+}
+
+.main {
+	flex: 1;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.footerWrapper {
+	width: 100%;
+	padding: 80px 0 40px;
+}

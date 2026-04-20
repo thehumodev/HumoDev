@@ -47,7 +47,14 @@
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	padding-bottom: 10vh;
+	padding-bottom: 20vh;
+
+	// Capabilities list is tall — the standard 20vh bottom padding leaves a
+	// large empty band under the last item. Tighten it so the list sits closer
+	// to vertical center on this screen only.
+	&:has(.capabilities) {
+		padding-bottom: 5vh;
+	}
 }
 
 .footerWrapper {

@@ -92,6 +92,12 @@ type ServiceData = {
 	feature: FeatureData;
 	capabilities: CapabilitiesData;
 	metadata?: MetadataData;
+	// Optional second service block (feature + capabilities + metadata) rendered
+	// after the first metadata. Only services with a second offering populate
+	// these — currently just Scale (Product Development → Branding & Strategy).
+	feature2?: FeatureData;
+	capabilities2?: CapabilitiesData;
+	metadata2?: MetadataData;
 	engagementModels?: EngagementModelsData;
 	whyHumo?: WhyHumoData;
 	fitCheck?: FitCheckData;
@@ -229,7 +235,7 @@ const SERVICES: Record<string, ServiceData> = {
 			description:
 				'From complex web platforms to cross-platform mobile apps, built with craft, shipped with precision, and engineered to hold up as you grow.',
 			descriptionWidth: '50%',
-			gradient: 'radial-gradient(60.15% 76.37% at 50% 57.64%, #004C21 1.44%, #CCFFE2 98.08%)',
+			gradient: 'radial-gradient(55.16% 70.02% at 50% 50%, #004C21 1.44%, #CCFFE2 98.08%)',
 		},
 		capabilities: {
 			items: [
@@ -256,11 +262,6 @@ const SERVICES: Record<string, ServiceData> = {
 					title: 'QA & Testing',
 					description: 'We test like users, not like machines. Nothing ships until it holds.',
 				},
-				{
-					title: 'Infrastructure & Deployment',
-					description:
-						'Cloud setup, CI/CD pipelines, and deployment so your product is live, and stays live.',
-				},
 			],
 		},
 		metadata: {
@@ -280,6 +281,59 @@ const SERVICES: Record<string, ServiceData> = {
 				],
 			},
 		},
+		feature2: {
+			label: 'Brand',
+			title: 'Branding & Strategy',
+			titleSize: 128,
+			titleLineHeight: '86%',
+			description:
+				'HUMO builds brands that mean something from the strategy that shapes your positioning to the identity that makes you instantly recognisable.',
+			descriptionWidth: '50%',
+			// Reuses the same Scale green gradient as the Product feature block above.
+			gradient: 'radial-gradient(55.16% 70.02% at 50% 50%, #004C21 1.44%, #CCFFE2 98.08%)',
+		},
+		capabilities2: {
+			items: [
+				{
+					title: 'Brand Strategy',
+					description:
+						"Know exactly who you are, who you're for, and what you stand for, before a single pixel is designed.",
+				},
+				{
+					title: 'Visual Identity',
+					description:
+						'Walk into any room, digital or physical, and be recognised before anyone reads your name.',
+				},
+				{
+					title: 'Brand Guidelines',
+					description:
+						"Your brand stays consistent at every touchpoint, no matter who's building it or where it shows up.",
+				},
+				{
+					title: 'Brand Collateral',
+					description:
+						'Show up polished in every context, from a first pitch to a social post to a follow-up email.',
+				},
+			],
+		},
+		metadata2: {
+			builtFor: {
+				label: 'Built for',
+				phrases: [
+					{ text: 'Startups going to market for the first time,' },
+					{ text: 'funded companies rebranding post-PMF,', gapBefore: 0.15 },
+					{ text: 'and established businesses that have', gapBefore: 0.15 },
+					{ text: 'outgrown their current identity.', gapBefore: 0.15 },
+				],
+			},
+			timeline: {
+				label: 'Timeline',
+				phrases: [
+					{ text: '6\u20138 weeks' },
+					{ text: 'for a full identity system.', gapBefore: 0.3 },
+				],
+			},
+		},
 	},
 	evolve: {
 		title: 'Evolve',
@@ -294,7 +348,7 @@ const SERVICES: Record<string, ServiceData> = {
 			description:
 				'Your product works. Now make it think. HUMO integrates AI and automation into existing systems so your team does less of the repetitive and more of the irreplaceable.',
 			descriptionWidth: '39%',
-			gradient: 'radial-gradient(60.15% 76.37% at 50% 57.64%, #4C1200 1.44%, #FFD8CC 98.08%)',
+			gradient: 'radial-gradient(55.16% 70.02% at 50% 50%, #4C1200 1.44%, #FFD8CC 98.08%)',
 		},
 		capabilities: {
 			comingSoon: true,
@@ -331,6 +385,10 @@ type SectionType =
 	| 'featureDesc'
 	| 'capabilities'
 	| 'metadata'
+	| 'feature2Title'
+	| 'feature2Desc'
+	| 'capabilities2'
+	| 'metadata2'
 	| 'engagementModels'
 	| 'whyHumo'
 	| 'fitCheck'
@@ -339,16 +397,17 @@ type SectionType =
 const getSections = (service: ServiceData): SectionType[] => {
 	const list: SectionType[] = ['hero', 'subHero', 'featureTitle', 'featureDesc', 'capabilities'];
 	if (service.metadata) list.push('metadata');
+	if (service.feature2) {
+		list.push('feature2Title', 'feature2Desc');
+		if (service.capabilities2) list.push('capabilities2');
+		if (service.metadata2) list.push('metadata2');
+	}
 	if (service.engagementModels) list.push('engagementModels');
 	if (service.whyHumo) list.push('whyHumo');
 	if (service.fitCheck) list.push('fitCheck');
 	list.push('contact');
 	return list;
 };
-
-// Feature section indices are always 2 and 3 across all services.
-const FEATURE_TITLE_INDEX = 2;
-const FEATURE_DESC_INDEX = 3;
 
 const WHEEL_THRESHOLD = 200;
 const TOUCH_THRESHOLD = 100;
@@ -364,7 +423,7 @@ const TITLE_DELAY = 1.2;
 const TAGLINE_DELAY = 0.3;
 const FEATURE_LABEL_DELAY = 0.15;
 const FEATURE_TITLE_DELAY = 0.4;
-const FEATURE_DESC_DELAY = 0.2;
+const FEATURE_DESC_DELAY = 0.6;
 const CAPABILITIES_LABEL_DELAY = 0.15;
 const CAPABILITIES_ITEM_BASE_DELAY = 0.35;
 const CAPABILITIES_ITEM_STAGGER = 0.12;
@@ -563,7 +622,7 @@ export function ServicePage() {
 		return <Navigate to="/services" replace />;
 	}
 
-	const { feature, capabilities, metadata } = service;
+	const { feature, capabilities, metadata, feature2, capabilities2, metadata2 } = service;
 
 	const getOpacity = (i: number): number => {
 		if (i !== active) return 0;
@@ -577,15 +636,28 @@ export function ServicePage() {
 		return 0.15;
 	};
 
-	const isFeatureActive = active === FEATURE_TITLE_INDEX || active === FEATURE_DESC_INDEX;
+	// Feature-section indices are no longer fixed — with an optional second
+	// feature block (e.g., Scale's Branding), the second pair's position depends
+	// on whether metadata sits between them. Derive from the sections list.
+	const featureTitleIdx = sections.indexOf('featureTitle');
+	const featureDescIdx = sections.indexOf('featureDesc');
+	const feature2TitleIdx = sections.indexOf('feature2Title');
+	const feature2DescIdx = sections.indexOf('feature2Desc');
 
-	// Track the underlay's y position only while we're inside the feature range.
+	const isFeatureActive = active === featureTitleIdx || active === featureDescIdx;
+	const isFeature2Active = active === feature2TitleIdx || active === feature2DescIdx;
+
+	// Track each underlay's y position only while we're inside its feature range.
 	// When leaving (e.g., featureDesc → capabilities), we DON'T retarget y —
 	// otherwise the gradient would visibly slide back to 0vh while opacity
 	// fades. Keeping the last value means the gradient simply fades in place.
 	const lastFeatureYRef = useRef('0vh');
-	if (active === FEATURE_TITLE_INDEX) lastFeatureYRef.current = '0vh';
-	else if (active === FEATURE_DESC_INDEX) lastFeatureYRef.current = '-100vh';
+	if (active === featureTitleIdx) lastFeatureYRef.current = '0vh';
+	else if (active === featureDescIdx) lastFeatureYRef.current = '-100vh';
+
+	const lastFeature2YRef = useRef('0vh');
+	if (active === feature2TitleIdx) lastFeature2YRef.current = '0vh';
+	else if (active === feature2DescIdx) lastFeature2YRef.current = '-100vh';
 
 	const renderSection = (type: SectionType, isActive: boolean): ReactNode => {
 		switch (type) {
@@ -639,6 +711,9 @@ export function ServicePage() {
 					</div>
 				);
 			case 'featureTitle':
+			case 'feature2Title': {
+				const f = type === 'featureTitle' ? feature : feature2;
+				if (!f) return null;
 				return (
 					<div className={classes.featureHalf}>
 						<div className={classes.featureHalfInner}>
@@ -652,13 +727,13 @@ export function ServicePage() {
 									ease: EASE,
 								}}
 							>
-								{feature.label}
+								{f.label}
 							</motion.span>
 							<motion.h2
 								className={classes.featureTitle}
 								style={{
-									fontSize: feature.titleSize,
-									lineHeight: feature.titleLineHeight,
+									fontSize: f.titleSize,
+									lineHeight: f.titleLineHeight,
 								}}
 								initial={init}
 								animate={isActive ? anim : init}
@@ -668,17 +743,21 @@ export function ServicePage() {
 									ease: EASE,
 								}}
 							>
-								{feature.title}
+								{f.title}
 							</motion.h2>
 						</div>
 					</div>
 				);
+			}
 			case 'featureDesc':
+			case 'feature2Desc': {
+				const f = type === 'featureDesc' ? feature : feature2;
+				if (!f) return null;
 				return (
 					<div className={classes.featureHalf}>
 						<motion.p
 							className={classes.featureDescription}
-							style={{ width: feature.descriptionWidth, maxWidth: feature.descriptionWidth }}
+							style={{ width: f.descriptionWidth, maxWidth: f.descriptionWidth }}
 							initial={init}
 							animate={isActive ? anim : init}
 							transition={{
@@ -687,11 +766,15 @@ export function ServicePage() {
 								ease: EASE,
 							}}
 						>
-							{feature.description}
+							{f.description}
 						</motion.p>
 					</div>
 				);
+			}
 			case 'capabilities':
+			case 'capabilities2': {
+				const c = type === 'capabilities' ? capabilities : capabilities2;
+				if (!c) return null;
 				return (
 					<div className={classes.capabilities}>
 						<div className={classes.capabilitiesInner}>
@@ -706,12 +789,12 @@ export function ServicePage() {
 								}}
 							>
 								<span className={classes.capabilitiesLabel}>Capabilities</span>
-								{capabilities.comingSoon && (
+								{c.comingSoon && (
 									<span className={classes.comingSoonBadge}>Coming Soon</span>
 								)}
 							</motion.div>
 							<div className={classes.capabilitiesList}>
-								{capabilities.items.map((item, idx) => (
+								{c.items.map((item, idx) => (
 									<motion.div
 										key={item.title}
 										className={classes.capabilityItem}
@@ -736,8 +819,11 @@ export function ServicePage() {
 						</div>
 					</div>
 				);
-			case 'metadata': {
-				if (!metadata) return null;
+			}
+			case 'metadata':
+			case 'metadata2': {
+				const m = type === 'metadata' ? metadata : metadata2;
+				if (!m) return null;
 
 				// Build a sequential narration:
 				//   label word-stagger → postLabelGap → phrase1 word-stagger → (phrase2 gapBefore) → phrase2 … → blockGap → next block
@@ -769,11 +855,11 @@ export function ServicePage() {
 				};
 
 				const [builtForTiming, afterBuiltForT] = buildBlockTiming(
-					metadata.builtFor,
+					m.builtFor,
 					METADATA_LABEL_DELAY,
 				);
 				const [timelineTiming] = buildBlockTiming(
-					metadata.timeline,
+					m.timeline,
 					afterBuiltForT + METADATA_BLOCK_GAP,
 				);
 
@@ -1053,9 +1139,28 @@ export function ServicePage() {
 						y: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
 					}}
 				/>
+				{service.feature2 && (
+					<motion.div
+						className={classes.featureUnderlay}
+						style={{ background: service.feature2.gradient }}
+						initial={{ opacity: 0, y: 0 }}
+						animate={{
+							opacity: isFeature2Active ? 1 : 0,
+							y: lastFeature2YRef.current,
+						}}
+						transition={{
+							opacity: { duration: 0.6, ease: 'easeOut' },
+							y: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+						}}
+					/>
+				)}
 				{sections.map((type, i) => {
 					const isCurrentActive = i === active;
-					const isFeatureSection = i === FEATURE_TITLE_INDEX || i === FEATURE_DESC_INDEX;
+					const isFeatureSection =
+						i === featureTitleIdx ||
+						i === featureDescIdx ||
+						i === feature2TitleIdx ||
+						i === feature2DescIdx;
 					const isActive = isFeatureSection
 						? isCurrentActive && phase !== 'out'
 						: isCurrentActive;
@@ -1081,8 +1186,14 @@ export function ServicePage() {
 			<Navbar
 				frosted
 				instant
-				onService={isFeatureActive}
-				buttonTint={isFeatureActive ? getNavbarTintFromGradient(feature.gradient) : undefined}
+				onService={isFeatureActive || isFeature2Active}
+				buttonTint={
+					isFeatureActive
+						? getNavbarTintFromGradient(feature.gradient)
+						: isFeature2Active && feature2
+							? getNavbarTintFromGradient(feature2.gradient)
+							: undefined
+				}
 			/>
 		</div>
 	);

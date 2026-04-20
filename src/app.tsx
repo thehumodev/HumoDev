@@ -6,6 +6,7 @@ import { HomePage } from './pages/homepage';
 import { InitialSection } from './pages/homepage/sections';
 import { ServicePage } from './pages/servicePage';
 import { ServicesPage } from './pages/servicesPage';
+import { TeamPage } from './pages/teamPage';
 
 function HomeFlow() {
 	const [showMainPage, setShowMainPage] = useState<boolean>(false);
@@ -20,6 +21,7 @@ function App() {
 				<Route path="/about" element={<AboutPage />} />
 				<Route path="/services" element={<ServicesPage />} />
 				<Route path="/services/:slug" element={<ServicePage />} />
+				<Route path="/team" element={<TeamPage />} />
 			</Routes>
 		</div>
 	);
