@@ -20,9 +20,13 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 30px;
+	// Reserve space for the navbar so the heading doesn't tuck behind it on
+	// shorter viewports where the bottom-anchored content otherwise overflows.
+	padding: 100px 40px 0;
+	// Vertical gap shrinks on shorter viewports — keeps the heading + image
+	// stack from exceeding viewport height when the screen gets shorter.
+	gap: clamp(16px, 2.5vh, 30px);
 	text-align: center;
-	padding: 0 40px;
 	width: 100%;
 	max-width: 960px;
 }
@@ -47,7 +51,9 @@
 .heading {
 	font-family: $ff-heading-primary;
 	font-weight: 400;
-	font-size: 72px;
+	// Scales down on smaller viewports so "Ayaan's / Motion Academy" doesn't
+	// dominate the section and crowd the Mac frame image below it.
+	font-size: clamp(40px, 6vw, 72px);
 	line-height: 110%;
 	letter-spacing: -0.05em;
 	color: #ffffff;
@@ -119,9 +125,17 @@
 }
 
 .macFrame {
-	margin-top: 40px;
+	// Top margin scales with viewport — minimal on shorter screens, full on tall.
+	margin-top: clamp(16px, 3vh, 40px);
 	width: 100%;
 	max-width: 921px;
+	// Cap the image height to a fraction of the viewport. With max-height +
+	// width:100% and object-fit:contain, the image scales by whichever
+	// constraint hits first, preserving aspect ratio. Without this cap the
+	// 921×native image dwarfs the heading on shorter viewports and shoves
+	// the bottom-anchored content past the navbar.
+	max-height: 50vh;
 	height: auto;
+	object-fit: contain;
 	display: block;
 }

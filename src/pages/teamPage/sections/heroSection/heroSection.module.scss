@@ -42,3 +42,9 @@
 	text-align: center;
 	color: #ffffff;
 }
+
+// inline-block lets framer-motion animate transform (y) and filter (blur) on
+// each word independently while keeping them inline in the heading flow.
+.word {
+	display: inline-block;
+}

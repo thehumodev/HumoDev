@@ -1,74 +1,152 @@
 @import '../../../../styles/variables.scss';
 
+// One viewport per founder block — UQ alone, then OK + MKP. Photos are
+// full-bleed and extend behind the frosted navbar (intentional — the navbar
+// reads as a translucent overlay on the photo, not a separate stripe).
 .section {
 	width: 100%;
-	display: flex;
-	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	display: grid;
 }
 
-.row {
+// OK + MKP row uses CSS Grid for a guaranteed 50/50 split (no implicit
+// flex height resolution to debug).
+.pairRow {
 	width: 100%;
-	display: flex;
-	flex-direction: row;
+	height: 100%;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	overflow: hidden;
 }
 
 .card {
 	position: relative;
 	overflow: hidden;
-	width: 100%;
-	height: 100vh;
 	background-color: #000000;
+	min-width: 0;
+	min-height: 0;
 }
 
+// UQ's solo card fills the entire section.
 .cardHero {
 	width: 100%;
+	height: 100%;
 }
 
-// Half-width cards sit side-by-side; flex:1 prevents either from collapsing.
+// OK / MKP cards each take half the section width via the parent grid.
 .cardHalf {
-	flex: 1 1 0;
-	min-width: 0;
+	width: 100%;
+	height: 100%;
 }
 
-// Photo layer — positioned behind everything, blurred per spec. The slight
-// scale-up hides the soft edges that blur introduces at the container border.
+// Photo fills its card edge-to-edge. cover guarantees no letterbox bars at
+// any viewport — at the cost of cropping the photo's edges to whatever
+// dimension the card lacks. Source aspects (UQ 1.67, OK/MKP 0.89) are
+// close to typical card aspects, so the crop stays modest. Position is
+// biased upper-third (25%) so the face lands above the bottom-anchored
+// gradient even when cropping happens. Source images already carry blur;
+// no CSS filter here.
 .photo {
 	position: absolute;
-	inset: -40px;
+	inset: 0;
 	background-size: cover;
-	background-position: center;
-	filter: blur(16px);
+	background-position: center 25%;
+	background-repeat: no-repeat;
 	z-index: 0;
 }
 
-// Dark gradient overlay anchored at the bottom — keeps the founder copy
-// readable against any image while leaving the top of the photo unobstructed.
+// Bottom-anchored gradient fades the card into black at the bottom so the
+// founder copy has reliable contrast against any photo.
 .overlay {
 	position: absolute;
 	inset: 0;
 	z-index: 1;
 	background: linear-gradient(
 		180deg,
-		rgba(0, 0, 0, 0.15) 0%,
-		rgba(0, 0, 0, 0.25) 45%,
+		rgba(0, 0, 0, 0) 0%,
+		rgba(0, 0, 0, 0.2) 55%,
 		rgba(0, 0, 0, 0.85) 100%
 	);
 	pointer-events: none;
 }
 
+// Inner padding mirrors the Figma "1" / "2" frames:
+//   UQ (cardHero):  185px top/bottom, 221px sides
+//   OK & MKP:       101px top/bottom, 221px sides
+// Horizontal padding is responsive so the 221px target lands on a 1920px
+// viewport but doesn't crush content on narrower screens.
 .content {
 	position: relative;
 	z-index: 2;
-	height: 100%;
 	width: 100%;
+	height: 100%;
 	box-sizing: border-box;
-	padding: 70px clamp(24px, 11.5vw, 221px) 12vh;
+	padding: 101px clamp(24px, 11.5vw, 221px);
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-end;
 	align-items: flex-start;
-	gap: 12px;
+	// Outer block: 10px between role label and name+description sub-block
+	// (Figma Frame 301/302/303).
+	gap: 10px;
 	color: #ffffff;
+}
+
+// UQ's solo card uses the larger 185px top/bottom padding from the Figma
+// "1" frame (UQ's outer container). OK/MKP keep the 101px default.
+.cardHero .content {
+	padding-top: 185px;
+	padding-bottom: 185px;
+}
+
+// Inner block: name + description, gap 7px (Figma Frame 245).
+.nameDesc {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 7px;
+	width: 100%;
+}
+
+// LinkedIn link sits in the card's top-left, anchored to the same horizontal
+// gutter as the bottom text block. Vertical position uses the same 101px
+// (or 185px for UQ) the Figma frames specify, so on a normal viewport the
+// link is well below the frosted navbar.
+.linkedin {
+	position: absolute;
+	top: 101px;
+	left: clamp(24px, 11.5vw, 221px);
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 19px;
+	text-transform: uppercase;
+	color: #acacac;
+	text-decoration: none;
+	mix-blend-mode: plus-lighter;
+	transition: color 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		color: #ffffff;
+	}
+}
+
+// UQ uses the 185px Figma offset.
+.cardHero .linkedin {
+	top: 185px;
+}
+
+.linkedinArrow {
+	display: inline-block;
+	font-size: 14px;
+	line-height: 1;
+	transform: translateY(-1px);
 }
 
 .role {
@@ -91,6 +169,8 @@
 	color: #ffffff;
 }
 
+// Description max-width matches Figma's largest spec (UQ 410px); OK 396 and
+// MKP 384 land within natural wrap and don't justify per-card overrides.
 .description {
 	margin: 0;
 	max-width: 410px;

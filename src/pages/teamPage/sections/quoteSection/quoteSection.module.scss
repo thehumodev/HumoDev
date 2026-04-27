@@ -21,3 +21,9 @@
 	text-align: center;
 	color: #f2f2f2;
 }
+
+// inline-block lets framer-motion animate y/blur on each word independently
+// while the words still wrap naturally inside the paragraph's max-width.
+.word {
+	display: inline-block;
+}

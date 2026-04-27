@@ -88,3 +88,126 @@
 	color: $neutral-200 !important;
 	transition: background 1s ease !important;
 }
+
+// Right cluster wraps the Let's Talk button + the mobile hamburger so they
+// sit together on the right side of the navbar at narrow widths.
+.rightCluster {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+}
+
+// Hamburger button — hidden on desktop, shown at the breakpoint.
+.menuToggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	background: transparent;
+	border: none;
+	color: $neutral-500;
+	cursor: pointer;
+	transition: color 0.2s ease;
+	mix-blend-mode: plus-lighter;
+
+	&:hover,
+	&:focus-visible {
+		color: $neutral-200;
+	}
+}
+
+.onService .menuToggle {
+	color: $neutral-200;
+}
+
+// Mobile menu panel — slides down from below the navbar when the hamburger
+// is toggled. Hidden by default on every viewport; only the .mobileMenuOpen
+// class shows it. Stays display:none on desktop so it can't be revealed by
+// devtools tinkering.
+.mobileMenu {
+	display: none;
+	position: fixed;
+	top: 70px;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 28px;
+	padding: 48px 24px;
+	background: rgba(0, 0, 0, 0.92);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	z-index: 99;
+	pointer-events: none;
+	opacity: 0;
+	transition:
+		opacity 0.25s ease,
+		visibility 0s linear 0.25s;
+	visibility: hidden;
+}
+
+.mobileMenuOpen {
+	opacity: 1;
+	pointer-events: auto;
+	visibility: visible;
+	transition:
+		opacity 0.25s ease,
+		visibility 0s linear 0s;
+}
+
+.mobileLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	font-family: $ff-mono;
+	font-weight: $fw-medium;
+	font-size: 16px;
+	line-height: 19px;
+	letter-spacing: $ls-mono-md;
+	text-transform: uppercase;
+	color: $neutral-200;
+	padding: 8px 12px;
+	transition: color 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		color: #ffffff;
+	}
+}
+
+// Responsive switch — at and below 1046px the desktop nav links collapse
+// into the hamburger menu. The container also switches to space-between
+// so the logo / cluster sit at the edges instead of being centered with
+// fixed 170px gaps that wouldn't fit at this width.
+@media (max-width: 1046px) {
+	.container {
+		justify-content: space-between;
+		gap: 0;
+		padding: 0 24px;
+	}
+
+	.linkContainer {
+		display: none;
+	}
+
+	.menuToggle {
+		display: inline-flex;
+	}
+
+	.mobileMenu {
+		display: flex;
+	}
+
+	.button {
+		height: 26px !important;
+		padding: 6px 14px !important;
+		font-size: 12px !important;
+	}
+}

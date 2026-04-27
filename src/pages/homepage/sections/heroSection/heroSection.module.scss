@@ -4,7 +4,14 @@
 	height: 100%;
 	display: flex;
 	flex-direction: column;
-	padding-top: clamp(40px, 12vh, 130px);
+	// Vertically center the whole composition (header + hands) within the
+	// available space below the navbar. Without this, default flex-start
+	// pinned everything to the top and left a large empty band below the
+	// hands on viewports where the content is shorter than the section.
+	justify-content: center;
+	// Reduced top padding on narrow / short viewports so the header sits
+	// closer to the navbar — gives hands more room without ballooning gap.
+	padding-top: clamp(20px, 8vh, 130px);
 }
 .headerContainer {
 	@include flex-center;
@@ -19,6 +26,10 @@
 
 .mainText {
 	@include body-primary-medium-xxl;
+	// Override mixin's fixed 72px so the headline scales with viewport width
+	// at narrow sizes — keeps "Build forward, together." proportional to the
+	// hands below instead of dominating the frame.
+	font-size: clamp(40px, 6.5vw, 72px);
 	display: inline-block;
 	background-image: linear-gradient(90deg, #454545 0%, #ffffff 100%);
 	background-size: 200% 100%;
@@ -55,6 +66,8 @@
 .secondaryText {
 	@include heading-italic-xl;
 	font-weight: 300;
+	// Match the responsive sizing of .mainText so "together." scales with it.
+	font-size: clamp(40px, 6.5vw, 72px);
 }
 
 .subTextContainer {
@@ -87,18 +100,34 @@
 	align-items: flex-start;
 	width: 100vw;
 	margin-left: calc(-50vw + 50%);
-	gap: 40px;
-	margin-top: auto;
+	// Gap between the two hands — targets ~80px on wide viewports, scales
+	// down with width on narrow ones. The hand image width below subtracts
+	// half this value from each side so the two hands + gap = 100vw exactly,
+	// with no side gaps and no horizontal overflow.
+	gap: clamp(20px, 4vw, 80px);
+	// Gap below the BUILD NOW button — targets ~100px on wide viewports
+	// and scales down with width so the composition stays tight on narrow
+	// screens. Anchoring with margin-top:auto created a runaway gap as the
+	// viewport narrowed (auto absorbed all leftover vertical space).
+	margin-top: clamp(32px, 6.5vw, 100px);
 	flex: 0 0 auto;
 	min-height: 0;
 }
 
 .handImage {
-	width: 50%;
+	// Each hand fills (half the viewport - half the inter-hand gap), so two
+	// hands plus the gap between them total exactly 100vw. No empty space
+	// on the outer edges and no horizontal overflow at any width. Half of
+	// the gap clamp lives here, the other half on the .handsContainer gap.
+	width: calc(50% - clamp(10px, 2vw, 40px));
 	height: auto;
 	transition: none !important;
 }
 
 .leftHand {
-	margin-top: clamp(20px, 7vh, 80px);
+	// Push the leftHand visibly lower than the rightHand — the original
+	// composition has the left side dipping below the right. Scales with
+	// viewport width so the offset feels proportional at every size,
+	// matching the hand-width / inter-hand-gap scaling above.
+	margin-top: clamp(16px, 4vw, 60px);
 }

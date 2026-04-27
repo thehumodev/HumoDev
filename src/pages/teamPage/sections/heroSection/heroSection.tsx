@@ -1,36 +1,85 @@
 import { motion } from 'framer-motion';
+import { Fragment } from 'react';
 import classes from './heroSection.module.scss';
 
-const EYEBROW_DELAY = 0.4;
-const TITLE_DELAY = 0.9;
+type Props = { isActive?: boolean };
 
+// Title animates word-by-word: "Three" → "Founders," then a deliberate breath
+// before "one Vision" lands. The phrase gap (extraGapBefore on "one") is
+// what splits the title into two distinct phrases the eye can register.
+// The comma stays attached to "Founders," in the split so the punctuation
+// reads naturally with the first phrase.
+type Word = { text: string; extraGapBefore?: number };
+
+const TITLE_WORDS: Word[] = [
+	{ text: 'Three' },
+	{ text: 'Founders,' },
+	{ text: 'one', extraGapBefore: 0.85 },
+	{ text: 'Vision' },
+];
+
+const EYEBROW_DELAY = 0.4;
 const EYEBROW_DURATION = 0.7;
-const TITLE_DURATION = 1.2;
+
+const TITLE_FIRST_DELAY = 0.9;
+const WORD_STAGGER = 0.22;
+const WORD_DURATION = 0.9;
+const FADE_OUT_DURATION = 0.25;
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Cumulative delay for each title word — a word's delay is the previous word's
+// delay + WORD_STAGGER + any phrase-level gap (for the breath between
+// "Founders," and "one").
+const TITLE_WORD_DELAYS: number[] = TITLE_WORDS.reduce<number[]>((acc, word, i) => {
+	if (i === 0) {
+		acc.push(TITLE_FIRST_DELAY);
+	} else {
+		acc.push(acc[i - 1] + WORD_STAGGER + (word.extraGapBefore ?? 0));
+	}
+	return acc;
+}, []);
 
 const blurInit = { opacity: 0, y: 20, filter: 'blur(12px)' };
 const blurAnim = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
-export function HeroSection() {
+export function HeroSection({ isActive = false }: Props) {
 	return (
 		<section className={classes.hero}>
 			<div className={classes.content}>
 				<motion.span
 					className={classes.eyebrow}
 					initial={blurInit}
-					animate={blurAnim}
-					transition={{ delay: EYEBROW_DELAY, duration: EYEBROW_DURATION, ease: EASE }}
+					animate={isActive ? blurAnim : blurInit}
+					transition={{
+						delay: isActive ? EYEBROW_DELAY : 0,
+						duration: isActive ? EYEBROW_DURATION : FADE_OUT_DURATION,
+						ease: EASE,
+					}}
 				>
 					Team
 				</motion.span>
-				<motion.h1
-					className={classes.heading}
-					initial={blurInit}
-					animate={blurAnim}
-					transition={{ delay: TITLE_DELAY, duration: TITLE_DURATION, ease: EASE }}
-				>
-					Three Founders, one Vision
-				</motion.h1>
+				<h1 className={classes.heading}>
+					{TITLE_WORDS.map((word, i) => (
+						// Space is a plain text node OUTSIDE the inline-block motion.span —
+						// whitespace inside an inline-block collapses against its edges and
+						// doesn't separate adjacent inline-blocks visually.
+						<Fragment key={i}>
+							<motion.span
+								className={classes.word}
+								initial={blurInit}
+								animate={isActive ? blurAnim : blurInit}
+								transition={{
+									delay: isActive ? TITLE_WORD_DELAYS[i] : 0,
+									duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
+									ease: EASE,
+								}}
+							>
+								{word.text}
+							</motion.span>
+							{i < TITLE_WORDS.length - 1 ? ' ' : ''}
+						</Fragment>
+					))}
+				</h1>
 			</div>
 		</section>
 	);

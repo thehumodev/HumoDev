@@ -1,46 +1,68 @@
 import { motion } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment } from 'react';
 import classes from './quoteSection.module.scss';
 
-const ENTER_DURATION = 1.2;
+type Props = { isActive?: boolean };
+
+// Word-by-word reveal: "The gap between affordable and great" then a longer
+// breath before "was too wide to ignore." Smart quotes stay attached to the
+// first and last words so punctuation reads naturally.
+type Word = { text: string; extraGapBefore?: number };
+
+const QUOTE_WORDS: Word[] = [
+	{ text: '“The' },
+	{ text: 'gap' },
+	{ text: 'between' },
+	{ text: 'affordable' },
+	{ text: 'and' },
+	{ text: 'great' },
+	{ text: 'was', extraGapBefore: 0.5 },
+	{ text: 'too' },
+	{ text: 'wide' },
+	{ text: 'to' },
+	{ text: 'ignore.”' },
+];
+
+const FIRST_WORD_DELAY = 0.4;
+const WORD_STAGGER = 0.18;
+const WORD_DURATION = 0.9;
+const FADE_OUT_DURATION = 0.25;
 const EASE = [0.22, 1, 0.36, 1] as const;
+
+// Cumulative delay for each word — previous delay + stagger + any phrase gap.
+const WORD_DELAYS: number[] = QUOTE_WORDS.reduce<number[]>((acc, word, i) => {
+	if (i === 0) acc.push(FIRST_WORD_DELAY);
+	else acc.push(acc[i - 1] + WORD_STAGGER + (word.extraGapBefore ?? 0));
+	return acc;
+}, []);
 
 const blurInit = { opacity: 0, y: 20, filter: 'blur(12px)' };
 const blurAnim = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
-export function QuoteSection() {
-	// Trigger entrance animation once the section scrolls into view, instead of
-	// on mount — otherwise the animation fires while the user is still on the
-	// hero and is wasted before they see it.
-	const ref = useRef<HTMLElement>(null);
-	const [inView, setInView] = useState(false);
-
-	useEffect(() => {
-		const el = ref.current;
-		if (!el) return;
-		const obs = new IntersectionObserver(
-			(entries) => {
-				if (entries[0].isIntersecting) {
-					setInView(true);
-					obs.disconnect();
-				}
-			},
-			{ threshold: 0.4 },
-		);
-		obs.observe(el);
-		return () => obs.disconnect();
-	}, []);
-
+export function QuoteSection({ isActive = false }: Props) {
 	return (
-		<section ref={ref} className={classes.quote}>
-			<motion.p
-				className={classes.text}
-				initial={blurInit}
-				animate={inView ? blurAnim : blurInit}
-				transition={{ duration: ENTER_DURATION, ease: EASE }}
-			>
-				&ldquo;The gap between affordable and great was too wide to ignore.&rdquo;
-			</motion.p>
+		<section className={classes.quote}>
+			<p className={classes.text}>
+				{QUOTE_WORDS.map((word, i) => (
+					// Space lives OUTSIDE the inline-block motion.span so adjacent words
+					// get visible separation (whitespace inside an inline-block collapses).
+					<Fragment key={i}>
+						<motion.span
+							className={classes.word}
+							initial={blurInit}
+							animate={isActive ? blurAnim : blurInit}
+							transition={{
+								delay: isActive ? WORD_DELAYS[i] : 0,
+								duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
+								ease: EASE,
+							}}
+						>
+							{word.text}
+						</motion.span>
+						{i < QUOTE_WORDS.length - 1 ? ' ' : ''}
+					</Fragment>
+				))}
+			</p>
 		</section>
 	);
 }

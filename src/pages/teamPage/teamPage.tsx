@@ -1,45 +1,281 @@
-import Lenis from 'lenis';
-import { useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar } from '@/common';
 import { Footer } from '@/components';
 import classes from './teamPage.module.scss';
-import { FoundersSection, HeroSection, QuoteSection, TeamPhilosophySection } from './sections';
+import {
+	FounderHeroSection,
+	FounderPairSection,
+	HeroSection,
+	QuoteSection,
+	TeamPhilosophySection,
+} from './sections';
+
+// Section-locked page like ServicesPage: each viewport is one section, wheel
+// and arrow keys advance one section at a time, footer reachable only from
+// the last section. Mirrors the established pattern across /services so the
+// team page feels native to the site rather than a one-off scroll page.
+const SECTIONS = [
+	HeroSection, // 0 — Three Founders, one Vision
+	QuoteSection, // 1 — "The gap between affordable and great…"
+	FounderHeroSection, // 2 — UQ alone (full-width)
+	FounderPairSection, // 3 — OK + MKP (split-screen)
+	TeamPhilosophySection, // 4 — "We care about what we build…"
+] as const;
+
+const WHEEL_THRESHOLD = 200;
+const TOUCH_THRESHOLD = 100;
+const FADE_OUT_MS = 350;
+const BLACK_GAP_MS = 100;
+const FADE_IN_MS = 350;
+const RESET_MS = 180;
+const PARTIAL_FADE_AMOUNT = 0.3;
+
+// How long each section's internal entrance animation runs (in ms) from the
+// moment its `isActive` prop flips to true. Scroll input stays locked until
+// this elapses, so users can't skip past a section before its animation
+// finishes. Computed from each section's existing delay/duration constants:
+//   0 HeroSection           — last title word "Vision" lands at 2.41 +
+//                              WORD_DURATION 0.9 (word-by-word reveal with
+//                              a 0.85s phrase gap before "one Vision")
+//   1 QuoteSection          — last word "ignore." lands at 2.70 +
+//                              WORD_DURATION 0.9 (word-by-word reveal with
+//                              a 0.5s phrase gap before "was too…")
+//   2 FounderHeroSection    — DESC_DELAY 0.6 + ENTER_DURATION 1.0
+//   3 FounderPairSection    — same + max delayOffset 0.15
+//   4 TeamPhilosophySection — INITIAL_DELAY 0.6 + last word delay 3.15 +
+//                              WORD_DURATION 0.6 (relative to mount)
+const SECTION_ENTRANCE_MS = [3310, 3600, 1600, 1750, 3750];
+
+type Phase = 'idle' | 'out' | 'in';
 
 export function TeamPage() {
+	const [active, setActive] = useState(0);
+	const [partial, setPartial] = useState(0);
+	// Initial phase is 'in' (not 'idle') so scroll input is locked while the
+	// first section's entrance animation plays. A mount effect transitions
+	// to 'idle' after SECTION_ENTRANCE_MS[0] elapses.
+	const [phase, setPhase] = useState<Phase>('in');
+
+	const accumulatorRef = useRef(0);
+	const resetTimeoutRef = useRef<number | null>(null);
+	const touchStartRef = useRef<number | null>(null);
+	const activeRef = useRef(active);
+	const phaseRef = useRef(phase);
+
+	useEffect(() => {
+		activeRef.current = active;
+	}, [active]);
+	useEffect(() => {
+		phaseRef.current = phase;
+	}, [phase]);
+
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[0] ?? 0);
+		const t = window.setTimeout(() => setPhase('idle'), lockMs);
+		return () => clearTimeout(t);
+	}, []);
+
+	const goTo = useCallback((next: number) => {
+		if (next < 0 || next >= SECTIONS.length) return;
+		if (next === activeRef.current) return;
+		if (phaseRef.current !== 'idle') return;
+
+		accumulatorRef.current = 0;
+		setPartial(0);
+		setPhase('out');
+
+		window.setTimeout(() => {
+			setActive(next);
+			setPhase('in');
+		}, FADE_OUT_MS + BLACK_GAP_MS);
+
+		// Hold 'in' phase until the incoming section's entrance animation
+		// finishes — keeps scroll locked while text is still appearing.
+		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[next] ?? 0);
+		window.setTimeout(
+			() => {
+				setPhase('idle');
+			},
+			FADE_OUT_MS + BLACK_GAP_MS + lockMs,
+		);
 	}, []);
 
 	useEffect(() => {
-		const lenis = new Lenis({
-			duration: 0.9,
-			easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-			smoothWheel: true,
-		});
-		let rafId: number;
-		const raf = (time: number) => {
-			lenis.raf(time);
-			rafId = requestAnimationFrame(raf);
+		const handle = (e: WheelEvent) => {
+			// Animation lock: block ALL wheel scroll while phase isn't idle,
+			// even on the last section. Without this, scrolling on the last
+			// section during its entrance animation lets the browser advance
+			// the page natively into the footer.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
+			const curr = activeRef.current;
+			const atLast = curr >= SECTIONS.length - 1;
+			// Past the last section OR already scrolled into the footer area —
+			// let the browser handle scroll naturally so the footer is reachable.
+			if ((atLast && e.deltaY > 0) || window.scrollY > 0) return;
+
+			e.preventDefault();
+
+			accumulatorRef.current += e.deltaY;
+
+			if (accumulatorRef.current < 0 && curr <= 0) {
+				accumulatorRef.current = 0;
+				setPartial(0);
+				return;
+			}
+
+			const progress = Math.min(Math.abs(accumulatorRef.current) / WHEEL_THRESHOLD, 1);
+			setPartial(progress);
+
+			if (Math.abs(accumulatorRef.current) >= WHEEL_THRESHOLD) {
+				const dir = accumulatorRef.current > 0 ? 1 : -1;
+				goTo(curr + dir);
+			} else {
+				if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
+				resetTimeoutRef.current = window.setTimeout(() => {
+					accumulatorRef.current = 0;
+					setPartial(0);
+				}, RESET_MS);
+			}
 		};
-		rafId = requestAnimationFrame(raf);
+		window.addEventListener('wheel', handle, { passive: false });
+		return () => window.removeEventListener('wheel', handle);
+	}, [goTo]);
+
+	useEffect(() => {
+		const handle = (e: KeyboardEvent) => {
+			const isDown = e.key === 'ArrowDown' || e.key === 'PageDown';
+			const isUp = e.key === 'ArrowUp' || e.key === 'PageUp';
+			if (!isDown && !isUp) return;
+
+			// Animation lock: block native arrow-key scroll while phase isn't
+			// idle. preventDefault must run before the early return — otherwise
+			// the browser handles the keystroke and pages down to the footer.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
+			const curr = activeRef.current;
+			const atLast = curr >= SECTIONS.length - 1;
+
+			if (isDown) {
+				if (atLast || window.scrollY > 0) return;
+				e.preventDefault();
+				goTo(curr + 1);
+			} else {
+				if (window.scrollY > 0) return;
+				e.preventDefault();
+				goTo(curr - 1);
+			}
+		};
+		window.addEventListener('keydown', handle);
+		return () => window.removeEventListener('keydown', handle);
+	}, [goTo]);
+
+	useEffect(() => {
+		const onStart = (e: TouchEvent) => {
+			touchStartRef.current = e.touches[0].clientY;
+			accumulatorRef.current = 0;
+		};
+		const onMove = (e: TouchEvent) => {
+			if (touchStartRef.current === null) return;
+
+			// Animation lock: block touch scroll while phase isn't idle.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
+			const curr = activeRef.current;
+			const atLast = curr >= SECTIONS.length - 1;
+			const delta = touchStartRef.current - e.touches[0].clientY;
+
+			if ((atLast && delta > 0) || window.scrollY > 0) {
+				accumulatorRef.current = 0;
+				setPartial(0);
+				return;
+			}
+
+			e.preventDefault();
+			accumulatorRef.current = delta;
+
+			if (delta < 0 && curr <= 0) {
+				setPartial(0);
+				return;
+			}
+			const progress = Math.min(Math.abs(delta) / TOUCH_THRESHOLD, 1);
+			setPartial(progress);
+		};
+		const onEnd = () => {
+			if (phaseRef.current !== 'idle' || touchStartRef.current === null) {
+				touchStartRef.current = null;
+				return;
+			}
+			const curr = activeRef.current;
+			const delta = accumulatorRef.current;
+			if (Math.abs(delta) >= TOUCH_THRESHOLD) {
+				const dir = delta > 0 ? 1 : -1;
+				goTo(curr + dir);
+			} else {
+				accumulatorRef.current = 0;
+				setPartial(0);
+			}
+			touchStartRef.current = null;
+		};
+		window.addEventListener('touchstart', onStart);
+		window.addEventListener('touchmove', onMove, { passive: false });
+		window.addEventListener('touchend', onEnd);
 		return () => {
-			cancelAnimationFrame(rafId);
-			lenis.destroy();
+			window.removeEventListener('touchstart', onStart);
+			window.removeEventListener('touchmove', onMove);
+			window.removeEventListener('touchend', onEnd);
 		};
-	}, []);
+	}, [goTo]);
+
+	const getOpacity = (i: number): number => {
+		if (i !== active) return 0;
+		if (phase === 'out') return 0;
+		if (phase === 'in') return 1;
+		return 1 - partial * PARTIAL_FADE_AMOUNT;
+	};
+
+	const getDuration = (): number => {
+		if (phase === 'out') return FADE_OUT_MS / 1000;
+		if (phase === 'in') return FADE_IN_MS / 1000;
+		return 0.15;
+	};
 
 	return (
 		<div className={classes.page}>
-			<Navbar frosted instant />
-			<main className={classes.main}>
-				<HeroSection />
-				<QuoteSection />
-				<FoundersSection />
-				<TeamPhilosophySection />
-			</main>
+			<div className={classes.viewport}>
+				{SECTIONS.map((Section, i) => {
+					const isActive = i === active;
+					return (
+						<motion.div
+							key={i}
+							className={classes.section}
+							style={{
+								pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',
+							}}
+							initial={{ opacity: i === 0 ? 1 : 0 }}
+							animate={{ opacity: getOpacity(i) }}
+							transition={{ duration: getDuration(), ease: 'linear' }}
+						>
+							<Section isActive={isActive} />
+						</motion.div>
+					);
+				})}
+			</div>
 			<div className={classes.footerWrapper}>
 				<Footer />
 			</div>
+			<Navbar frosted instant />
 		</div>
 	);
 }

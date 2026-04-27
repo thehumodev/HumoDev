@@ -8,6 +8,7 @@
 }
 
 .body {
+	width: 80%;
 	font-family: $ff-body;
 	font-weight: $fw-medium;
 	font-size: 36px;
@@ -20,6 +21,12 @@
 
 .line {
 	display: block;
+}
+
+// inline-block lets framer-motion animate y/blur/opacity on each word
+// independently while the words still wrap naturally inside the paragraph.
+.word {
+	display: inline-block;
 }
 
 .humo {

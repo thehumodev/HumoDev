@@ -52,12 +52,35 @@ const PARTIAL_FADE_AMOUNT = 0.3; // active section dims to 0.7 at full accumulat
 // ServiceItemSection's internal gradient: 300ms delay + 1000ms duration after its 'in' phase begins.
 const SERVICE_GRADIENT_FADE_IN_MS = 1300;
 
+// Per-section entrance animation duration (ms) measured from when the section
+// becomes active (or, for HeroSection, from mount). Scroll input stays locked
+// for at least this long after each transition so users can't skip past a
+// section before its animation finishes. Computed from each section's
+// existing delay/duration constants:
+//   0 HeroSection         — subtext+button at delay 3.5 + duration 0.5
+//   1 AboutSection        — heading at delay 0.9 + duration 1.4
+//   2 AboutBodySection    — last word "clarity." lands at 4.78 +
+//                            WORD_DURATION 0.9, then button at +0.3 / 0.8
+//                            (word-by-word with three 0.5s phrase gaps)
+//   3 ProjectSection      — mac frame at delay 2.2 + duration 0.8
+//   4-6 Launch/Scale/Evolve — ServiceItemSection BUTTON_DELAY 2.9 + 0.5
+//   7 ApproachSection     — last word at 4.23 + WORD_DURATION 0.9
+//   8 MeetTheTeamSection  — text col 3 at 2.4 + TEXT_DURATION 0.5
+//   9 TeamHeroSection     — last word "why." at 3.15 + WORD_DURATION 0.6
+//  10 ContactSection      — button at BUTTON_DELAY 1.5 + 0.5
+const SECTION_ENTRANCE_MS = [
+	4000, 2300, 6800, 3000, 3400, 3400, 3400, 5130, 2900, 3750, 2000,
+];
+
 type Phase = 'idle' | 'out' | 'in';
 
 export function HomePage() {
 	const [active, setActive] = useState(0);
 	const [partial, setPartial] = useState(0);
-	const [phase, setPhase] = useState<Phase>('idle');
+	// Initial phase 'in' (not 'idle') keeps scroll locked while the first
+	// section's entrance animation plays. A mount effect transitions to
+	// 'idle' after SECTION_ENTRANCE_MS[0] elapses.
+	const [phase, setPhase] = useState<Phase>('in');
 
 	const accumulatorRef = useRef(0);
 	const resetTimeoutRef = useRef<number | null>(null);
@@ -74,6 +97,12 @@ export function HomePage() {
 	useEffect(() => {
 		phaseRef.current = phase;
 	}, [phase]);
+
+	useEffect(() => {
+		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[0] ?? 0);
+		const t = window.setTimeout(() => setPhase('idle'), lockMs);
+		return () => clearTimeout(t);
+	}, []);
 
 	// Body scrolls normally now — page is tall enough for the footer to live below
 	// the sticky section viewport.
@@ -98,11 +127,13 @@ export function HomePage() {
 			setPhase('in');
 		}, FADE_OUT_MS + BLACK_GAP_MS);
 
+		// Hold 'in' until the incoming section's entrance animation finishes.
+		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[next] ?? 0);
 		window.setTimeout(
 			() => {
 				setPhase('idle');
 			},
-			FADE_OUT_MS + BLACK_GAP_MS + FADE_IN_MS,
+			FADE_OUT_MS + BLACK_GAP_MS + lockMs,
 		);
 
 		if (isBlueTransition) {
@@ -118,6 +149,15 @@ export function HomePage() {
 	// Wheel / trackpad
 	useEffect(() => {
 		const handle = (e: WheelEvent) => {
+			// Animation lock: block ALL wheel scroll while phase isn't idle,
+			// even on the last section. Without this, scrolling on the last
+			// section during its entrance animation lets the browser advance
+			// the page natively into the footer.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
 			const curr = activeRef.current;
 			const atLast = curr >= SECTIONS.length - 1;
 			// Release scroll lock once the user is on the last section and wants to
@@ -126,7 +166,6 @@ export function HomePage() {
 			if ((atLast && e.deltaY > 0) || window.scrollY > 0) return;
 
 			e.preventDefault();
-			if (phaseRef.current !== 'idle') return;
 
 			accumulatorRef.current += e.deltaY;
 
@@ -158,16 +197,27 @@ export function HomePage() {
 	// Keyboard
 	useEffect(() => {
 		const handle = (e: KeyboardEvent) => {
-			if (phaseRef.current !== 'idle') return;
+			const isDown = e.key === 'ArrowDown' || e.key === 'PageDown';
+			const isUp = e.key === 'ArrowUp' || e.key === 'PageUp';
+			if (!isDown && !isUp) return;
+
+			// Animation lock: block native arrow-key scroll while phase isn't
+			// idle. preventDefault must run before the early return — otherwise
+			// the browser handles the keystroke and pages down to the footer.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
 			const curr = activeRef.current;
 			const atLast = curr >= SECTIONS.length - 1;
 			// Same release rules as wheel — allow native scroll to take over when
 			// moving past the last section or when the footer is already in view.
-			if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+			if (isDown) {
 				if (atLast || window.scrollY > 0) return;
 				e.preventDefault();
 				goTo(curr + 1);
-			} else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+			} else {
 				if (window.scrollY > 0) return;
 				e.preventDefault();
 				goTo(curr - 1);
@@ -184,7 +234,14 @@ export function HomePage() {
 			accumulatorRef.current = 0;
 		};
 		const onMove = (e: TouchEvent) => {
-			if (phaseRef.current !== 'idle' || touchStartRef.current === null) return;
+			if (touchStartRef.current === null) return;
+
+			// Animation lock: block touch scroll while phase isn't idle.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
 			const curr = activeRef.current;
 			const atLast = curr >= SECTIONS.length - 1;
 			const delta = touchStartRef.current - e.touches[0].clientY;

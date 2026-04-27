@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Typography } from '@/components';
 import classes from './navbar.module.scss';
@@ -30,8 +31,53 @@ const ExternalArrow = () => (
 	</svg>
 );
 
+const HamburgerIcon = ({ open }: { open: boolean }) => (
+	<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+		{open ? (
+			<>
+				<path d="M6 6L18 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+				<path d="M18 6L6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+			</>
+		) : (
+			<>
+				<path d="M3 7H21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+				<path d="M3 12H21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+				<path d="M3 17H21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+			</>
+		)}
+	</svg>
+);
+
 export function Navbar({ frosted = false, onService = false, buttonTint, instant = false }: NavbarProps) {
 	const navigate = useNavigate();
+	const [menuOpen, setMenuOpen] = useState(false);
+
+	// Lock body scroll while the mobile menu is open so background content
+	// doesn't slide under the overlay when the user swipes / scrolls.
+	useEffect(() => {
+		if (!menuOpen) return;
+		const prev = document.body.style.overflow;
+		document.body.style.overflow = 'hidden';
+		return () => {
+			document.body.style.overflow = prev;
+		};
+	}, [menuOpen]);
+
+	// Close menu on viewport upsize past the breakpoint — otherwise the
+	// overlay stays mounted invisibly and traps body scroll.
+	useEffect(() => {
+		const onResize = () => {
+			if (window.innerWidth > 1046) setMenuOpen(false);
+		};
+		window.addEventListener('resize', onResize);
+		return () => window.removeEventListener('resize', onResize);
+	}, []);
+
+	const go = (path: string) => {
+		setMenuOpen(false);
+		navigate(path);
+	};
+
 	return (
 		<div
 			className={`${classes.wrapper} ${frosted ? classes.frosted : ''} ${onService ? classes.onService : ''} ${instant ? classes.instant : ''}`}
@@ -42,7 +88,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 					src="../../../public/assets/icons/HumoLogo.svg"
 					alt="Humo Logo"
 					className={classes.logo}
-					onClick={() => navigate('/')}
+					onClick={() => go('/')}
 					style={{
 						width: 80,
 						height: 20,
@@ -67,9 +113,52 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 						TEAM
 					</Typography>
 				</div>
-				<Button size="md" className={classes.button} variant="pop-up">
-					Let's Talk
-				</Button>
+				<div className={classes.rightCluster}>
+					<Button size="md" className={classes.button} variant="pop-up">
+						Let's Talk
+					</Button>
+					<button
+						type="button"
+						className={classes.menuToggle}
+						aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+						aria-expanded={menuOpen}
+						onClick={() => setMenuOpen((v) => !v)}
+					>
+						<HamburgerIcon open={menuOpen} />
+					</button>
+				</div>
+			</div>
+			<div
+				className={`${classes.mobileMenu} ${menuOpen ? classes.mobileMenuOpen : ''}`}
+				aria-hidden={!menuOpen}
+			>
+				<button
+					type="button"
+					className={classes.mobileLink}
+					onClick={() => go('/about')}
+				>
+					ABOUT
+				</button>
+				<button type="button" className={classes.mobileLink}>
+					PROJECTS<ExternalArrow />
+				</button>
+				<button
+					type="button"
+					className={classes.mobileLink}
+					onClick={() => go('/services')}
+				>
+					SERVICES
+				</button>
+				<button type="button" className={classes.mobileLink}>
+					PROCESS<ExternalArrow />
+				</button>
+				<button
+					type="button"
+					className={classes.mobileLink}
+					onClick={() => go('/team')}
+				>
+					TEAM
+				</button>
 			</div>
 		</div>
 	);

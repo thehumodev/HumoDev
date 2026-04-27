@@ -471,6 +471,98 @@ type Phase = 'idle' | 'out' | 'in';
 
 const formatCapabilityIndex = (i: number): string => `${String(i + 1).padStart(2, '0')} /`;
 
+// Total entrance-animation duration (ms) for a given section type, computed
+// from the same delay/duration constants used by the renderSection cases.
+// Scroll input stays locked for at least this long after the section becomes
+// active so users can't skip past it before the animation finishes. Per-slug
+// content (capabilities item count, metadata word counts) is read off the
+// service since those affect how long the staggered animations run.
+const getEntranceMs = (type: SectionType, service: ServiceData): number => {
+	switch (type) {
+		case 'hero':
+			return Math.max(EYEBROW_DELAY + EYEBROW_DURATION, TITLE_DELAY + TITLE_DURATION) * 1000;
+		case 'subHero':
+			return (TAGLINE_DELAY + TAGLINE_DURATION) * 1000;
+		case 'featureTitle':
+		case 'feature2Title':
+			return (
+				Math.max(
+					FEATURE_LABEL_DELAY + FEATURE_LABEL_DURATION,
+					FEATURE_TITLE_DELAY + FEATURE_TITLE_DURATION,
+				) * 1000
+			);
+		case 'featureDesc':
+		case 'feature2Desc':
+			return (FEATURE_DESC_DELAY + FEATURE_DESC_DURATION) * 1000;
+		case 'capabilities':
+		case 'capabilities2': {
+			const items =
+				type === 'capabilities' ? service.capabilities.items : service.capabilities2?.items;
+			const count = items?.length ?? 1;
+			const lastItemEnd =
+				CAPABILITIES_ITEM_BASE_DELAY +
+				(count - 1) * CAPABILITIES_ITEM_STAGGER +
+				CAPABILITIES_DURATION;
+			const labelEnd = CAPABILITIES_LABEL_DELAY + CAPABILITIES_DURATION;
+			return Math.max(labelEnd, lastItemEnd) * 1000;
+		}
+		case 'metadata':
+		case 'metadata2': {
+			const meta = type === 'metadata' ? service.metadata : service.metadata2;
+			if (!meta) return 0;
+			// Mirror the buildBlockTiming logic in renderSection: each block runs
+			// label words → post-label gap → phrase words (with phrase gapBefore
+			// inserted between phrases), and the timeline block starts after the
+			// builtFor block plus METADATA_BLOCK_GAP. End time = last word's
+			// delay + METADATA_WORD_DURATION.
+			const endOfBlock = (block: MetadataBlock, startT: number) => {
+				const labelWords = block.label.split(' ');
+				let t = startT + labelWords.length * METADATA_WORD_STAGGER + METADATA_POST_LABEL_GAP;
+				let lastDelay = startT + (labelWords.length - 1) * METADATA_WORD_STAGGER;
+				block.phrases.forEach((phrase) => {
+					t += phrase.gapBefore ?? 0;
+					const words = phrase.text.split(' ');
+					words.forEach((_, wIdx) => {
+						lastDelay = Math.max(lastDelay, t + wIdx * METADATA_WORD_STAGGER);
+					});
+					t += words.length * METADATA_WORD_STAGGER;
+				});
+				return { lastDelay, blockEndT: t };
+			};
+			const { lastDelay: builtForLast, blockEndT: afterBuiltFor } = endOfBlock(
+				meta.builtFor,
+				METADATA_LABEL_DELAY,
+			);
+			const { lastDelay: timelineLast } = endOfBlock(
+				meta.timeline,
+				afterBuiltFor + METADATA_BLOCK_GAP,
+			);
+			return (Math.max(builtForLast, timelineLast) + METADATA_WORD_DURATION) * 1000;
+		}
+		case 'engagementModels': {
+			const cards = service.engagementModels?.cards.length ?? 1;
+			const last =
+				ENGAGEMENT_CARD_BASE_DELAY + (cards - 1) * ENGAGEMENT_CARD_STAGGER + ENGAGEMENT_DURATION;
+			return last * 1000;
+		}
+		case 'whyHumo': {
+			const items = service.whyHumo?.items.length ?? 1;
+			const last = WHY_CARD_BASE_DELAY + (items - 1) * WHY_CARD_STAGGER + WHY_DURATION;
+			return last * 1000;
+		}
+		case 'fitCheck': {
+			// Two columns (forYou + notForYou) — last column lands at idx 1.
+			const last = FIT_COLUMN_BASE_DELAY + 1 * FIT_COLUMN_STAGGER + FIT_DURATION;
+			return last * 1000;
+		}
+		case 'contact':
+			// ContactSection's last animation: button at delay 1.5s + duration 0.5s.
+			return 2000;
+		default:
+			return 0;
+	}
+};
+
 export function ServicePage() {
 	const { slug } = useParams();
 	const service = slug ? SERVICES[slug] : undefined;
@@ -482,13 +574,24 @@ export function ServicePage() {
 	sectionCountRef.current = sections.length;
 
 	const [active, setActive] = useState(0);
-	const [phase, setPhase] = useState<Phase>('idle');
+	// Initial phase 'in' (not 'idle') keeps scroll locked while the first
+	// section's entrance animation plays. The slug effect schedules the
+	// transition to 'idle' after the appropriate duration.
+	const [phase, setPhase] = useState<Phase>('in');
 
 	const accumulatorRef = useRef(0);
 	const resetTimeoutRef = useRef<number | null>(null);
 	const touchStartRef = useRef<number | null>(null);
 	const activeRef = useRef(active);
 	const phaseRef = useRef(phase);
+
+	// Ref-mirroring so the wheel/key/touch handlers (attached once, [goTo] dep)
+	// always see the latest values. Without these, sections/service captured in
+	// closure would be stale after slug change.
+	const sectionsRef = useRef(sections);
+	sectionsRef.current = sections;
+	const serviceRef = useRef(service);
+	serviceRef.current = service;
 
 	useEffect(() => {
 		activeRef.current = active;
@@ -500,9 +603,15 @@ export function ServicePage() {
 	useEffect(() => {
 		window.scrollTo(0, 0);
 		setActive(0);
-		setPhase('idle');
+		setPhase('in');
 		accumulatorRef.current = 0;
-	}, [slug]);
+		if (!service) return;
+		// Hold the lock for the hero's full entrance animation (or the
+		// standard crossfade, whichever is longer).
+		const lockMs = Math.max(FADE_IN_MS, getEntranceMs('hero', service));
+		const t = window.setTimeout(() => setPhase('idle'), lockMs);
+		return () => clearTimeout(t);
+	}, [slug, service]);
 
 	const goTo = useCallback((next: number) => {
 		if (next < 0 || next >= sectionCountRef.current) return;
@@ -517,22 +626,35 @@ export function ServicePage() {
 			setPhase('in');
 		}, FADE_OUT_MS + BLACK_GAP_MS);
 
+		// Hold 'in' until the incoming section's entrance animation finishes.
+		const svc = serviceRef.current;
+		const nextType = svc ? sectionsRef.current[next] : undefined;
+		const sectionMs = nextType && svc ? getEntranceMs(nextType, svc) : 0;
+		const lockMs = Math.max(FADE_IN_MS, sectionMs);
 		window.setTimeout(
 			() => {
 				setPhase('idle');
 			},
-			FADE_OUT_MS + BLACK_GAP_MS + FADE_IN_MS,
+			FADE_OUT_MS + BLACK_GAP_MS + lockMs,
 		);
 	}, []);
 
 	useEffect(() => {
 		const handle = (e: WheelEvent) => {
+			// Animation lock: block ALL wheel scroll while phase isn't idle,
+			// even on the last section. Without this, scrolling on the last
+			// section during its entrance animation lets the browser advance
+			// the page natively into the footer.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
 			const curr = activeRef.current;
 			const atLast = curr >= sectionCountRef.current - 1;
 			if ((atLast && e.deltaY > 0) || window.scrollY > 0) return;
 
 			e.preventDefault();
-			if (phaseRef.current !== 'idle') return;
 
 			accumulatorRef.current += e.deltaY;
 
@@ -557,14 +679,26 @@ export function ServicePage() {
 
 	useEffect(() => {
 		const handle = (e: KeyboardEvent) => {
-			if (phaseRef.current !== 'idle') return;
+			const isDown = e.key === 'ArrowDown' || e.key === 'PageDown';
+			const isUp = e.key === 'ArrowUp' || e.key === 'PageUp';
+			if (!isDown && !isUp) return;
+
+			// Animation lock: block native arrow-key scroll while phase isn't
+			// idle. preventDefault must run before the early return — otherwise
+			// the browser handles the keystroke and pages down to the footer.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
 			const curr = activeRef.current;
 			const atLast = curr >= sectionCountRef.current - 1;
-			if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+
+			if (isDown) {
 				if (atLast || window.scrollY > 0) return;
 				e.preventDefault();
 				goTo(curr + 1);
-			} else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+			} else {
 				if (window.scrollY > 0) return;
 				e.preventDefault();
 				goTo(curr - 1);
@@ -580,7 +714,14 @@ export function ServicePage() {
 			accumulatorRef.current = 0;
 		};
 		const onMove = (e: TouchEvent) => {
-			if (phaseRef.current !== 'idle' || touchStartRef.current === null) return;
+			if (touchStartRef.current === null) return;
+
+			// Animation lock: block touch scroll while phase isn't idle.
+			if (phaseRef.current !== 'idle') {
+				e.preventDefault();
+				return;
+			}
+
 			const curr = activeRef.current;
 			const atLast = curr >= sectionCountRef.current - 1;
 			const delta = touchStartRef.current - e.touches[0].clientY;

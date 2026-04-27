@@ -1,63 +1,86 @@
 import { motion } from 'framer-motion';
+import { Fragment } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components';
 import classes from './aboutBodySection.module.scss';
 
 type Props = { isActive?: boolean };
 
-const PHRASE_DURATION = 1;
+// Word-by-word reveal in four phrases:
+//   1. "HUMO™"
+//   2. "is a brand and technology agency that brings together design excellence,"
+//   3. "technical precision,"
+//   4. "and strategic clarity."
+// `extraGapBefore` adds the phrase-break breath BEFORE the first word of each
+// new phrase. The comma stays attached to the prior word so punctuation reads
+// naturally with phrase 2 ending in "excellence," etc.
+type Word = { text: string; className?: string; extraGapBefore?: number };
 
-type Phrase = { text: string; className?: string; gap: number };
-
-const LINES: Phrase[][] = [
-	[
-		{ text: 'HUMO™', className: 'humo', gap: 0 },
-		{ text: ' is a brand and technology agency that', gap: 1 },
-	],
-	[{ text: 'brings together design excellence, technical', gap: 1.8 }],
-	[{ text: 'precision, and strategic clarity.', gap: 1.8 }],
+const WORDS: Word[] = [
+	{ text: 'HUMO™', className: 'humo' },
+	{ text: 'is', extraGapBefore: 0.5 },
+	{ text: 'a' },
+	{ text: 'brand' },
+	{ text: 'and' },
+	{ text: 'technology' },
+	{ text: 'agency' },
+	{ text: 'that' },
+	{ text: 'brings' },
+	{ text: 'together' },
+	{ text: 'design' },
+	{ text: 'excellence,' },
+	{ text: 'technical', extraGapBefore: 0.5 },
+	{ text: 'precision,' },
+	{ text: 'and', extraGapBefore: 0.5 },
+	{ text: 'strategic' },
+	{ text: 'clarity.' },
 ];
 
-const PHRASES: Phrase[] = LINES.flat();
+const FIRST_WORD_DELAY = 0.4;
+const WORD_STAGGER = 0.18;
+const WORD_DURATION = 0.9;
+const FADE_OUT_DURATION = 0.25;
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-const PHRASE_DELAYS = PHRASES.reduce<number[]>((acc, phrase, i) => {
-	acc.push(i === 0 ? phrase.gap : acc[i - 1] + phrase.gap);
+// Cumulative delay per word — previous delay + stagger + any phrase gap.
+const WORD_DELAYS: number[] = WORDS.reduce<number[]>((acc, word, i) => {
+	if (i === 0) acc.push(FIRST_WORD_DELAY);
+	else acc.push(acc[i - 1] + WORD_STAGGER + (word.extraGapBefore ?? 0));
 	return acc;
 }, []);
 
+// Button lands shortly after the last word's animation completes.
+const LAST_WORD_END = WORD_DELAYS[WORD_DELAYS.length - 1] + WORD_DURATION;
+const BUTTON_DELAY = LAST_WORD_END + 0.3;
+
 export const AboutBodySection = ({ isActive = false }: Props) => {
 	const navigate = useNavigate();
-	const buttonDelay = PHRASE_DELAYS[PHRASE_DELAYS.length - 1] + PHRASE_DURATION + 0.3;
-
-	let phraseIndex = 0;
 
 	return (
 		<div className={classes.mainContainer}>
 			<p className={classes.body}>
-				{LINES.map((line, lineIdx) => (
-					<span key={lineIdx} className={classes.line}>
-						{line.map((phrase) => {
-							const i = phraseIndex++;
-							return (
-								<motion.span
-									key={i}
-									className={phrase.className === 'humo' ? classes.humo : undefined}
-									initial={{ opacity: 0, filter: 'blur(8px)' }}
-									animate={{
-										opacity: isActive ? 1 : 0,
-										filter: isActive ? 'blur(0px)' : 'blur(8px)',
-									}}
-									transition={{
-										duration: isActive ? PHRASE_DURATION : 0,
-										delay: isActive ? PHRASE_DELAYS[i] : 0,
-										ease: 'easeOut',
-									}}
-								>
-									{phrase.text}
-								</motion.span>
-							);
-						})}
-					</span>
+				{WORDS.map((word, i) => (
+					// Space lives OUTSIDE the inline-block motion.span so adjacent words
+					// get visible separation (whitespace inside an inline-block collapses).
+					<Fragment key={i}>
+						<motion.span
+							className={word.className === 'humo' ? `${classes.word} ${classes.humo}` : classes.word}
+							initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+							animate={{
+								opacity: isActive ? 1 : 0,
+								y: isActive ? 0 : 20,
+								filter: isActive ? 'blur(0px)' : 'blur(8px)',
+							}}
+							transition={{
+								duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
+								delay: isActive ? WORD_DELAYS[i] : 0,
+								ease: EASE,
+							}}
+						>
+							{word.text}
+						</motion.span>
+						{i < WORDS.length - 1 ? ' ' : ''}
+					</Fragment>
 				))}
 			</p>
 			<motion.div
@@ -67,8 +90,8 @@ export const AboutBodySection = ({ isActive = false }: Props) => {
 					opacity: isActive ? 1 : 0,
 				}}
 				transition={{
-					duration: isActive ? 0.8 : 0,
-					delay: isActive ? buttonDelay : 0,
+					duration: isActive ? 0.8 : FADE_OUT_DURATION,
+					delay: isActive ? BUTTON_DELAY : 0,
 					ease: 'easeOut',
 				}}
 			>

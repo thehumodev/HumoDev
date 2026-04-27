@@ -1,22 +1,33 @@
 @import '../../styles/variables.scss';
 
 .page {
-	min-height: 100vh;
+	position: relative;
 	width: 100%;
 	background-color: #000000;
 	color: $text-primary;
-	display: flex;
-	flex-direction: column;
 }
 
-.main {
-	flex: 1;
-	width: 100%;
-	display: flex;
-	flex-direction: column;
+// Sticky viewport so the section-locked area stays in place while we crossfade
+// between sections; once the user scrolls past the last section, the page
+// continues normally and the footer comes into view below.
+.viewport {
+	position: sticky;
+	top: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.section {
+	position: absolute;
+	inset: 0;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
 }
 
 .footerWrapper {
+	position: relative;
 	width: 100%;
 	padding: 80px 0 40px;
 }
