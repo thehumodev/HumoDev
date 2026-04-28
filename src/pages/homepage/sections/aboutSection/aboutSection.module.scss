@@ -24,6 +24,7 @@
 }
 
 .heading {
+	width: 55%;
 	font-family: $ff-heading-primary;
 	font-weight: 400;
 	font-size: 72px;
@@ -32,4 +33,34 @@
 	color: #ffffff;
 	text-align: center;
 	margin: 0;
+
+	// Below 2xl (1536px) widen the heading so it doesn't sit in a narrow
+	// column and force awkward wraps on common desktop widths.
+	@media (max-width: $breakpoint-2xl) {
+		width: 75%;
+	}
+
+	// Below xl (1280px) widen further — by this size the 75% column starts
+	// to feel cramped on the larger 72px headline.
+	@media (max-width: $breakpoint-xl) {
+		width: 85%;
+	}
+
+	// At lg (1024px) and below the headline takes 95% — fills the column
+	// while keeping a small breath of gutter on each side.
+	@media (max-width: $breakpoint-lg) {
+		width: 95%;
+	}
+
+	// At sm (640px) drop the font-size — 72px is too dominant once the
+	// viewport gets this narrow and starts forcing aggressive wraps.
+	@media (max-width: $breakpoint-sm) {
+		font-size: 48px;
+	}
+
+	// At phone-md (500px) drop again — phone-sized viewports need a more
+	// compact heading to keep the line count from blowing out.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 40px;
+	}
 }

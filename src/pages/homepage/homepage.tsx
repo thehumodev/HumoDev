@@ -354,7 +354,7 @@ export function HomePage() {
 				return (
 					<motion.div
 						key={i}
-						className={`${classes.section} ${i !== 0 ? classes.centered : ''}`}
+						className={`${classes.section} ${i !== 0 ? classes.centered : ''} ${i === 1 ? classes.aboutWide : ''} ${i === 2 ? classes.aboutBodyWide : ''}`}
 						style={{
 							transition: 'none',
 							pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',

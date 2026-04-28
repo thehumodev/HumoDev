@@ -12,6 +12,14 @@
 	// Reduced top padding on narrow / short viewports so the header sits
 	// closer to the navbar — gives hands more room without ballooning gap.
 	padding-top: clamp(20px, 8vh, 130px);
+
+	// At ≤1024px shift the whole composition up so the header sits closer
+	// to the navbar instead of being vertically centered with a large
+	// empty band above it. Header + hands keep their internal spacing.
+	@media (max-width: $breakpoint-lg) {
+		justify-content: flex-start;
+		padding-top: clamp(70px, 10vh, 110px);
+	}
 }
 .headerContainer {
 	@include flex-center;
@@ -22,14 +30,33 @@
 	@include flex-center;
 	align-items: baseline;
 	gap: 12px;
+
+	// At ≤768px stack the two rows: "Build forward," (.titleRow) on top,
+	// "together." (.secondaryText) below. Switching to flex-direction:column
+	// is more predictable than wrap+flex-basis tricks, which made every word
+	// land on its own row because of how flex resolves auto-width containers.
+	// align-items override is critical — the desktop `align-items: baseline`
+	// above leaks into the column layout and pins both rows to the start
+	// (left) edge instead of centering them on the cross axis.
+	@media (max-width: $breakpoint-md) {
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+	}
+}
+
+// Wrapper around "Build" + "forward," — keeps them on a single row at all
+// viewports. At desktop sizes this just adds an inline-baseline flex row
+// inside the parent flex row (visually the same as the prior flat layout);
+// at the breakpoint it becomes the first row of the stacked title.
+.titleRow {
+	display: flex;
+	align-items: baseline;
+	justify-content: center;
 }
 
 .mainText {
 	@include body-primary-medium-xxl;
-	// Override mixin's fixed 72px so the headline scales with viewport width
-	// at narrow sizes — keeps "Build forward, together." proportional to the
-	// hands below instead of dominating the frame.
-	font-size: clamp(40px, 6.5vw, 72px);
 	display: inline-block;
 	background-image: linear-gradient(90deg, #454545 0%, #ffffff 100%);
 	background-size: 200% 100%;
@@ -38,6 +65,13 @@
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
 	color: transparent;
+
+	// Compact size for phone viewports — 72px headline is too dominant on
+	// screens where the full hand composition + button + subtext also have
+	// to fit in 100vh.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 48px;
+	}
 }
 
 .buildText {
@@ -66,8 +100,12 @@
 .secondaryText {
 	@include heading-italic-xl;
 	font-weight: 300;
-	// Match the responsive sizing of .mainText so "together." scales with it.
-	font-size: clamp(40px, 6.5vw, 72px);
+
+	// Match the .mainText reduction at the same breakpoint so "together."
+	// stays proportional to "Build forward," above it.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 48px;
+	}
 }
 
 .subTextContainer {
@@ -77,13 +115,50 @@
 	margin-top: 12px;
 	letter-spacing: -0.6px;
 	font-weight: 400 !important;
+
+	// Smaller subtext at phone widths so the body copy doesn't dominate the
+	// shorter headline above it.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 18px !important;
+		line-height: 1.35;
+	}
 }
 .subText {
+	width: 65%;
 	color: $neutral-500;
+
+	// Below the lg breakpoint (1024px) the subtext block expands to fill the
+	// container so the text wraps freely instead of forcing 65% on cramped
+	// viewports where it would push the column too narrow.
+	@media (max-width: $breakpoint-lg) {
+		width: 100%;
+	}
+
+	// Phone size — !important is required because Typography stamps its own
+	// font-size class on the rendered element (.bodyPrimaryRegularMd → 16px)
+	// which has equal specificity to .subText; without !important the latest
+	// rule (Typography's) wins regardless of which is set in the media query.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 12px !important;
+		line-height: 1.45 !important;
+	}
 }
 
 .button {
 	margin-top: clamp(16px, 3vh, 50px);
+
+	// Phone-size "Build Now" pill — matches the Figma "button-primary-sm"
+	// spec exactly: 26px height, 4px / 18px padding, 12px label, 6px radius,
+	// font-weight 500 (the Button component's default is heavier; Figma
+	// uses body-secondary-medium-xs which is exactly weight 500).
+	@media (max-width: $breakpoint-phone-lg) {
+		height: 26px !important;
+		padding: 4px 18px !important;
+		font-size: 12px !important;
+		font-weight: 500 !important;
+		line-height: 18px !important;
+		border-radius: 6px !important;
+	}
 }
 
 .image {
@@ -112,6 +187,14 @@
 	margin-top: clamp(32px, 6.5vw, 100px);
 	flex: 0 0 auto;
 	min-height: 0;
+
+	// At phone widths the button is much smaller (26px tall), so the
+	// vw-scaled gap above shrinks to ~40px which crowds the button against
+	// the hands. Bump it back up so there's clear breathing room between
+	// the call-to-action and the imagery below.
+	@media (max-width: $breakpoint-phone-lg) {
+		margin-top: 80px;
+	}
 }
 
 .handImage {

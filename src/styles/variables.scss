@@ -100,11 +100,24 @@ $transition-bounce: 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 $bg-gradient-radial: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
 
 // Breakpoints
-$breakpoint-sm: 640px;
-$breakpoint-md: 768px;
-$breakpoint-lg: 1024px;
-$breakpoint-xl: 1280px;
-$breakpoint-2xl: 1536px;
+//
+// Phones (smallest → largest), then tablets, then desktop. Use these in
+// `@media (max-width: $breakpoint-…)` queries instead of hardcoding pixel
+// values. Anything purely fluid (like fluid type / spacing) should still use
+// `clamp()` against vw/vh — these breakpoints are for *layout switches* (e.g.
+// hiding a desktop nav, stacking columns, swapping a grid for a list).
+$breakpoint-phone-xxs: 320px; // iPhone SE 1st gen / smallest Android
+$breakpoint-phone-xs: 360px; // small Android phones
+$breakpoint-phone-sm: 420px; // standard mobile (most modern phones)
+$breakpoint-phone-md: 500px; // large phones / small phablets
+$breakpoint-phone-lg: 600px; // largest phones / small tablets portrait
+$breakpoint-sm: 640px; // small tablet portrait
+$breakpoint-md: 768px; // tablet portrait
+$breakpoint-md-lg: 880px; // between md and lg — extra step for content density
+$breakpoint-lg: 1024px; // tablet landscape / small desktop
+$breakpoint-mobile-nav: 1046px; // ≤ this: navbar collapses to hamburger
+$breakpoint-xl: 1280px; // desktop
+$breakpoint-2xl: 1536px; // large desktop
 
 // Typography - Font Families
 $ff-heading: 'Instrument Serif', serif;

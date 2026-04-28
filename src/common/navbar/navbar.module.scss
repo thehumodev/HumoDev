@@ -182,11 +182,22 @@
 	}
 }
 
-// Responsive switch — at and below 1046px the desktop nav links collapse
-// into the hamburger menu. The container also switches to space-between
-// so the logo / cluster sit at the edges instead of being centered with
-// fixed 170px gaps that wouldn't fit at this width.
-@media (max-width: 1046px) {
+// At ≤1046px the full desktop nav still shows but with tighter spacing —
+// the original 170px outer gap and 41px inter-link gap don't fit cleanly
+// once the viewport drops below ~1100px.
+@media (max-width: $breakpoint-mobile-nav) {
+	.container {
+		gap: clamp(40px, 8vw, 80px);
+	}
+
+	.linkContainer {
+		gap: clamp(20px, 2.5vw, 28px);
+	}
+}
+
+// At ≤768px (tablet portrait) the nav links collapse into the hamburger
+// menu — even tightened spacing can't fit five links at this width.
+@media (max-width: $breakpoint-md) {
 	.container {
 		justify-content: space-between;
 		gap: 0;

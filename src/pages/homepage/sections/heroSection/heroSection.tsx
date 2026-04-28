@@ -12,27 +12,31 @@ export function HeroSection() {
 		<div className={classes.mainContainer}>
 			<div className={classes.headerContainer}>
 				<div className={classes.textContainer}>
-					<motion.span
-						className={`${classes.mainText} ${classes.buildText}`}
-						style={{ paddingRight: '12px', transition: 'none' }}
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ duration: 0.5, ease: 'linear', delay: 0.2 }}
-					>
-						Build
-					</motion.span>
-					<motion.span
-						className={`${classes.mainText} ${classes.forwardText}`}
-						style={{ transition: 'none' }}
-						initial={{ opacity: 0 }}
-						animate={{ opacity: 1 }}
-						transition={{ duration: 0.5, ease: 'linear', delay: 0.8 }}
-					>
-						<span> fo</span>
-						<span style={{ paddingRight: '4px' }}>r</span>
-						ward,
-					</motion.span>
-
+					{/* "Build forward," group — kept together on row 1 at the wrap
+					    breakpoint via this wrapper. Without it, flex-basis tricks on
+					    "together." were causing each word to wrap to its own row. */}
+					<div className={classes.titleRow}>
+						<motion.span
+							className={`${classes.mainText} ${classes.buildText}`}
+							style={{ paddingRight: '12px', transition: 'none' }}
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.5, ease: 'linear', delay: 0.2 }}
+						>
+							Build
+						</motion.span>
+						<motion.span
+							className={`${classes.mainText} ${classes.forwardText}`}
+							style={{ transition: 'none' }}
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.5, ease: 'linear', delay: 0.8 }}
+						>
+							<span> fo</span>
+							<span style={{ paddingRight: '4px' }}>r</span>
+							ward,
+						</motion.span>
+					</div>
 					<motion.span
 						className={classes.secondaryText}
 						style={{ transition: 'none' }}
@@ -51,9 +55,7 @@ export function HeroSection() {
 					transition={{ duration: 0.5, ease: 'linear', delay: 3.5 }}
 				>
 					<Typography className={classes.subText} size="md" type="body" variant="primary" weight="regular">
-						We work together with businesses (of all sizes), to help them thrive
-						<br />
-						with tailored digital solutions.
+						We work together with businesses (of all sizes), to help them thrive with tailored digital solutions.
 					</Typography>
 				</motion.div>
 				<motion.div
@@ -63,7 +65,7 @@ export function HeroSection() {
 					transition={{ duration: 0.5, ease: 'linear', delay: 3.5 }}
 				>
 					<Button variant="primary" size="md" className={classes.button}>
-						BUILD NOW
+						Build Now
 					</Button>
 				</motion.div>
 			</div>

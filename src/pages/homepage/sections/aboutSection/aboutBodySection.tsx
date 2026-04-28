@@ -95,7 +95,12 @@ export const AboutBodySection = ({ isActive = false }: Props) => {
 					ease: 'easeOut',
 				}}
 			>
-				<Button size="md" variant="pop-up" onClick={() => navigate('/about')}>
+				<Button
+					size="md"
+					variant="pop-up"
+					className={classes.button}
+					onClick={() => navigate('/about')}
+				>
 					Know More
 				</Button>
 			</motion.div>

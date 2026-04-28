@@ -18,12 +18,12 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const init = { opacity: 0, y: 24, filter: 'blur(12px)' };
 const anim = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
-type Word = { text: string; lineBreakAfter?: boolean };
+type Word = { text: string };
 
 const PHRASE1: Word[] = [
 	{ text: 'From' },
 	{ text: 'idea' },
-	{ text: 'to', lineBreakAfter: true },
+	{ text: 'to' },
 	{ text: 'impact,' },
 ];
 
@@ -67,7 +67,7 @@ export function HeroSection({ isActive = true }: Props) {
 						>
 							{word.text}
 						</motion.span>
-						{word.lineBreakAfter ? <br /> : i < PHRASE1.length - 1 ? ' ' : ''}
+						{i < PHRASE1.length - 1 ? ' ' : ''}
 					</span>
 				))}
 				{' '}

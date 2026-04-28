@@ -42,9 +42,67 @@
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
+
+	// Phone widths — the 50% column collapses to ~144-180px which can't
+	// hold the headline / button stack cleanly. Widening to 60% gives the
+	// content more horizontal room while keeping a 20%-per-side gutter.
+	@media (max-width: $breakpoint-phone-xs) {
+		width: 60%;
+	}
 }
 
 .centered .sectionInner {
 	justify-content: center;
 	padding-bottom: 10vh; // bias content slightly above geometric center for better optical balance (viewport-relative)
+}
+
+// AboutSection-only widening at lg (1024px) and below — only when the section
+// wrapper is tagged with .aboutWide (set at the page level when i === 1).
+// Pairs with the heading's 95% width at this breakpoint to give the About
+// content noticeably more horizontal room than other sections.
+.aboutWide .sectionInner {
+	@media (max-width: $breakpoint-lg) {
+		width: 60%;
+	}
+
+	// At md (768px) widen further — the heading + body need more horizontal
+	// room as the viewport narrows, so the column expands progressively.
+	@media (max-width: $breakpoint-md) {
+		width: 70%;
+	}
+
+	// At sm (640px) tighten back to 65% — the smaller heading at this
+	// breakpoint doesn't need the full 70% column.
+	@media (max-width: $breakpoint-sm) {
+		width: 65%;
+	}
+
+	// At phone-sm (420px) widen to 80% — at standard phone widths the
+	// content needs nearly the full viewport to read comfortably.
+	@media (max-width: $breakpoint-phone-sm) {
+		width: 80%;
+	}
+}
+
+// AboutBodySection-only widening — applied only when the wrapping motion.div
+// is tagged with .aboutBodyWide (set at the page level when i === 2). The
+// long body paragraph + button needs more horizontal room than other sections
+// once the viewport drops below 1536px.
+.aboutBodyWide .sectionInner {
+	@media (max-width: $breakpoint-2xl) {
+		width: 60%;
+	}
+
+	// At xl (1280px) widen further — the body paragraph keeps growing
+	// taller as the viewport narrows; more horizontal room reduces wrap
+	// count and keeps the block from feeling cramped.
+	@media (max-width: $breakpoint-xl) {
+		width: 70%;
+	}
+
+	// At phone-md (500px) widen to 80% — at standard phone widths the
+	// body needs nearly the full viewport to read comfortably.
+	@media (max-width: $breakpoint-phone-md) {
+		width: 80%;
+	}
 }

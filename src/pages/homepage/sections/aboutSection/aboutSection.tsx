@@ -47,9 +47,7 @@ export const AboutSection = ({ isActive = false }: Props) => {
 					ease: 'easeOut',
 				}}
 			>
-				Harmony in Unified
-				<br />
-				Modern Operations
+				Harmony in Unified Modern Operations
 			</motion.h2>
 		</div>
 	);

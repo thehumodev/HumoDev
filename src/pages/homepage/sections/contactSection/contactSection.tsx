@@ -61,9 +61,7 @@ export const ContactSection = ({ isActive = false }: Props) => {
 									ease: 'easeOut',
 								}}
 							>
-								Ready to turn your
-								<br />
-								vision into reality?
+								Ready to turn your vision into reality?
 							</motion.h2>
 							<motion.p
 								className={classes.subtext}
