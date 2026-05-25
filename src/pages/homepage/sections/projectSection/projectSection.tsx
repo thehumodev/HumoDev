@@ -69,9 +69,7 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 						ease: 'easeOut',
 					}}
 				>
-					<span className={classes.descriptionLine}>The website we created for the academy features</span>
-					<span className={classes.descriptionLine}>vibrant visuals and an engaging design that reflects</span>
-					<span className={classes.descriptionLine}>the academy's dynamic approach to education.</span>
+					The website we created for the academy features vibrant visuals and an engaging design that reflects the academy's dynamic approach to education.
 				</motion.p>
 
 				<motion.a
@@ -92,10 +90,8 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 					</span>
 				</motion.a>
 
-				<motion.img
-					src="/assets/images/macFrame.webp"
-					alt="Ayaan's Motion Academy website"
-					className={classes.macFrame}
+				<motion.picture
+					className={classes.frame}
 					initial={{ opacity: 0, y: 40 }}
 					animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 40 }}
 					transition={{
@@ -103,7 +99,10 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 						delay: isActive ? MAC_DELAY : 0,
 						ease: 'easeOut',
 					}}
-				/>
+				>
+					<source media="(max-width: 640px)" srcSet="/assets/images/iPhoneFrame.png" />
+					<img src="/assets/images/macFrame.webp" alt="Ayaan's Motion Academy website" className={classes.frameImage} />
+				</motion.picture>
 			</div>
 		</div>
 	);

@@ -12,6 +12,21 @@
 	width: 100%;
 	max-width: 940px;
 	margin: 0 auto;
+
+	// Real phones are short — once cards stack vertically (≤600px width), the
+	// 3 cards + header + gaps overflow on heights like 667-844px. Tighten the
+	// header-to-cards gap and the top padding on shorter viewports.
+	// Parent .sectionInner has padding-bottom: 10vh, so effective budget is
+	// ~90vh — these need to be tight.
+	@media (max-height: 850px) {
+		gap: 16px;
+		padding-top: 2vh;
+	}
+
+	@media (max-height: 700px) {
+		gap: 12px;
+		padding-top: 1vh;
+	}
 }
 
 .header {
@@ -51,6 +66,18 @@
 	color: #ffffff;
 	text-align: center;
 	margin: 0;
+
+	@media (max-width: $breakpoint-lg) {
+		font-size: 56px;
+	}
+
+	@media (max-width: $breakpoint-md-lg) {
+		font-size: 44px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 32px;
+	}
 }
 
 .italic {
@@ -64,6 +91,20 @@
 	align-items: flex-end;
 	gap: 12px;
 	width: 100%;
+
+	@media (max-width: $breakpoint-phone-lg) {
+		flex-direction: column;
+		align-items: center;
+		gap: 24px;
+
+		@media (max-height: 850px) {
+			gap: 10px;
+		}
+
+		@media (max-height: 700px) {
+			gap: 8px;
+		}
+	}
 }
 
 .card {
@@ -72,6 +113,31 @@
 	align-items: center;
 	gap: 20px;
 	width: 305px;
+
+	@media (max-width: $breakpoint-lg) {
+		width: 230px;
+		gap: 16px;
+	}
+
+	@media (max-width: $breakpoint-md-lg) {
+		width: 180px;
+		gap: 12px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		width: 150px;
+		gap: 10px;
+
+		@media (max-height: 850px) {
+			width: 108px;
+			gap: 6px;
+		}
+
+		@media (max-height: 700px) {
+			width: 92px;
+			gap: 4px;
+		}
+	}
 }
 
 .cardImage {
@@ -81,6 +147,35 @@
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
+
+	@media (max-width: $breakpoint-lg) {
+		width: 230px;
+		height: 288px;
+		border-radius: 16px;
+	}
+
+	@media (max-width: $breakpoint-md-lg) {
+		width: 180px;
+		height: 225px;
+		border-radius: 14px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		width: 150px;
+		height: 188px;
+		border-radius: 12px;
+
+		@media (max-height: 850px) {
+			width: 108px;
+			height: 135px;
+		}
+
+		@media (max-height: 700px) {
+			width: 92px;
+			height: 115px;
+			border-radius: 10px;
+		}
+	}
 }
 
 .cardMeta {
@@ -99,6 +194,18 @@
 	color: #f2f2f2;
 	margin: 0;
 	text-align: center;
+
+	@media (max-width: $breakpoint-lg) {
+		font-size: 19px;
+	}
+
+	@media (max-width: $breakpoint-md-lg) {
+		font-size: 16px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 14px;
+	}
 }
 
 .cardRole {
@@ -110,4 +217,19 @@
 	color: $neutral-500;
 	margin: 0;
 	text-align: center;
+
+	@media (max-width: $breakpoint-lg) {
+		font-size: 10px;
+		line-height: 12px;
+	}
+
+	@media (max-width: $breakpoint-md-lg) {
+		font-size: 9px;
+		line-height: 11px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 8px;
+		line-height: 10px;
+	}
 }

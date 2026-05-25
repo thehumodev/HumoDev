@@ -55,7 +55,7 @@ export const MeetTheTeamSection = ({ isActive = false }: Props) => (
 					ease: 'easeOut',
 				}}
 			>
-				Meet the <span className={classes.italic}>team</span>
+				The <span className={classes.italic}>F</span>ounding team
 			</motion.h2>
 		</div>
 		<div className={classes.cardsRow}>

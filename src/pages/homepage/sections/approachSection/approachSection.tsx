@@ -14,8 +14,10 @@ const LINES: Word[][] = [
 		{ text: 'the' },
 		{ text: 'journey,' },
 		{ text: 'we' },
+		{ text: 'move' },
+		{ text: 'forward' },
+		{ text: 'together.', italic: true },
 	],
-	[{ text: 'move' }, { text: 'forward' }, { text: 'together.', italic: true }],
 ];
 
 const WORDS: Word[] = LINES.flat();

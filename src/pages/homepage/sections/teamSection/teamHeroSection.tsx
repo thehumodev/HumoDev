@@ -20,8 +20,6 @@ const LINES: Word[][] = [
 		{ text: 'what' },
 		{ text: 'we' },
 		{ text: 'build.' },
-	],
-	[
 		{ text: 'Most', extraGapBefore: GROUP_GAP },
 		{ text: 'importantly' },
 		{ text: 'the', extraGapBefore: GROUP_GAP },

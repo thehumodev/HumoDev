@@ -52,6 +52,18 @@
 	letter-spacing: -0.05em;
 	color: #ffffff;
 	margin: 0;
+
+	@media (max-width: $breakpoint-lg) {
+		font-size: 140px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 96px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 72px;
+	}
 }
 
 .subtext {
@@ -63,6 +75,24 @@
 	color: #ffffff;
 	margin: 0;
 	max-width: 400px;
+
+	@media (max-width: $breakpoint-lg) {
+		font-size: 15px;
+		line-height: 22px;
+		max-width: 340px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 13px;
+		line-height: 19px;
+		max-width: 280px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 11px;
+		line-height: 16px;
+		max-width: 230px;
+	}
 }
 
 .exploreButton {
@@ -71,5 +101,19 @@
 	&:hover,
 	&:active {
 		color: #ffffff !important;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 13px !important;
+		height: 30px !important;
+		padding: 5px 14px !important;
+		border-radius: 24px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 11px !important;
+		height: 26px !important;
+		padding: 4px 12px !important;
+		border-radius: 20px !important;
 	}
 }

@@ -9,6 +9,10 @@
 	text-align: center;
 	padding: 0 40px;
 	width: 100%;
+
+	@media (max-width: $breakpoint-md) {
+		padding: 0 16px;
+	}
 }
 
 .label {
@@ -30,6 +34,21 @@
 	color: $neutral-200;
 	margin: 0;
 	max-width: 560px;
+
+	@media (max-width: $breakpoint-xl) {
+		font-size: 40px;
+		max-width: 480px;
+	}
+
+	@media (max-width: $breakpoint-lg) {
+		font-size: 32px;
+		max-width: 400px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 26px;
+		max-width: 320px;
+	}
 }
 
 .line {

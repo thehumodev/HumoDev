@@ -106,3 +106,38 @@
 		width: 80%;
 	}
 }
+
+// ApproachSection-only widening — applied only when the wrapping motion.div
+// is tagged with .approachWide (set at the page level when i === 7). The
+// centered serif heading wraps awkwardly inside the default 50% column once
+// the viewport drops below tablet, so progressively widen the column to keep
+// the line breaks natural.
+.approachWide .sectionInner {
+	@media (max-width: $breakpoint-md) {
+		width: 80%;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		width: 90%;
+	}
+}
+
+// MeetTheTeamSection-only widening — applied when the wrapping motion.div is
+// tagged with .teamWide (set at the page level when i === 8). The three
+// founder cards need significantly more horizontal room than the default 50%
+// column once the viewport drops below tablet so they don't overflow.
+.teamWide .sectionInner {
+	@media (max-width: $breakpoint-md) {
+		width: 90%;
+	}
+}
+
+// TeamHeroSection-only widening — applied when the wrapping motion.div is
+// tagged with .teamHeroWide (set at the page level when i === 9). The serif
+// heading needs more horizontal room than the default 50% column at smaller
+// desktops so it doesn't wrap into 3+ lines.
+.teamHeroWide .sectionInner {
+	@media (max-width: $breakpoint-xl) {
+		width: 70%;
+	}
+}
