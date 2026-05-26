@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import styles from './app.module.scss';
 import { AboutPage } from './pages/aboutPage';
+import { ContactPage } from './pages/contactPage';
 import { HomePage } from './pages/homepage';
 import { InitialSection } from './pages/homepage/sections';
 import { ServicePage } from './pages/servicePage';
@@ -22,6 +23,7 @@ function App() {
 				<Route path="/services" element={<ServicesPage />} />
 				<Route path="/services/:slug" element={<ServicePage />} />
 				<Route path="/team" element={<TeamPage />} />
+				<Route path="/contact" element={<ContactPage />} />
 			</Routes>
 		</div>
 	);
