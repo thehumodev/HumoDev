@@ -129,6 +129,16 @@ function isStepValid(step: Step, value: string): boolean {
 	return true;
 }
 
+// Pre-built label lookups for the success summary — keep the render path
+// cheap and avoid re-traversing STEPS for every row.
+const PROJECT_TYPE_LABELS: Record<string, string> = Object.fromEntries(
+	(STEPS.find((s) => s.key === 'projectType') as ChoiceStep).options.map((o) => [o.value, o.label]),
+);
+
+const ENGAGEMENT_LABELS: Record<string, string> = Object.fromEntries(
+	(STEPS.find((s) => s.key === 'engagement') as ChoiceStep).options.map((o) => [o.value, o.label]),
+);
+
 // ---- Page ---------------------------------------------------------------
 export function ContactPage() {
 	useEffect(() => {
@@ -219,23 +229,8 @@ export function ContactPage() {
 			{ key: 'Name', value: formData.name },
 			{ key: 'Email', value: formData.email },
 			{ key: 'Company', value: formData.company || '—' },
-			{
-				key: 'Project type',
-				value:
-					STEPS.find((s) => s.key === 'projectType')
-						?.kind === 'choice'
-						? (STEPS.find((s) => s.key === 'projectType') as ChoiceStep).options.find(
-								(o) => o.value === formData.projectType,
-							)?.label || formData.projectType
-						: formData.projectType,
-			},
-			{
-				key: 'Engagement',
-				value:
-					(STEPS.find((s) => s.key === 'engagement') as ChoiceStep).options.find(
-						(o) => o.value === formData.engagement,
-					)?.label || formData.engagement,
-			},
+			{ key: 'Project type', value: PROJECT_TYPE_LABELS[formData.projectType] ?? formData.projectType },
+			{ key: 'Engagement', value: ENGAGEMENT_LABELS[formData.engagement] ?? formData.engagement },
 			{ key: 'Project details', value: formData.message },
 		],
 		[formData],
