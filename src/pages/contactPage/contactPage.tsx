@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from '@/common';
 import { Footer } from '@/components';
@@ -141,10 +141,6 @@ const ENGAGEMENT_LABELS: Record<string, string> = Object.fromEntries(
 
 // ---- Page ---------------------------------------------------------------
 export function ContactPage() {
-	useEffect(() => {
-		window.scrollTo(0, 0);
-	}, []);
-
 	const [stepIndex, setStepIndex] = useState(0);
 	const [submitted, setSubmitted] = useState(false);
 	const [formData, setFormData] = useState<FormData>({
@@ -157,8 +153,27 @@ export function ContactPage() {
 	});
 	const [submitting, setSubmitting] = useState(false);
 	const [submitError, setSubmitError] = useState<string | null>(null);
+	const firstChoiceRef = useRef<HTMLButtonElement | null>(null);
 
 	const step = STEPS[stepIndex];
+
+	useEffect(() => {
+		window.scrollTo(0, 0);
+		const previousTitle = document.title;
+		document.title = 'Contact — HUMO';
+		return () => {
+			document.title = previousTitle;
+		};
+	}, []);
+
+	// Choice steps don't get autoFocus from an input element — pull focus to the
+	// first option so keyboard users can navigate without clicking first.
+	useEffect(() => {
+		if (step.kind === 'choice') {
+			firstChoiceRef.current?.focus();
+		}
+	}, [stepIndex, step.kind]);
+
 	const currentValue = formData[step.key];
 	const canAdvance = isStepValid(step, currentValue);
 	const isLastStep = stepIndex === TOTAL_STEPS - 1;
@@ -395,12 +410,13 @@ export function ContactPage() {
 										<div className={classes.field} role="radiogroup" aria-label={step.label}>
 											<span className={classes.label}>{step.label}</span>
 											<div className={classes.choices}>
-												{step.options.map((option) => {
+												{step.options.map((option, idx) => {
 													const selected = currentValue === option.value;
 													return (
 														<button
 															type="button"
 															key={option.value}
+															ref={idx === 0 ? firstChoiceRef : undefined}
 															className={`${classes.choice} ${
 																selected ? classes.choiceSelected : ''
 															}`}
