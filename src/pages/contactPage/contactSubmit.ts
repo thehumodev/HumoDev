@@ -24,7 +24,7 @@ export interface ContactPayload {
 }
 
 export class ContactSubmitError extends Error {
-	constructor(message: string, readonly cause?: unknown) {
+	constructor(message: string, readonly originalError?: unknown) {
 		super(message);
 		this.name = 'ContactSubmitError';
 	}
@@ -35,7 +35,6 @@ export class ContactSubmitError extends Error {
 // the backend exists; the signature and error shape are the contract the
 // page component relies on.
 export async function submitContactForm(payload: ContactPayload): Promise<void> {
-	// eslint-disable-next-line no-console
 	console.info('[contact] submit payload', payload);
 
 	await new Promise((resolve) => setTimeout(resolve, 600));
