@@ -183,7 +183,7 @@ export function ContactPage() {
 			const message =
 				err instanceof ContactSubmitError
 					? err.message
-					: "Something went wrong on our end — try again in a moment.";
+					: "Something went wrong on our end — try again in a moment, or email hello@humodev.com.";
 			setSubmitError(message);
 		} finally {
 			setSubmitting(false);
@@ -412,6 +412,7 @@ export function ContactPage() {
 															onClick={() => updateField(step.key, option.value)}
 															role="radio"
 															aria-checked={selected}
+															disabled={submitting}
 														>
 															<span
 																className={`${classes.choiceRadio} ${
