@@ -11,7 +11,7 @@
 	position: sticky;
 	top: 0;
 	width: 100vw;
-	height: 100vh;
+	height: 100dvh;
 	overflow: hidden;
 }
 
@@ -25,7 +25,7 @@
 	top: 0;
 	left: 0;
 	right: 0;
-	height: 200vh;
+	height: 200dvh;
 	z-index: 0;
 	pointer-events: none;
 }
@@ -34,7 +34,7 @@
 	position: absolute;
 	inset: 0;
 	width: 100vw;
-	height: 100vh;
+	height: 100dvh;
 	overflow: hidden;
 	padding-top: 100px; // reserve space for fixed navbar
 }
@@ -147,6 +147,76 @@
 	font-style: italic;
 }
 
+// Launch sub-hero tagline — responsive width ladder. The inline `style`
+// prop sets a base `width`/`maxWidth` from the service data; this class
+// overrides per-breakpoint with `!important` (inline styles otherwise
+// always win the cascade). Percentages grow as the viewport shrinks so
+// the heading keeps a comfortable absolute width for a clean 2-line
+// break across screen sizes.
+.tagline_launch {
+	width: 25% !important;
+	max-width: 25% !important;
+
+	@media (max-width: 1500px) {
+		width: 30% !important;
+		max-width: 30% !important;
+	}
+
+	@media (max-width: 1305px) {
+		width: 35% !important;
+		max-width: 35% !important;
+	}
+
+	@media (max-width: 1133px) {
+		width: 40% !important;
+		max-width: 40% !important;
+	}
+
+	@media (max-width: 1013px) {
+		width: 50% !important;
+		max-width: 50% !important;
+	}
+
+	@media (max-width: 880px) {
+		width: 60% !important;
+		max-width: 60% !important;
+	}
+
+	// At mobile widths the heading itself shrinks so the text doesn't
+	// dominate the viewport — paired with a wider 80% container so the
+	// reduced text doesn't look stranded.
+	@media (max-width: $breakpoint-md) {
+		width: 80% !important;
+		max-width: 80% !important;
+		font-size: 48px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 40px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 32px;
+	}
+}
+
+// Evolve sub-hero tagline — width is controlled entirely by the inline
+// `min(900px, 100%)` in the data (stable 2-line wrap across viewports).
+// This class only handles the font-size step-down at mobile breakpoints.
+.tagline_evolve {
+	@media (max-width: $breakpoint-md) {
+		font-size: 48px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 40px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 32px;
+	}
+}
+
 // -------- Sections 2 & 3: Feature halves (title + description) --------
 
 .featureHalf {
@@ -155,6 +225,10 @@
 	justify-content: center;
 	align-items: center;
 	padding: 0 40px;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		padding: 0 20px;
+	}
 }
 
 .featureHalfInner {
@@ -184,6 +258,58 @@
 	text-align: center;
 	color: #ffffff;
 	// font-size + line-height come from inline style (varies per service)
+
+	// Below 420 / 320 every service's title needs to shrink — even MaaS's
+	// 200px and Scale's 128px overflow at phone widths. `!important` is
+	// required because the inline `fontSize` style otherwise wins.
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 72px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-xxs) {
+		font-size: 56px !important;
+	}
+}
+
+// Launch-only feature title override — "MaaS" is a single short word,
+// so the generic phone-sm 72px rule dwarfs it inside the gradient
+// frame. Bump it back up to a phone-friendly large size that fills the
+// frame without overflowing. Phone-xxs steps down a notch so the title
+// still has breathing room at the narrowest screens.
+.featureTitle_launch {
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 160px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-xxs) {
+		font-size: 140px !important;
+	}
+}
+
+// Evolve-only feature title override — "Advanced Technology" is the
+// longest title across all services and starts to overflow under 1024
+// even at its 128px base, while MaaS (200px, "MaaS") and Scale's two
+// titles fit fine in that range. The slug class is set in the JSX
+// (`classes[`featureTitle_${slug}`]`), mirroring the per-slug
+// `.tagline_<slug>` pattern used by the sub-hero.
+//
+// Each breakpoint has to be declared on the Evolve class explicitly —
+// the slug class comes after `.featureTitle` in source order, so its
+// !important rules win wherever they match. Without these phone-sm /
+// phone-xxs entries here the lg `96px` would carry all the way down
+// and outrun the generic phone-sm shrinkage.
+.featureTitle_evolve {
+	@media (max-width: $breakpoint-lg) {
+		font-size: 96px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 72px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-xxs) {
+		font-size: 62px !important;
+	}
 }
 
 .featureDescription {
@@ -203,6 +329,53 @@
 		font-family: $ff-heading;
 		font-style: italic;
 		font-weight: 400;
+	}
+}
+
+// Evolve-only feature description ladder — "Your product works. Now make
+// it think. HUMO integrates AI and automation…" is the longest body copy
+// across all services and benefits from a tighter type ladder so the
+// paragraph stays readable as the viewport narrows. Other services keep
+// the generic `.featureDescription` sizing.
+//
+// Applied via the slug class set in the JSX
+// (`classes[`featureDescription_${slug}`]`), mirroring the per-slug
+// `.featureTitle_<slug>` / `.tagline_<slug>` patterns above.
+.featureDescription_evolve {
+	@media (max-width: $breakpoint-md-lg) {
+		font-size: 30px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 26px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 22px;
+	}
+
+	// At ≤500 the body text also drops a weight notch — medium reads
+	// heavy at small sizes and the lighter regular feels more legible.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 16px;
+		font-weight: $fw-regular;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 14px;
+
+		// At this width the italic emphases make the line feel ornate
+		// and harder to read at small sizes. Drop back to the same
+		// family / weight / style as the surrounding copy.
+		em {
+			font-family: inherit;
+			font-style: normal;
+			font-weight: inherit;
+		}
+	}
+
+	@media (max-width: $breakpoint-phone-xxs) {
+		font-size: 12px;
 	}
 }
 
@@ -275,6 +448,10 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #acacac;
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 14px;
+	}
 }
 
 .capabilityRow {
@@ -294,6 +471,10 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #ffffff;
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 20px;
+	}
 }
 
 .capabilityDesc {
@@ -306,6 +487,11 @@
 	line-height: 24px;
 	letter-spacing: -0.03em;
 	color: #acacac;
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 14px;
+		line-height: 20px;
+	}
 }
 
 // -------- Metadata section --------------------------------------------------

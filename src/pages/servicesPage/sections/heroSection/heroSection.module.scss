@@ -1,4 +1,5 @@
 @import '../../../../styles/variables.scss';
+@import '../../../../styles/sections.scss';
 
 // Flows as a block inside the parent .sectionInner, which applies
 // justify-content: center (via .centered) to vertically center the hero.
@@ -10,44 +11,73 @@
 	gap: 20px;
 	padding: 0 40px;
 	text-align: center;
+
+	@media (max-width: $breakpoint-md) {
+		padding: 0 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 0 16px;
+		gap: 16px;
+	}
 }
 
 .eyebrow {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 10px;
-	font-family: $ff-mono;
-	font-size: 14px;
-	line-height: 17px;
-	text-transform: uppercase;
+	@include hero-eyebrow-row;
 }
 
 .eyebrowLabel {
-	display: inline-block;
-	font-weight: $fw-medium;
-	color: #acacac;
+	@include hero-eyebrow-label;
 }
 
 .eyebrowBold {
-	display: inline-block;
-	font-weight: $fw-semibold;
-	color: #ffffff;
+	@include hero-eyebrow-bold;
 }
 
 .heading {
 	margin: 0;
-	max-width: 620px;
 	font-family: $ff-heading;
 	font-weight: 400;
-	font-size: 72px;
-	line-height: 110%;
+	font-size: 96px;
+	line-height: 86%;
 	letter-spacing: -0.05em;
 	color: #ffffff;
+
+	// `fit-content` sizes the heading to its widest line instead of a hardcoded
+	// max-width. The line break is enforced structurally by a <br> in the JSX
+	// (between "to" and "impact,"), so the wrap pattern is the same at every
+	// viewport without needing per-breakpoint max-width caps. `max-width: 100%`
+	// is a safety net: if the natural line is wider than the parent at narrow
+	// viewports, the heading falls back to wrapping naturally inside the
+	// parent rather than overflowing.
+	width: fit-content;
+	max-width: 100%;
+
+	// 880px intermediate softens the 96 → 72 drop. Declared BEFORE the mixin
+	// so the mixin's narrower @media (max-width: 768 / 600) wins in cascade
+	// order at smaller widths.
+	@media (max-width: $breakpoint-md-lg) {
+		font-size: 80px;
+	}
+
+	// 96px on desktop is large enough that a single jump to phone size would
+	// be too abrupt at tablet widths — supply both tablet and phone sizes.
+	@include hero-heading-mobile($mobile-size: 56px, $tablet-size: 72px);
+
+	// Smallest phones (≤360px) — 56px is still tight against the viewport,
+	// so drop another step. Declared AFTER the mixin so its narrower
+	// breakpoint wins in cascade order at this width.
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 44px;
+	}
+
+	@include hero-heading-radial-fade(37.99%);
 }
 
 .word {
-	// inline-block lets framer-motion animate transform / filter / opacity
-	// on each word without disrupting the inline flow.
-	display: inline-block;
+	@include hero-word;
+}
+
+.italic {
+	font-style: italic;
 }

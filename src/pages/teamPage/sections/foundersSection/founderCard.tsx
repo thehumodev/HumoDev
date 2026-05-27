@@ -5,7 +5,11 @@ export type Founder = {
 	role: string;
 	name: string;
 	description: string;
+	/** Desktop / wide-viewport photo (≥768px). */
 	image: string;
+	/** Mobile / narrow-viewport photo (≤768px) — typically a portrait crop of
+	 *  the same photo. Falls back to `image` if omitted. */
+	imageMobile?: string;
 	/** Optional LinkedIn URL — when present, a small "LINKEDIN ↗" link
 	 *  renders in the card's top-left. */
 	linkedin?: string;
@@ -44,7 +48,14 @@ export function FounderCard({ founder, variant, isActive = false, delayOffset = 
 		<div className={`${classes.card} ${variant === 'hero' ? classes.cardHero : classes.cardHalf}`}>
 			<div
 				className={classes.photo}
-				style={{ backgroundImage: `url('${founder.image}')` }}
+				// Both desktop and mobile photo URLs are passed as CSS custom
+				// properties. The SCSS picks which one to render based on a
+				// media query — only the chosen image is actually fetched by
+				// the browser since the other variable is set but unused.
+				style={{
+					'--photo-desktop': `url('${founder.image}')`,
+					'--photo-mobile': `url('${founder.imageMobile ?? founder.image}')`,
+				} as React.CSSProperties}
 				aria-hidden
 			/>
 			<div className={classes.overlay} aria-hidden />

@@ -18,7 +18,11 @@ const TITLE_WORDS: Word[] = [
 	{ text: 'Vision' },
 ];
 
-const EYEBROW_DELAY = 0.4;
+// Eyebrow splits into two staggered spans — "TEAM" (label, grey) then
+// "HUMO" (bold, white) — matching the about / services hero pattern. HUMO
+// follows TEAM by ~0.25s so the two read as one phrase with a small beat.
+const TEAM_DELAY = 0.4;
+const HUMO_DELAY = 0.65;
 const EYEBROW_DURATION = 0.7;
 
 const TITLE_FIRST_DELAY = 0.9;
@@ -46,18 +50,32 @@ export function HeroSection({ isActive = false }: Props) {
 	return (
 		<section className={classes.hero}>
 			<div className={classes.content}>
-				<motion.span
-					className={classes.eyebrow}
-					initial={blurInit}
-					animate={isActive ? blurAnim : blurInit}
-					transition={{
-						delay: isActive ? EYEBROW_DELAY : 0,
-						duration: isActive ? EYEBROW_DURATION : FADE_OUT_DURATION,
-						ease: EASE,
-					}}
-				>
-					Team
-				</motion.span>
+				<div className={classes.eyebrow}>
+					<motion.span
+						className={classes.eyebrowLabel}
+						initial={blurInit}
+						animate={isActive ? blurAnim : blurInit}
+						transition={{
+							delay: isActive ? TEAM_DELAY : 0,
+							duration: isActive ? EYEBROW_DURATION : FADE_OUT_DURATION,
+							ease: EASE,
+						}}
+					>
+						Team
+					</motion.span>
+					<motion.span
+						className={classes.eyebrowBold}
+						initial={blurInit}
+						animate={isActive ? blurAnim : blurInit}
+						transition={{
+							delay: isActive ? HUMO_DELAY : 0,
+							duration: isActive ? EYEBROW_DURATION : FADE_OUT_DURATION,
+							ease: EASE,
+						}}
+					>
+						HUMO
+					</motion.span>
+				</div>
 				<h1 className={classes.heading}>
 					{TITLE_WORDS.map((word, i) => (
 						// Space is a plain text node OUTSIDE the inline-block motion.span —

@@ -1,8 +1,9 @@
 @import '../../../../styles/variables.scss';
+@import '../../../../styles/sections.scss';
 
 .hero {
 	width: 100%;
-	min-height: 100vh;
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -10,6 +11,14 @@
 	// Top padding reserves space for the fixed navbar; generous bottom padding
 	// biases content upward so the hero sits closer to the top, not dead-center.
 	padding: 70px 40px 22vh;
+
+	@media (max-width: $breakpoint-md) {
+		padding: 70px 24px 18vh;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 64px 16px 14vh;
+	}
 }
 
 .content {
@@ -19,27 +28,22 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 20px;
+
+	@media (max-width: $breakpoint-phone-md) {
+		gap: 14px;
+	}
 }
 
 .eyebrow {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 10px;
-	font-family: $ff-mono;
-	font-size: 14px;
-	line-height: 17px;
-	text-transform: uppercase;
+	@include hero-eyebrow-row;
 }
 
 .eyebrowLabel {
-	font-weight: $fw-medium;
-	color: #acacac;
+	@include hero-eyebrow-label;
 }
 
 .eyebrowBold {
-	font-weight: $fw-semibold;
-	color: #ffffff;
+	@include hero-eyebrow-bold;
 }
 
 .heading {
@@ -52,11 +56,22 @@
 	letter-spacing: -0.07em;
 	text-align: center;
 	color: #ffffff;
+
+	@include hero-heading-mobile(48px);
+
+	// Radial fade per Figma — "Built" reads dim on the left, "Purpose" stays
+	// bright on the right. White stop is 46.08% (vs services' 37.99%), giving
+	// a softer, wider bright region as the Figma spec calls for.
+	@include hero-heading-radial-fade(46.08%);
+
+	// Figma spec includes mix-blend-mode: luminosity on this heading. On the
+	// dark hero background it preserves white text fidelity; the blend is
+	// most noticeable if a tinted/imaged background ever sits behind.
+	mix-blend-mode: luminosity;
 }
 
 .word {
-	// inline-block lets framer-motion apply transform (y) and filter (blur) to the word.
-	display: inline-block;
+	@include hero-word;
 }
 
 .italic {
@@ -76,4 +91,16 @@
 	letter-spacing: -0.03em;
 	text-align: center;
 	color: #dadad8;
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 14px;
+		line-height: 20px;
+		max-width: 320px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 12px;
+		line-height: 17px;
+		max-width: 280px;
+	}
 }

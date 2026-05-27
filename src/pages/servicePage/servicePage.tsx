@@ -107,7 +107,10 @@ const SERVICES: Record<string, ServiceData> = {
 	launch: {
 		title: 'Launch',
 		tagline: 'Built for founders who move fast',
-		taglineWidth: '20%',
+		// Fallback value; the actual rendered width is controlled by
+		// `.tagline_launch` in the SCSS module which overrides with a
+		// viewport-driven responsive ladder.
+		taglineWidth: '25%',
 		feature: {
 			label: 'MVP as a Service',
 			title: 'MaaS',
@@ -119,7 +122,14 @@ const SERVICES: Record<string, ServiceData> = {
 					you.
 				</>
 			),
-			descriptionWidth: '28%',
+			// Fixed pixel width capped at parent width — keeps the line
+			// breaks identical across viewports (28% of parent would
+			// reflow every time the viewport changed). Tuned to 560px
+			// so the wrap matches the design: "Validate fast, ship with
+			// confidence" / "and build a foundation that" / "scales with
+			// you." Below ~600px viewport the container shrinks
+			// naturally and the wrap adapts; above that it's stable.
+			descriptionWidth: 'min(560px, 100%)',
 			gradient: 'radial-gradient(60.15% 76.37% at 50% 57.64%, #160FFD 1.44%, #D0CFFE 98.08%)',
 		},
 		capabilities: {
@@ -339,7 +349,13 @@ const SERVICES: Record<string, ServiceData> = {
 		title: 'Evolve',
 		tagline: "Systems that work harder, so your team doesn't have to.",
 		taglineItalic: true,
-		taglineWidth: '35%',
+		// Fixed pixel width capped at parent — keeps the 2-line wrap
+		// ("Systems that work harder, so / your team doesn't have to.")
+		// stable across all viewports. Below ~900px viewport the
+		// container shrinks naturally and the wrap adapts; above that
+		// it's locked. `.tagline_evolve` only handles font-size at
+		// mobile breakpoints — the width is fully controlled here.
+		taglineWidth: 'min(630px, 100%)',
 		feature: {
 			label: 'Tech',
 			title: 'Advanced Technology',
@@ -347,7 +363,13 @@ const SERVICES: Record<string, ServiceData> = {
 			titleLineHeight: '86%',
 			description:
 				'Your product works. Now make it think. HUMO integrates AI and automation into existing systems so your team does less of the repetitive and more of the irreplaceable.',
-			descriptionWidth: '39%',
+			// Fixed pixel width capped at parent — locks the 4-line wrap
+			// ("Your product works. Now make it think." / "HUMO integrates
+			// AI and automation into" / "existing systems so your team does
+			// less of" / "the repetitive and more of the irreplaceable.")
+			// across viewports. Below ~800px viewport the container shrinks
+			// naturally and the text reflows; above that it's stable.
+			descriptionWidth: 'min(760px, 100%)',
 			gradient: 'radial-gradient(55.16% 70.02% at 50% 50%, #4C1200 1.44%, #FFD8CC 98.08%)',
 		},
 		capabilities: {
@@ -833,11 +855,16 @@ export function ServicePage() {
 						</div>
 					</div>
 				);
-			case 'subHero':
+			case 'subHero': {
+				// Per-slug class enables service-specific responsive width
+				// rules (e.g. `.tagline_launch` overrides the inline width
+				// with a viewport-driven ladder). Falls back to undefined →
+				// no extra class when no slug-specific rule exists.
+				const taglineSlugClass = slug ? classes[`tagline_${slug}`] : undefined;
 				return (
 					<div className={classes.subHero}>
 						<motion.p
-							className={`${classes.tagline} ${service.taglineItalic ? classes.italic : ''}`}
+							className={`${classes.tagline} ${taglineSlugClass ?? ''} ${service.taglineItalic ? classes.italic : ''}`}
 							style={{ width: service.taglineWidth, maxWidth: service.taglineWidth }}
 							initial={init}
 							animate={isActive ? anim : init}
@@ -851,10 +878,17 @@ export function ServicePage() {
 						</motion.p>
 					</div>
 				);
+			}
 			case 'featureTitle':
 			case 'feature2Title': {
 				const f = type === 'featureTitle' ? feature : feature2;
 				if (!f) return null;
+				// Per-slug class enables service-specific responsive font-size
+				// rules (e.g. `.featureTitle_evolve` adds a lg-breakpoint
+				// reduction). Mirrors the `.tagline_<slug>` pattern on the
+				// sub-hero. Falls back to undefined → no extra class when no
+				// slug-specific rule exists for the active service.
+				const titleSlugClass = slug ? classes[`featureTitle_${slug}`] : undefined;
 				return (
 					<div className={classes.featureHalf}>
 						<div className={classes.featureHalfInner}>
@@ -871,7 +905,7 @@ export function ServicePage() {
 								{f.label}
 							</motion.span>
 							<motion.h2
-								className={classes.featureTitle}
+								className={`${classes.featureTitle} ${titleSlugClass ?? ''}`}
 								style={{
 									fontSize: f.titleSize,
 									lineHeight: f.titleLineHeight,
@@ -894,10 +928,15 @@ export function ServicePage() {
 			case 'feature2Desc': {
 				const f = type === 'featureDesc' ? feature : feature2;
 				if (!f) return null;
+				// Per-slug class enables service-specific responsive font-size
+				// rules on the description (e.g. `.featureDescription_evolve`
+				// has a full font-size ladder for the longest body copy).
+				// Mirrors the slug-class pattern on the title / tagline.
+				const descSlugClass = slug ? classes[`featureDescription_${slug}`] : undefined;
 				return (
 					<div className={classes.featureHalf}>
 						<motion.p
-							className={classes.featureDescription}
+							className={`${classes.featureDescription} ${descSlugClass ?? ''}`}
 							style={{ width: f.descriptionWidth, maxWidth: f.descriptionWidth }}
 							initial={init}
 							animate={isActive ? anim : init}

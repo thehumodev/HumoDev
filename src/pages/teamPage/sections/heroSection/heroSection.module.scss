@@ -1,8 +1,9 @@
 @import '../../../../styles/variables.scss';
+@import '../../../../styles/sections.scss';
 
 .hero {
 	width: 100%;
-	min-height: 100vh;
+	min-height: 100dvh;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -10,6 +11,14 @@
 	// 20vh bottom padding biases the title above true center, leaving the
 	// requested whitespace below the main text only on this section.
 	padding: 70px 40px 20vh;
+
+	@media (max-width: $breakpoint-md) {
+		padding: 70px 24px 16vh;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 64px 16px 12vh;
+	}
 }
 
 .content {
@@ -21,14 +30,20 @@
 	gap: 10px;
 }
 
+// Two-tone eyebrow ("TEAM" + "HUMO") matching the about / services heroes.
+// The shared mixins handle the flex row layout, mono typography, and phone
+// breakpoint reductions — keeps the responsive behaviour identical across
+// all three pages.
 .eyebrow {
-	display: inline-block;
-	font-family: $ff-mono;
-	font-weight: $fw-medium;
-	font-size: 14px;
-	line-height: 17px;
-	text-transform: uppercase;
-	color: #acacac;
+	@include hero-eyebrow-row;
+}
+
+.eyebrowLabel {
+	@include hero-eyebrow-label;
+}
+
+.eyebrowBold {
+	@include hero-eyebrow-bold;
 }
 
 .heading {
@@ -41,10 +56,27 @@
 	letter-spacing: -0.05em;
 	text-align: center;
 	color: #ffffff;
+
+	// 72px desktop → 60px at ≤768 (md) → 48px at ≤600 (phone-lg). Passing
+	// the tablet size adds the md step from the shared mixin; without it
+	// the heading would jump from 72 straight to 48 at phone-lg and run
+	// awkwardly close to the edges at tablet widths.
+	@include hero-heading-mobile($mobile-size: 48px, $tablet-size: 60px);
+
+	@media (max-width: $breakpoint-phone-md) {
+		max-width: 320px;
+	}
+
+	// ≤420 — tighten further so the title wraps as
+	// "Three Founders," / "one Vision" instead of "Three Founders, one" /
+	// "Vision". 260 fits "Three Founders," (≈275px at 48px with the -0.05em
+	// letter-spacing) on the first line but is too narrow to also fit "one"
+	// after it, forcing the comma to be the line break.
+	@media (max-width: $breakpoint-phone-sm) {
+		max-width: 260px;
+	}
 }
 
-// inline-block lets framer-motion animate transform (y) and filter (blur) on
-// each word independently while keeping them inline in the heading flow.
 .word {
-	display: inline-block;
+	@include hero-word;
 }

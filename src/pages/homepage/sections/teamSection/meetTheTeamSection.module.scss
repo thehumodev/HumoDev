@@ -6,25 +6,35 @@
 	align-items: center;
 	justify-content: center;
 	gap: 50px;
-	// padding-top intentionally a touch less than the parent's padding-bottom (10vh)
-	// so the section sits slightly above true-center, matching the desired visual.
+	// padding-top biases this section slightly above the parent's true center.
+	// Parent now uses a fixed 100px padding-bottom (was 10vh) so the inner
+	// content is true-centered by default; this extra 7vh nudges the team
+	// cards a bit higher to feel more anchored.
 	padding: 7vh 40px 0;
 	width: 100%;
 	max-width: 940px;
 	margin: 0 auto;
 
-	// Real phones are short — once cards stack vertically (≤600px width), the
-	// 3 cards + header + gaps overflow on heights like 667-844px. Tighten the
-	// header-to-cards gap and the top padding on shorter viewports.
-	// Parent .sectionInner has padding-bottom: 10vh, so effective budget is
-	// ~90vh — these need to be tight.
-	@media (max-height: 850px) {
+	// Height-based ladder — once cards stack vertically (≤phone-lg width),
+	// 3 cards + header + gaps overflow on shorter viewports, so tighten the
+	// header-to-cards gap and padding aggressively at each height step.
+	@media (max-height: 1000px) {
+		gap: 24px;
+		padding-top: 3vh;
+	}
+
+	@media (max-height: 900px) {
 		gap: 16px;
 		padding-top: 2vh;
 	}
 
-	@media (max-height: 700px) {
+	@media (max-height: 800px) {
 		gap: 12px;
+		padding-top: 1vh;
+	}
+
+	@media (max-height: 700px) {
+		gap: 8px;
 		padding-top: 1vh;
 	}
 }
@@ -97,12 +107,20 @@
 		align-items: center;
 		gap: 24px;
 
-		@media (max-height: 850px) {
+		@media (max-height: 1000px) {
 			gap: 10px;
 		}
 
-		@media (max-height: 700px) {
+		@media (max-height: 900px) {
 			gap: 8px;
+		}
+
+		@media (max-height: 800px) {
+			gap: 6px;
+		}
+
+		@media (max-height: 700px) {
+			gap: 4px;
 		}
 	}
 }
@@ -128,14 +146,24 @@
 		width: 150px;
 		gap: 10px;
 
-		@media (max-height: 850px) {
-			width: 108px;
+		@media (max-height: 1000px) {
+			width: 130px;
 			gap: 6px;
 		}
 
-		@media (max-height: 700px) {
-			width: 92px;
+		@media (max-height: 900px) {
+			width: 114px;
+			gap: 5px;
+		}
+
+		@media (max-height: 800px) {
+			width: 100px;
 			gap: 4px;
+		}
+
+		@media (max-height: 700px) {
+			width: 86px;
+			gap: 3px;
 		}
 	}
 }
@@ -165,14 +193,24 @@
 		height: 188px;
 		border-radius: 12px;
 
-		@media (max-height: 850px) {
-			width: 108px;
-			height: 135px;
+		@media (max-height: 1000px) {
+			width: 130px;
+			height: 158px;
+		}
+
+		@media (max-height: 900px) {
+			width: 114px;
+			height: 138px;
+		}
+
+		@media (max-height: 800px) {
+			width: 100px;
+			height: 120px;
 		}
 
 		@media (max-height: 700px) {
-			width: 92px;
-			height: 115px;
+			width: 86px;
+			height: 102px;
 			border-radius: 10px;
 		}
 	}
@@ -194,6 +232,11 @@
 	color: #f2f2f2;
 	margin: 0;
 	text-align: center;
+	// Force single-line names — "Mayank Kumar" was wrapping at narrow card
+	// widths (≤108px). nowrap lets the name extend past the card's image
+	// width if needed; since it's center-aligned, the overflow reads as
+	// intentional rather than broken.
+	white-space: nowrap;
 
 	@media (max-width: $breakpoint-lg) {
 		font-size: 19px;

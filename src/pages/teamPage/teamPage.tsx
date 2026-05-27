@@ -5,6 +5,8 @@ import { Footer } from '@/components';
 import classes from './teamPage.module.scss';
 import {
 	FounderHeroSection,
+	FounderMKPSection,
+	FounderOKSection,
 	FounderPairSection,
 	HeroSection,
 	QuoteSection,
@@ -15,13 +17,32 @@ import {
 // and arrow keys advance one section at a time, footer reachable only from
 // the last section. Mirrors the established pattern across /services so the
 // team page feels native to the site rather than a one-off scroll page.
-const SECTIONS = [
+//
+// Two layouts depending on viewport width:
+//   • >1024 (PAIR_BREAKPOINT below): OK + MKP share a single split-screen
+//     section — 5 sections total.
+//   • ≤1024: each founder gets their own viewport like UQ does — 6 sections
+//     total, with OK and MKP rendered separately.
+const SECTIONS_PAIRED = [
 	HeroSection, // 0 — Three Founders, one Vision
 	QuoteSection, // 1 — "The gap between affordable and great…"
 	FounderHeroSection, // 2 — UQ alone (full-width)
 	FounderPairSection, // 3 — OK + MKP (split-screen)
 	TeamPhilosophySection, // 4 — "We care about what we build…"
 ] as const;
+
+const SECTIONS_SEPARATE = [
+	HeroSection, // 0 — Three Founders, one Vision
+	QuoteSection, // 1 — "The gap between affordable and great…"
+	FounderHeroSection, // 2 — UQ alone
+	FounderOKSection, // 3 — OK alone
+	FounderMKPSection, // 4 — MKP alone
+	TeamPhilosophySection, // 5 — "We care about what we build…"
+] as const;
+
+// Below this width the paired OK/MKP layout flips to separate full-width
+// sections — matches the layout cut in the Figma reference.
+const PAIR_BREAKPOINT = 1024;
 
 const WHEEL_THRESHOLD = 200;
 const TOUCH_THRESHOLD = 100;
@@ -45,7 +66,11 @@ const PARTIAL_FADE_AMOUNT = 0.3;
 //   3 FounderPairSection    — same + max delayOffset 0.15
 //   4 TeamPhilosophySection — INITIAL_DELAY 0.6 + last word delay 3.15 +
 //                              WORD_DURATION 0.6 (relative to mount)
-const SECTION_ENTRANCE_MS = [3310, 3600, 1600, 1750, 3750];
+const ENTRANCE_MS_PAIRED = [3310, 3600, 1600, 1750, 3750];
+
+// Mobile-separate layout — single-founder sections use the same timing as
+// FounderHeroSection (no pair stagger). TeamPhilosophy shifts to index 5.
+const ENTRANCE_MS_SEPARATE = [3310, 3600, 1600, 1600, 1600, 3750];
 
 type Phase = 'idle' | 'out' | 'in';
 
@@ -57,11 +82,26 @@ export function TeamPage() {
 	// to 'idle' after SECTION_ENTRANCE_MS[0] elapses.
 	const [phase, setPhase] = useState<Phase>('in');
 
+	// Tracks whether the page should use the paired (desktop) or separate
+	// (mobile) section layout. Flips when the viewport crosses
+	// PAIR_BREAKPOINT, which adds/removes a section from the array.
+	const [isPair, setIsPair] = useState<boolean>(() =>
+		typeof window !== 'undefined' ? window.innerWidth > PAIR_BREAKPOINT : true,
+	);
+	const SECTIONS = isPair ? SECTIONS_PAIRED : SECTIONS_SEPARATE;
+	const SECTION_ENTRANCE_MS = isPair ? ENTRANCE_MS_PAIRED : ENTRANCE_MS_SEPARATE;
+
 	const accumulatorRef = useRef(0);
 	const resetTimeoutRef = useRef<number | null>(null);
 	const touchStartRef = useRef<number | null>(null);
 	const activeRef = useRef(active);
 	const phaseRef = useRef(phase);
+	// SECTIONS and SECTION_ENTRANCE_MS swap with `isPair`; the wheel /
+	// keyboard / touch handlers below are registered once and capture their
+	// closures, so we route through refs to make sure they always see the
+	// current layout's values.
+	const sectionsLengthRef = useRef(SECTIONS.length);
+	const sectionEntranceMsRef = useRef(SECTION_ENTRANCE_MS);
 
 	useEffect(() => {
 		activeRef.current = active;
@@ -69,16 +109,39 @@ export function TeamPage() {
 	useEffect(() => {
 		phaseRef.current = phase;
 	}, [phase]);
+	useEffect(() => {
+		sectionsLengthRef.current = SECTIONS.length;
+		sectionEntranceMsRef.current = SECTION_ENTRANCE_MS;
+	}, [SECTIONS.length, SECTION_ENTRANCE_MS]);
+
+	// Watch viewport width and flip between layouts at PAIR_BREAKPOINT. When
+	// the array length shrinks (e.g. mobile → desktop), clamp `active` so it
+	// doesn't point past the end of the new array.
+	useEffect(() => {
+		const onResize = () => {
+			const nextIsPair = window.innerWidth > PAIR_BREAKPOINT;
+			setIsPair((prev) => (prev === nextIsPair ? prev : nextIsPair));
+		};
+		window.addEventListener('resize', onResize);
+		return () => window.removeEventListener('resize', onResize);
+	}, []);
+
+	useEffect(() => {
+		if (active >= SECTIONS.length) {
+			setActive(SECTIONS.length - 1);
+		}
+	}, [SECTIONS.length, active]);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
 		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[0] ?? 0);
 		const t = window.setTimeout(() => setPhase('idle'), lockMs);
 		return () => clearTimeout(t);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	const goTo = useCallback((next: number) => {
-		if (next < 0 || next >= SECTIONS.length) return;
+		if (next < 0 || next >= sectionsLengthRef.current) return;
 		if (next === activeRef.current) return;
 		if (phaseRef.current !== 'idle') return;
 
@@ -93,7 +156,7 @@ export function TeamPage() {
 
 		// Hold 'in' phase until the incoming section's entrance animation
 		// finishes — keeps scroll locked while text is still appearing.
-		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[next] ?? 0);
+		const lockMs = Math.max(FADE_IN_MS, sectionEntranceMsRef.current[next] ?? 0);
 		window.setTimeout(
 			() => {
 				setPhase('idle');
@@ -114,7 +177,7 @@ export function TeamPage() {
 			}
 
 			const curr = activeRef.current;
-			const atLast = curr >= SECTIONS.length - 1;
+			const atLast = curr >= sectionsLengthRef.current - 1;
 			// Past the last section OR already scrolled into the footer area —
 			// let the browser handle scroll naturally so the footer is reachable.
 			if ((atLast && e.deltaY > 0) || window.scrollY > 0) return;
@@ -162,7 +225,7 @@ export function TeamPage() {
 			}
 
 			const curr = activeRef.current;
-			const atLast = curr >= SECTIONS.length - 1;
+			const atLast = curr >= sectionsLengthRef.current - 1;
 
 			if (isDown) {
 				if (atLast || window.scrollY > 0) return;
@@ -193,7 +256,7 @@ export function TeamPage() {
 			}
 
 			const curr = activeRef.current;
-			const atLast = curr >= SECTIONS.length - 1;
+			const atLast = curr >= sectionsLengthRef.current - 1;
 			const delta = touchStartRef.current - e.touches[0].clientY;
 
 			if ((atLast && delta > 0) || window.scrollY > 0) {

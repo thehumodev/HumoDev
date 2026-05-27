@@ -1,6 +1,12 @@
+import type { MouseEvent } from 'react';
+import { useOpenContact } from '@/hooks';
 import classes from './footer.module.scss';
 
-type LinkItem = { label: string; href: string };
+type LinkItem = {
+	label: string;
+	href: string;
+	onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+};
 type Column = { title: string; links: LinkItem[] };
 
 const LEGAL_LINKS: LinkItem[] = [
@@ -51,6 +57,28 @@ const COLUMNS: Column[] = [
 ];
 
 export function Footer() {
+	const openContact = useOpenContact();
+
+	const columns: Column[] = COLUMNS.map((col) =>
+		col.title === 'Community'
+			? {
+					...col,
+					links: col.links.map((link) =>
+						link.label === 'Contact'
+							? {
+									...link,
+									href: '/contact',
+									onClick: (e) => {
+										e.preventDefault();
+										openContact();
+									},
+								}
+							: link,
+					),
+				}
+			: col,
+	);
+
 	return (
 		<footer className={classes.footer}>
 			<div className={classes.row}>
@@ -59,7 +87,7 @@ export function Footer() {
 					<ul className={classes.linkList}>
 						{LEGAL_LINKS.map((link) => (
 							<li key={link.label}>
-								<a href={link.href} className={classes.link}>
+								<a href={link.href} onClick={link.onClick} className={classes.link}>
 									{link.label}
 								</a>
 							</li>
@@ -67,13 +95,13 @@ export function Footer() {
 					</ul>
 				</div>
 				<div className={classes.navColumns}>
-					{COLUMNS.map((col) => (
+					{columns.map((col) => (
 						<div key={col.title} className={classes.column}>
 							<span className={classes.title}>{col.title}</span>
 							<ul className={classes.linkList}>
 								{col.links.map((link) => (
 									<li key={link.label}>
-										<a href={link.href} className={classes.link}>
+										<a href={link.href} onClick={link.onClick} className={classes.link}>
 											{link.label}
 										</a>
 									</li>

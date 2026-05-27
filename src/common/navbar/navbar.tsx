@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Button, Typography } from '@/components';
+import { useOpenContact } from '@/hooks';
 import classes from './navbar.module.scss';
 
 interface NavbarProps {
@@ -50,7 +52,39 @@ const HamburgerIcon = ({ open }: { open: boolean }) => (
 
 export function Navbar({ frosted = false, onService = false, buttonTint, instant = false }: NavbarProps) {
 	const navigate = useNavigate();
+	const openContact = useOpenContact();
 	const [menuOpen, setMenuOpen] = useState(false);
+	// Lags `menuOpen` by the drawer's close-transition duration (300ms) when
+	// closing — flips to true instantly on open. Used for everything that
+	// should stay in the "menu open" visual state until the drawer has fully
+	// slid off-screen: the navbar's logo/links/button stay hidden, the
+	// container stays flex-end, and the toggle icon stays as X. Without
+	// this, the navbar repopulates on click while the drawer is still
+	// visible, producing the flash the user reported.
+	const [menuVisuallyOpen, setMenuVisuallyOpen] = useState(false);
+	const DRAWER_TRANSITION_MS = 300;
+
+	// Bumped after every close-transition completes. Used as a React `key`
+	// on the drawer so the next open mounts a fresh DOM element with a
+	// fresh GPU compositing layer. Without this, Chrome reuses the same
+	// layer across opens and `backdrop-filter` stops sampling per-frame
+	// once the layer's neighborhood has been "stable" for a moment — the
+	// blur silently disappears during the clip-path animation on the 2nd+
+	// open. Remounting forces Chrome to treat each open as a brand new
+	// element it has never composited before.
+	const [drawerInstance, setDrawerInstance] = useState(0);
+
+	useEffect(() => {
+		if (menuOpen) {
+			setMenuVisuallyOpen(true);
+			return;
+		}
+		const t = setTimeout(() => {
+			setMenuVisuallyOpen(false);
+			setDrawerInstance((n) => n + 1);
+		}, DRAWER_TRANSITION_MS);
+		return () => clearTimeout(t);
+	}, [menuOpen]);
 
 	// Lock body scroll while the mobile menu is open so background content
 	// doesn't slide under the overlay when the user swipes / scrolls.
@@ -79,8 +113,9 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 	};
 
 	return (
+		<>
 		<div
-			className={`${classes.wrapper} ${frosted ? classes.frosted : ''} ${onService ? classes.onService : ''} ${instant ? classes.instant : ''}`}
+			className={`${classes.wrapper} ${frosted ? classes.frosted : ''} ${onService ? classes.onService : ''} ${instant ? classes.instant : ''} ${menuVisuallyOpen ? classes.menuOpen : ''}`}
 			style={buttonTint ? ({ '--button-tint': buttonTint } as React.CSSProperties) : undefined}
 		>
 			<div className={classes.container}>
@@ -114,7 +149,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 					</Typography>
 				</div>
 				<div className={classes.rightCluster}>
-					<Button size="md" className={classes.button} variant="pop-up">
+					<Button size="md" className={classes.button} variant="pop-up" onClick={openContact}>
 						Let's Talk
 					</Button>
 					<button
@@ -124,42 +159,62 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 						aria-expanded={menuOpen}
 						onClick={() => setMenuOpen((v) => !v)}
 					>
-						<HamburgerIcon open={menuOpen} />
+						<HamburgerIcon open={menuVisuallyOpen} />
 					</button>
 				</div>
 			</div>
-			<div
-				className={`${classes.mobileMenu} ${menuOpen ? classes.mobileMenuOpen : ''}`}
-				aria-hidden={!menuOpen}
-			>
-				<button
-					type="button"
-					className={classes.mobileLink}
-					onClick={() => go('/about')}
-				>
-					ABOUT
-				</button>
-				<button type="button" className={classes.mobileLink}>
-					PROJECTS<ExternalArrow />
-				</button>
-				<button
-					type="button"
-					className={classes.mobileLink}
-					onClick={() => go('/services')}
-				>
-					SERVICES
-				</button>
-				<button type="button" className={classes.mobileLink}>
-					PROCESS<ExternalArrow />
-				</button>
-				<button
-					type="button"
-					className={classes.mobileLink}
-					onClick={() => go('/team')}
-				>
-					TEAM
-				</button>
-			</div>
 		</div>
+			{typeof document !== 'undefined' &&
+				createPortal(
+					<div key={drawerInstance} className={classes.drawerLayer}>
+						<div
+							className={`${classes.scrim} ${menuOpen ? classes.scrimOpen : ''}`}
+							onClick={() => setMenuOpen(false)}
+							aria-hidden
+						/>
+						<div
+							className={`${classes.mobileMenu} ${menuOpen ? classes.mobileMenuOpen : ''}`}
+							aria-hidden={!menuOpen}
+						>
+							<img
+								src="../../../public/assets/icons/HumoLogo.svg"
+								alt="Humo Logo"
+								className={classes.drawerLogo}
+								aria-hidden
+							/>
+							<div className={classes.menuItems}>
+								<button
+									type="button"
+									className={classes.mobileLink}
+									onClick={() => go('/about')}
+								>
+									ABOUT
+								</button>
+								<button type="button" className={classes.mobileLink}>
+									PROJECTS<ExternalArrow />
+								</button>
+								<button
+									type="button"
+									className={classes.mobileLink}
+									onClick={() => go('/services')}
+								>
+									SERVICES
+								</button>
+								<button type="button" className={classes.mobileLink}>
+									PROCESS<ExternalArrow />
+								</button>
+								<button
+									type="button"
+									className={classes.mobileLink}
+									onClick={() => go('/team')}
+								>
+									TEAM
+								</button>
+							</div>
+						</div>
+					</div>,
+					document.body,
+				)}
+		</>
 	);
 }

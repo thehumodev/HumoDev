@@ -1,0 +1,663 @@
+@import '../../styles/variables.scss';
+
+.page {
+	min-height: 100dvh;
+	color: $text-primary;
+	display: flex;
+	flex-direction: column;
+}
+
+.main {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	// Top padding clears the fixed 70px navbar plus breathing room so the
+	// hero sits comfortably in the upper-middle of common viewport heights.
+	padding: 180px 40px 80px;
+	width: 100%;
+	box-sizing: border-box;
+
+	// Below the navbar's mobile-nav breakpoint (1046px), the navbar's
+	// container gaps clamp() down (170 → max 80) so its content cluster
+	// narrows along with the viewport. Mirror that by scaling .main's
+	// horizontal padding so the hero's left/right edges track the navbar's
+	// outer edges across the 768–1046 range. The formula gives ≈139px at
+	// 1046vw (matching the navbar's margin right at the breakpoint) and
+	// linearly drops toward the 40px floor as the viewport shrinks.
+	@media (max-width: $breakpoint-mobile-nav) {
+		padding: 160px clamp(40px, calc(42vw - 280px), 170px) 70px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		padding: 140px 24px 60px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		padding: 120px 24px 48px;
+	}
+}
+
+// Two-column hero — form content on the left (left-aligned),
+// persistent contact links on the right (right-aligned). Stacks
+// vertically below the md breakpoint.
+//
+// Max-width matches the navbar's natural cluster width (logo + nav links +
+// Let's Talk button, separated by 170px gaps) so the contact page's left
+// and right edges line up with the navbar's leftmost/rightmost elements.
+.hero {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 60px;
+	width: 100%;
+	max-width: 960px;
+
+	// Below the navbar's mobile-nav breakpoint, drop the fixed max-width
+	// and let .main's responsive padding define the hero width — that's
+	// what keeps the hero's edges aligned with the navbar's edges as the
+	// navbar's cluster shrinks via its own clamp().
+	@media (max-width: $breakpoint-mobile-nav) {
+		max-width: none;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 60px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 40px;
+	}
+}
+
+// Left column — eyebrow → step content (heading, form, controls).
+.mainCol {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 50px;
+	flex: 1 1 0;
+	min-width: 0;
+
+	@media (max-width: $breakpoint-md) {
+		gap: 36px;
+		width: 100%;
+		flex: 1 1 auto;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 28px;
+	}
+}
+
+// ---- Eyebrow ------------------------------------------------------------
+.eyebrow {
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 10px;
+	font-family: $ff-mono;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 12px;
+		line-height: 14px;
+	}
+}
+
+.eyebrowLabel {
+	font-weight: $fw-medium;
+	color: $neutral-200;
+}
+
+.eyebrowBold {
+	font-weight: $fw-semibold;
+	color: $neutral-100;
+}
+
+// ---- Step / success wrap (animated containers) --------------------------
+.stepWrap,
+.successWrap {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 50px;
+	width: 100%;
+
+	@media (max-width: $breakpoint-md) {
+		gap: 36px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 28px;
+	}
+}
+
+.heroHeading {
+	font-family: $ff-heading-primary;
+	font-weight: 400;
+	font-size: 72px;
+	line-height: 110%;
+	letter-spacing: -0.05em;
+	color: $neutral-100;
+	text-align: left;
+	margin: 0;
+	max-width: 700px;
+
+	// Step down at the navbar's mobile-nav breakpoint (1046) rather than
+	// the design system's $breakpoint-lg (1024) — between 1024 and 1046
+	// the navbar has already tightened its gaps and the hero has shrunk,
+	// so the 72px heading runs out of room and wraps awkwardly. Drop it
+	// to 60px the moment the layout enters its tightened state.
+	@media (max-width: $breakpoint-mobile-nav) {
+		font-size: 60px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 48px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 40px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 32px;
+	}
+}
+
+// ---- Form column --------------------------------------------------------
+// Single-input column. The contact column (email + socials) lives outside
+// the step animation at the bottom of the hero so it persists across step
+// changes and the success state.
+.formColumn {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	max-width: 302px;
+}
+
+// Textarea step needs more horizontal room than single-line inputs —
+// otherwise the message wraps every ~5 words and reads as a thin column.
+.formColumnWide {
+	max-width: 520px;
+}
+
+// Right column — persistent contact info, right-aligned, anchored to the
+// bottom of the hero so it sits flush with the bottom of the left column's
+// final element (the Next button) rather than floating up next to the
+// eyebrow.
+.contactColumn {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 14px;
+	flex: 0 0 auto;
+	align-self: flex-end;
+
+	@media (max-width: $breakpoint-md) {
+		// Below the desktop breakpoint the hero stacks, so this column
+		// becomes a bottom row aligned to the right edge of the page.
+		align-self: auto;
+		align-items: flex-end;
+		width: 100%;
+	}
+}
+
+.contactEmail {
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: $neutral-100;
+	text-decoration: none;
+	width: fit-content;
+	transition: color 0.2s ease;
+
+	&:hover {
+		color: $accent-brand-200;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 14px;
+		line-height: 20px;
+	}
+}
+
+.socials {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	justify-content: flex-end;
+	gap: 16px;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 12px;
+	}
+}
+
+.socialLink {
+	font-family: $ff-mono;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+	color: $neutral-500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color 0.2s ease;
+	mix-blend-mode: plus-lighter;
+
+	&:hover {
+		color: $neutral-100;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 12px;
+		line-height: 14px;
+	}
+}
+
+// ---- Field (input / textarea / choices) ---------------------------------
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.label {
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 21px;
+	letter-spacing: -0.03em;
+	color: $neutral-500;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 12px;
+		line-height: 18px;
+	}
+}
+
+.input,
+.textarea {
+	width: 100%;
+	background: $neutral-800;
+	border: 1px solid $neutral-600;
+	border-radius: 6px;
+	padding: 8px 12px;
+	font-family: $ff-mono;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 17px;
+	color: $neutral-100;
+	box-sizing: border-box;
+	transition:
+		border-color 0.2s ease,
+		background 0.2s ease;
+
+	// Placeholder strings are already uppercase in the STEPS array (e.g.
+	// "ENTER YOUR NAME HERE") and `text-transform: uppercase` here
+	// guarantees they stay that way regardless of source. Crucially the
+	// rule is scoped to the placeholder so the user's typed text keeps
+	// its natural case.
+	&::placeholder {
+		color: $neutral-600;
+		text-transform: uppercase;
+	}
+
+	&:hover {
+		border-color: $neutral-500;
+	}
+
+	&:focus {
+		outline: none;
+		border-color: $accent-brand-300;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 12px;
+		line-height: 14px;
+		padding: 8px 10px;
+	}
+}
+
+.textarea {
+	resize: vertical;
+	min-height: 140px;
+	padding: 10px 12px;
+	line-height: 22px;
+}
+
+// Radio-style choice list — used for project type and engagement model.
+.choices {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.choice {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 12px;
+	background: $neutral-800;
+	border: 1px solid $neutral-700;
+	border-radius: 6px;
+	padding: 12px 14px;
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		background 0.2s ease;
+	text-align: left;
+
+	&:hover {
+		border-color: $neutral-500;
+	}
+}
+
+.choiceSelected {
+	border-color: $accent-brand-300;
+	background: rgba(91, 87, 253, 0.08);
+
+	&:hover {
+		border-color: $accent-brand-300;
+	}
+}
+
+.choiceRadio {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 1.5px solid $neutral-500;
+	flex-shrink: 0;
+	position: relative;
+	transition: border-color 0.2s ease;
+}
+
+.choiceRadioFilled {
+	border-color: $accent-brand-300;
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: $accent-brand-300;
+		transform: translate(-50%, -50%);
+	}
+}
+
+.choiceLabel {
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 21px;
+	letter-spacing: -0.03em;
+	color: $neutral-200;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 13px;
+		line-height: 18px;
+	}
+}
+
+.helperText {
+	font-family: $ff-body;
+	font-weight: 400;
+	font-size: 12px;
+	line-height: 18px;
+	color: $neutral-500;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 11px;
+		line-height: 16px;
+	}
+}
+
+.errorText {
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 12px;
+	line-height: 18px;
+	color: $accent-error-300;
+	text-align: center;
+	margin: 0;
+}
+
+// ---- Controls (progress + next/submit) ----------------------------------
+// `margin-top` adds extra space on top of the `.stepWrap` gap so the input
+// row breathes before the progress dots / button begin.
+.controls {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	margin-top: 40px;
+	width: 100%;
+
+	@media (max-width: $breakpoint-md) {
+		margin-top: 20px;
+	}
+}
+
+// Tiny circle dots — only the active one expands and brightens. Done dots
+// sit at a mid-gray to show progression; future dots stay dim.
+.progress {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+}
+
+.progressDot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: $neutral-700;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+	transition:
+		background 0.3s ease,
+		width 0.3s ease,
+		height 0.3s ease,
+		border-radius 0.3s ease;
+
+	&:hover:not(:disabled) {
+		background: $neutral-500;
+	}
+
+	&:focus-visible {
+		outline: 2px solid $accent-brand-300;
+		outline-offset: 3px;
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+	}
+}
+
+.progressDotDone {
+	background: $neutral-500;
+
+	&:hover:not(:disabled) {
+		background: $neutral-300;
+	}
+}
+
+// Active dot is elongated horizontally — pill shape, height matches the
+// other dots so the row stays vertically aligned, width expands so it
+// reads as the current step at a glance.
+.progressDotActive {
+	width: 22px;
+	height: 6px;
+	border-radius: 3px;
+	background: $neutral-200;
+	cursor: default;
+
+	&:hover:not(:disabled) {
+		background: $neutral-200;
+	}
+}
+
+// Default Next button — ghost styling. Bright blue treatment is reserved
+// for the final-step submit via `.nextBtnSubmit`.
+.nextBtn {
+	background: transparent;
+	border: 1px solid $neutral-700;
+	border-radius: 7px;
+	padding: 9px 20px;
+	color: $neutral-500;
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 14px;
+	letter-spacing: -0.03em;
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		color 0.2s ease,
+		background 0.2s ease;
+
+	&:hover:not(:disabled) {
+		border-color: $neutral-500;
+		color: $neutral-100;
+	}
+
+	&:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 12px;
+		padding: 8px 16px;
+	}
+}
+
+// Final-step submit — only this state earns the brand color.
+.nextBtnSubmit {
+	background: $accent-brand-400;
+	border-color: transparent;
+	color: $neutral-100;
+
+	&:hover:not(:disabled) {
+		background: $accent-brand-300;
+		border-color: transparent;
+		color: $neutral-100;
+	}
+
+	&:disabled {
+		background: $neutral-700;
+		border-color: transparent;
+		color: $neutral-500;
+		opacity: 1;
+	}
+}
+
+// Submitting state — distinguish "I clicked Send" from "disabled because
+// validation failed". Applies on top of `.nextBtnSubmit`.
+.nextBtn[aria-busy='true'] {
+	background: $accent-brand-300;
+	border-color: transparent;
+	color: $neutral-100;
+	cursor: progress;
+	opacity: 0.85;
+}
+
+// ---- Success state ------------------------------------------------------
+.successText {
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 16px;
+	line-height: 24px;
+	letter-spacing: -0.03em;
+	color: $neutral-200;
+	text-align: center;
+	margin: 0;
+	max-width: 520px;
+
+	strong {
+		color: $neutral-100;
+		font-weight: 600;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 14px;
+		line-height: 22px;
+	}
+}
+
+.summaryList {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+	max-width: 460px;
+}
+
+.summaryRow {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 12px 16px;
+	background: rgba(20, 20, 24, 0.5);
+	border: 1px solid $neutral-700;
+	border-radius: 6px;
+}
+
+.summaryKey {
+	font-family: $ff-mono;
+	font-weight: 500;
+	font-size: 11px;
+	line-height: 14px;
+	letter-spacing: $ls-mono-sm;
+	text-transform: uppercase;
+	color: $neutral-500;
+}
+
+.summaryValue {
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 14px;
+	line-height: 20px;
+	color: $neutral-200;
+	word-break: break-word;
+}
+
+.restartBtn {
+	background: transparent;
+	border: 1px solid $neutral-700;
+	border-radius: 7px;
+	padding: 9px 20px;
+	color: $neutral-200;
+	font-family: $ff-body;
+	font-weight: 500;
+	font-size: 14px;
+	letter-spacing: -0.03em;
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		color 0.2s ease;
+
+	&:hover {
+		border-color: $neutral-500;
+		color: $neutral-100;
+	}
+}
+

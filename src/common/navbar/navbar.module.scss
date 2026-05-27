@@ -32,10 +32,79 @@
 	}
 }
 
+// Fully see-through navbar — no tint, only a backdrop blur. The blur is
+// stronger than it would otherwise need to be (16px vs the previous 10px)
+// to keep the bar visually present without leaning on a dark fill for
+// contrast against bright page content behind.
 .frosted {
-	background: rgba(0, 0, 0, 0.1);
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
+	background: transparent;
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+}
+
+// When the mobile menu is open, hide the Let's Talk button and disable the
+// navbar's own backdrop blur — the drawer already applies its own backdrop
+// blur over the same top strip, and stacking them would re-blur an already-
+// blurred output, producing a visibly stronger smear at the top edge.
+//
+// The HUMO logo's visibility depends on the drawer's width:
+//   • At ≤420px the drawer is full-screen (100vw), so the logo persists
+//     and reads as a fixed brand element layered over the drawer.
+//   • Above 420px the drawer is 80vw and the logo sits in the uncovered
+//     left strip — there, the logo fades out on open and fades back in on
+//     close so it doesn't compete with the drawer content alongside it.
+//     The fade-out is a snap (transition: none) and the fade-in comes from
+//     the base `.logo` rule's `transition: opacity 0.3s ease`, matching the
+//     Let's Talk button's open/close timing exactly.
+.menuOpen {
+	background: transparent !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+
+	// `linkContainer` is already display:none at mobile widths via the
+	// breakpoint rules. The Let's Talk button fades out at every drawer
+	// width — it would otherwise sit on top of the drawer content.
+	.button {
+		opacity: 0 !important;
+		pointer-events: none !important;
+		transition: none !important;
+	}
+
+	// Logo only fades out when the drawer is 80vw (above the phone-sm
+	// breakpoint). At ≤phone-sm the drawer fills the viewport, so the
+	// logo stays visible as a header element layered over the drawer.
+	@media (min-width: ($breakpoint-phone-sm + 1px)) {
+		.logo {
+			opacity: 0 !important;
+			pointer-events: none !important;
+			transition: none !important;
+		}
+	}
+}
+
+// Drawer's own logo — anchored to the drawer's top-left so it slides in
+// with the panel via the parent's clip-path animation. Vertically aligned
+// with the navbar's close (X) button above.
+//
+// Visibility is the exact inverse of the navbar logo's fade in `.menuOpen`:
+//   • At >420px the drawer is 80vw, the navbar logo fades out, and this
+//     logo takes over — anchored inside the drawer's left edge so it
+//     reads as the drawer's own header alongside the close X.
+//   • At ≤420px the drawer fills the viewport and the navbar logo persists
+//     at the same coordinate; hide this copy to avoid the double render +
+//     cross-fade flicker that used to happen on every open/close.
+.drawerLogo {
+	position: absolute;
+	top: 25px;
+	left: 24px;
+	width: 80px;
+	height: 20px;
+	pointer-events: none;
+	mix-blend-mode: luminosity;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		display: none;
+	}
 }
 
 .mainContainer {
@@ -46,6 +115,11 @@
 
 .container {
 	position: relative;
+	// Above the drawer (z-index 1) and scrim (z-index 0) so the hamburger
+	// toggle stays clickable in its original top-right position even when
+	// the drawer is open. The drawer slides in behind the toggle, so the
+	// icon doesn't visually shift — it just morphs from hamburger to X.
+	z-index: 2;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -57,6 +131,7 @@
 
 .logo {
 	mix-blend-mode: luminosity;
+	transition: opacity 0.3s ease;
 }
 
 .linkContainer {
@@ -86,7 +161,9 @@
 	padding: 8px 16px !important;
 	font-size: 14px !important;
 	color: $neutral-200 !important;
-	transition: background 1s ease !important;
+	transition:
+		background 1s ease,
+		opacity 0.3s ease !important;
 }
 
 // Right cluster wraps the Let's Talk button + the mobile hamburger so they
@@ -107,14 +184,17 @@
 	padding: 0;
 	background: transparent;
 	border: none;
+	outline: none;
 	color: $neutral-500;
 	cursor: pointer;
 	transition: color 0.2s ease;
 	mix-blend-mode: plus-lighter;
 
 	&:hover,
+	&:focus,
 	&:focus-visible {
 		color: $neutral-200;
+		outline: none;
 	}
 }
 
@@ -122,41 +202,123 @@
 	color: $neutral-200;
 }
 
-// Mobile menu panel — slides down from below the navbar when the hamburger
-// is toggled. Hidden by default on every viewport; only the .mobileMenuOpen
-// class shows it. Stays display:none on desktop so it can't be revealed by
-// devtools tinkering.
+// Portal layer — wraps the scrim + drawer when they're rendered into
+// document.body via createPortal. Sits below the navbar (z-index 100) so
+// the navbar's hamburger toggle remains on top, but above all page
+// content. Pulling the drawer out of the navbar's subtree isolates its
+// compositing layer from the wrapper's class-change transitions, which
+// is what was causing `backdrop-filter` to stop sampling between opens.
+.drawerLayer {
+	position: fixed;
+	inset: 0;
+	z-index: 99;
+	pointer-events: none;
+}
+
+// Scrim — fully transparent surface that only exists to capture
+// tap-to-close clicks on the uncovered area. No dimming, no blur — the
+// page behind the drawer reads as-is. Sits below the drawer in the
+// stacking order.
+.scrim {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100dvh;
+	background: transparent;
+	z-index: 0;
+	pointer-events: none;
+}
+
+.scrimOpen {
+	pointer-events: auto;
+}
+
+// Mobile menu drawer — slides in from the right edge when the hamburger
+// is toggled. Anchored to the right with `right: 0` and slid off-screen
+// by transforming 100% of its own width to the right; the slide animation
+// is a single transform on the drawer itself (no opacity/visibility games).
 .mobileMenu {
 	display: none;
 	position: fixed;
-	top: 70px;
-	left: 0;
+	top: 0;
 	right: 0;
-	bottom: 0;
+	height: 100dvh;
+	// Responsive width ladder. The drawer's `right: 0` anchor keeps its
+	// right edge at the viewport's right edge, so the close-X (which sits
+	// at the navbar's existing top-right corner via `.menuToggle`) lines
+	// up with the drawer's top-right at every breakpoint.
+	width: 50vw;
+
+	@media (max-width: $breakpoint-md) {
+		width: 80vw;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		width: 100vw;
+	}
+
 	flex-direction: column;
 	align-items: center;
-	justify-content: flex-start;
-	gap: 28px;
+	justify-content: center;
+	gap: 56px;
 	padding: 48px 24px;
-	background: rgba(0, 0, 0, 0.92);
-	backdrop-filter: blur(16px);
-	-webkit-backdrop-filter: blur(16px);
-	z-index: 99;
+	box-sizing: border-box;
+	// Pure frosted-glass — fully see-through with only a backdrop blur, no
+	// dark fill. The blur is bumped to 32px (was 24px with a 30% black fill)
+	// so the page content behind stays softly diffused for legibility of the
+	// menu items without any darkening of the panel.
+	background: transparent;
+	backdrop-filter: blur(32px);
+	-webkit-backdrop-filter: blur(32px);
+	// Stacks above the scrim (z-index 0) and below the container
+	// (z-index 2) so the navbar's hamburger toggle stays on top.
+	z-index: 1;
+	// Reveal animation via clip-path rather than translateX. Animating a
+	// transform on the same element that has backdrop-filter causes the
+	// browser to rasterize the panel (with its initial backdrop sample)
+	// and translate the raster — so during the slide-in the glass effect
+	// looks "kind of black" and only snaps to a proper blur after the
+	// transform settles. Clip-path keeps the element statically
+	// positioned: its backdrop sample updates per frame because the
+	// panel itself never moves, only its visible region grows from right
+	// to left.
+	clip-path: inset(0 0 0 100%);
+	transition: clip-path 0.3s ease;
+	// Pin the drawer onto its own GPU compositing layer permanently. A
+	// static `translateZ(0)` (no animation) promotes the element, and
+	// `will-change` keeps the browser from de-optimizing it when nothing
+	// else on the page is animating. Without this, Chrome would fold the
+	// drawer back into a shared raster layer between re-opens, and the
+	// `backdrop-filter` would stop sampling per-frame — the symptom the
+	// user reported: blur works the first open, then on subsequent opens
+	// (after the navbar fade has settled) the blur is missing during the
+	// slide-in and only appears once the clip-path settles.
+	transform: translateZ(0);
+	will-change: clip-path, backdrop-filter;
+	// Drop the drawer into its own stacking + filter root so its
+	// backdrop-filter region is bounded to itself rather than being
+	// influenced by ancestor compositing decisions.
+	isolation: isolate;
 	pointer-events: none;
-	opacity: 0;
-	transition:
-		opacity 0.25s ease,
-		visibility 0s linear 0.25s;
-	visibility: hidden;
+	// Crisper text rasterization on retina displays during the compositing
+	// pass — also helps the items render sharply through the animation.
+	-webkit-font-smoothing: antialiased;
 }
 
 .mobileMenuOpen {
-	opacity: 1;
+	clip-path: inset(0 0 0 0%);
 	pointer-events: auto;
-	visibility: visible;
-	transition:
-		opacity 0.25s ease,
-		visibility 0s linear 0s;
+}
+
+// Items wrapper — left-aligns the items along a shared left edge while
+// remaining centered as a block within the drawer (because its parent
+// `.mobileMenu` uses `align-items: center`).
+.menuItems {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 56px;
 }
 
 .mobileLink {
@@ -168,8 +330,8 @@
 	cursor: pointer;
 	font-family: $ff-mono;
 	font-weight: $fw-medium;
-	font-size: 16px;
-	line-height: 19px;
+	font-size: 18px;
+	line-height: 22px;
 	letter-spacing: $ls-mono-md;
 	text-transform: uppercase;
 	color: $neutral-200;
@@ -179,6 +341,16 @@
 	&:hover,
 	&:focus-visible {
 		color: #ffffff;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 16px;
+		line-height: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 14px;
+		line-height: 18px;
 	}
 }
 
@@ -214,6 +386,10 @@
 
 	.mobileMenu {
 		display: flex;
+	}
+
+	.scrim {
+		display: block;
 	}
 
 	.button {

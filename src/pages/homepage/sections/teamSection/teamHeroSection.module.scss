@@ -8,6 +8,12 @@
 	text-align: center;
 	padding: 0 40px;
 	width: 100%;
+
+	// At ≤360px remove the 40px side gutter so the heading can use the full
+	// viewport width — at this size every pixel of horizontal room counts.
+	@media (max-width: $breakpoint-phone-xs) {
+		padding: 0;
+	}
 }
 
 .heading {
@@ -23,6 +29,25 @@
 	@media (max-width: $breakpoint-xl-lg) {
 		font-size: 56px;
 		max-width: 600px;
+	}
+
+	// At ≤640px drop the heading size — 56px is too dominant at sm-tablet
+	// widths and the longer phrase wraps into too many lines.
+	@media (max-width: $breakpoint-sm) {
+		font-size: 40px;
+		max-width: 480px;
+	}
+
+	// At ≤500px tighten again for phone widths.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 32px;
+		max-width: 360px;
+	}
+
+	// At ≤420px tighten further for standard mobile widths.
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 26px;
+		max-width: 300px;
 	}
 }
 

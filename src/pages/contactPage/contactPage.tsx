@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from '@/common';
-import { Footer } from '@/components';
 import classes from './contactPage.module.scss';
 import {
 	submitContactForm,
@@ -51,7 +50,7 @@ const STEPS: Step[] = [
 	{
 		key: 'name',
 		kind: 'input',
-		heading: "Let's start with your name.",
+		heading: "Let's build something.",
 		label: 'Name',
 		placeholder: 'ENTER YOUR NAME HERE',
 		inputType: 'text',
@@ -139,6 +138,43 @@ const ENGAGEMENT_LABELS: Record<string, string> = Object.fromEntries(
 	(STEPS.find((s) => s.key === 'engagement') as ChoiceStep).options.map((o) => [o.value, o.label]),
 );
 
+// Contact column — same email + social links across every step + the
+// success state, so it lives outside the step-animated content as a
+// persistent bottom block.
+const ContactColumn = () => (
+	<div className={classes.contactColumn}>
+		<a href="mailto:hello@humodev.com" className={classes.contactEmail}>
+			hello@humodev.com
+		</a>
+		<div className={classes.socials}>
+			<a
+				href="https://linkedin.com/company/humodev"
+				target="_blank"
+				rel="noopener noreferrer"
+				className={classes.socialLink}
+			>
+				LinkedIn ↗
+			</a>
+			<a
+				href="https://instagram.com/humodev"
+				target="_blank"
+				rel="noopener noreferrer"
+				className={classes.socialLink}
+			>
+				Instagram ↗
+			</a>
+			<a
+				href="https://x.com/humodev"
+				target="_blank"
+				rel="noopener noreferrer"
+				className={classes.socialLink}
+			>
+				X ↗
+			</a>
+		</div>
+	</div>
+);
+
 // ---- Page ---------------------------------------------------------------
 export function ContactPage() {
 	const [stepIndex, setStepIndex] = useState(0);
@@ -159,15 +195,10 @@ export function ContactPage() {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-		const previousTitle = document.title;
-		document.title = 'Contact — HUMO';
-		return () => {
-			document.title = previousTitle;
-		};
 	}, []);
 
-	// Choice steps don't get autoFocus from an input element — pull focus to the
-	// first option so keyboard users can navigate without clicking first.
+	// Choice steps don't get autoFocus from an input element — pull focus to
+	// the first option so keyboard users can navigate without clicking first.
 	useEffect(() => {
 		if (step.kind === 'choice') {
 			firstChoiceRef.current?.focus();
@@ -177,15 +208,70 @@ export function ContactPage() {
 	const currentValue = formData[step.key];
 	const canAdvance = isStepValid(step, currentValue);
 	const isLastStep = stepIndex === TOTAL_STEPS - 1;
+	// All steps must be valid before the final submit fires — users can now
+	// jump steps via the stepper, so per-step validation is no longer enough.
+	const allStepsValid = useMemo(
+		() => STEPS.every((s) => isStepValid(s, formData[s.key])),
+		[formData],
+	);
+
+	// Personalized step headings — once the user enters their name we
+	// reference it in subsequent prompts; once the company is in, that
+	// takes priority for later steps. Each branch falls back gracefully
+	// so the headings still read fine if the user skips around via the
+	// stepper before filling earlier fields.
+	const heading = useMemo(() => {
+		const firstName = formData.name.trim().split(' ')[0];
+		const company = formData.company.trim();
+		switch (stepIndex) {
+			case 0:
+				return "Let's build something.";
+			case 1:
+				return firstName ? `Nice to meet you, ${firstName}.` : 'How can we reach you?';
+			case 2:
+				return firstName
+					? `Where are you building, ${firstName}?`
+					: 'Where are you building?';
+			case 3:
+				if (company) return `What are we making at ${company}?`;
+				if (firstName) return `What kind of project, ${firstName}?`;
+				return 'What kind of project?';
+			case 4:
+				if (company) return `How should we work together with ${company}?`;
+				if (firstName) return `How should we work together, ${firstName}?`;
+				return 'How would you like to work together?';
+			case 5:
+				if (company) return `Tell us about the work at ${company}.`;
+				if (firstName) return `Tell us about it, ${firstName}.`;
+				return 'Tell us about it.';
+			default:
+				return STEPS[stepIndex]?.heading ?? '';
+		}
+	}, [stepIndex, formData.name, formData.company]);
 
 	const updateField = (key: FieldKey, value: string) => {
 		setFormData((prev) => ({ ...prev, [key]: value }));
+	};
+
+	const handleStepClick = (target: number) => {
+		if (submitting || target === stepIndex) return;
+		setSubmitError(null);
+		setStepIndex(target);
 	};
 
 	const handleNext = async () => {
 		if (!canAdvance || submitting) return;
 		if (!isLastStep) {
 			setStepIndex((i) => i + 1);
+			return;
+		}
+
+		// On the last step the user may have arrived via a stepper click
+		// without filling earlier steps. Bounce them to the first invalid
+		// step instead of submitting incomplete data.
+		if (!allStepsValid) {
+			const firstInvalid = STEPS.findIndex((s) => !isStepValid(s, formData[s.key]));
+			if (firstInvalid !== -1) setStepIndex(firstInvalid);
 			return;
 		}
 
@@ -213,11 +299,6 @@ export function ContactPage() {
 		} finally {
 			setSubmitting(false);
 		}
-	};
-
-	const handleBack = () => {
-		if (stepIndex === 0) return;
-		setStepIndex((i) => i - 1);
 	};
 
 	const handleRestart = () => {
@@ -255,115 +336,58 @@ export function ContactPage() {
 		<div className={classes.page}>
 			<Navbar frosted instant />
 			<main className={classes.main}>
-				<div className={classes.card}>
-					<div className={classes.leftCol}>
-						<div className={classes.brandBlock}>
-							<div className={classes.eyebrow}>
-								<span className={classes.eyebrowLabel}>Contact</span>
-								<span className={classes.eyebrowBold}>HUMO</span>
-							</div>
-							<h1 className={classes.brandHeading}>We're listening.</h1>
+				<div className={classes.hero}>
+					<div className={classes.mainCol}>
+						<div className={classes.eyebrow}>
+							<span className={classes.eyebrowLabel}>Contact</span>
+							<span className={classes.eyebrowBold}>HUMO</span>
 						</div>
-						<div className={classes.contextBlock}>
-							<p className={classes.description}>
-								Share what you have — sketches, decks, raw ideas. We'll come back within a day with
-								thoughts, questions, and how we'd approach it.
-							</p>
-							<div className={classes.contactInfo}>
-								<a href="mailto:hello@humodev.com" className={classes.contactEmail}>
-									hello@humodev.com
-								</a>
-								<div className={classes.socials}>
-									<a
-										href="https://linkedin.com/company/humodev"
-										target="_blank"
-										rel="noopener noreferrer"
-										className={classes.socialLink}
-									>
-										LinkedIn ↗
-									</a>
-									<a
-										href="https://instagram.com/humodev"
-										target="_blank"
-										rel="noopener noreferrer"
-										className={classes.socialLink}
-									>
-										Instagram ↗
-									</a>
-									<a
-										href="https://x.com/humodev"
-										target="_blank"
-										rel="noopener noreferrer"
-										className={classes.socialLink}
-									>
-										X ↗
-									</a>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<div className={classes.rightCol}>
-						{!submitted && (
-							<div className={classes.progress} aria-hidden>
-								{STEPS.map((_, i) => (
-									<span
-										key={i}
-										className={`${classes.progressDot} ${
-											i < stepIndex
-												? classes.progressDotDone
-												: i === stepIndex
-													? classes.progressDotActive
-													: ''
-										}`}
-									/>
-								))}
-							</div>
-						)}
 
 						<AnimatePresence mode="wait" initial={false}>
 							{submitted ? (
-								<motion.div
-									key="success"
-									className={classes.successWrap}
-									initial={{ opacity: 0, y: 8 }}
-									animate={{ opacity: 1, y: 0 }}
-									exit={{ opacity: 0, y: -8 }}
-									transition={{ duration: 0.25, ease: 'easeOut' }}
-								>
-									<h2 className={classes.successHeading}>Thanks, {formData.name.split(' ')[0]}.</h2>
-									<p className={classes.successText}>
-										We'll be in touch at <strong>{formData.email}</strong> within a day. Here's what
-										you sent:
-									</p>
-									<ul className={classes.summaryList}>
-										{summary.map((row) => (
-											<li key={row.key} className={classes.summaryRow}>
-												<span className={classes.summaryKey}>{row.key}</span>
-												<span className={classes.summaryValue}>{row.value}</span>
-											</li>
-										))}
-									</ul>
-									<button type="button" className={classes.restartBtn} onClick={handleRestart}>
-										Send another →
-									</button>
-								</motion.div>
-							) : (
-								<motion.div
-									key={`step-${stepIndex}`}
-									initial={{ opacity: 0, y: 8 }}
-									animate={{ opacity: 1, y: 0 }}
-									exit={{ opacity: 0, y: -8 }}
-									transition={{ duration: 0.2, ease: 'easeOut' }}
-									className={classes.formBody}
-								>
-									<div className={classes.stepHeader}>
-										<span className={classes.stepCounter}>
-											Step {stepIndex + 1} of {TOTAL_STEPS}
-										</span>
-										<h2 className={classes.stepHeading}>{step.heading}</h2>
-									</div>
+							<motion.div
+								key="success"
+								className={classes.successWrap}
+								initial={{ opacity: 0, y: 8 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, y: -8 }}
+								transition={{ duration: 0.25, ease: 'easeOut' }}
+							>
+								<h1 className={classes.heroHeading}>
+									Thanks, {formData.name.split(' ')[0]}.
+								</h1>
+								<p className={classes.successText}>
+									We'll be in touch at <strong>{formData.email}</strong> within a day. Here's
+									what you sent:
+								</p>
+								<ul className={classes.summaryList}>
+									{summary.map((row) => (
+										<li key={row.key} className={classes.summaryRow}>
+											<span className={classes.summaryKey}>{row.key}</span>
+											<span className={classes.summaryValue}>{row.value}</span>
+										</li>
+									))}
+								</ul>
+								<button type="button" className={classes.restartBtn} onClick={handleRestart}>
+									Send another →
+								</button>
+							</motion.div>
+						) : (
+							<motion.div
+								key={`step-${stepIndex}`}
+								className={classes.stepWrap}
+								initial={{ opacity: 0, y: 8 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, y: -8 }}
+								transition={{ duration: 0.2, ease: 'easeOut' }}
+							>
+								<h1 className={classes.heroHeading}>{heading}</h1>
 
+								<div
+									className={`${classes.formColumn} ${
+										step.kind === 'textarea' ? classes.formColumnWide : ''
+									}`}
+								>
 									{step.kind === 'input' && (
 										<div className={classes.field}>
 											<label htmlFor={`field-${step.key}`} className={classes.label}>
@@ -407,7 +431,11 @@ export function ContactPage() {
 									)}
 
 									{step.kind === 'choice' && (
-										<div className={classes.field} role="radiogroup" aria-label={step.label}>
+										<div
+											className={classes.field}
+											role="radiogroup"
+											aria-label={step.label}
+										>
 											<span className={classes.label}>{step.label}</span>
 											<div className={classes.choices}>
 												{step.options.map((option, idx) => {
@@ -431,7 +459,9 @@ export function ContactPage() {
 																}`}
 															/>
 															<span>
-																<span className={classes.choiceLabel}>{option.label}</span>
+																<span className={classes.choiceLabel}>
+																	{option.label}
+																</span>
 																{option.description && (
 																	<>
 																		<br />
@@ -447,41 +477,58 @@ export function ContactPage() {
 											</div>
 										</div>
 									)}
+								</div>
 
-									{submitError && (
-										<p className={classes.errorText} role="alert">
-											{submitError}
-										</p>
-									)}
+								{submitError && (
+									<p className={classes.errorText} role="alert">
+										{submitError}
+									</p>
+								)}
 
-									<div className={classes.actions}>
-										<button
-											type="button"
-											className={classes.backBtn}
-											onClick={handleBack}
-											disabled={stepIndex === 0 || submitting}
-										>
-											← Back
-										</button>
-										<button
-											type="button"
-											className={classes.nextBtn}
-											onClick={handleNext}
-											disabled={!canAdvance || submitting}
-											aria-busy={submitting}
-										>
-											{submitting ? 'Sending…' : isLastStep ? 'Send →' : 'Next →'}
-										</button>
+								<div className={classes.controls}>
+									<div className={classes.progress} role="tablist" aria-label="Form steps">
+										{STEPS.map((s, i) => (
+											<button
+												key={i}
+												type="button"
+												className={`${classes.progressDot} ${
+													i < stepIndex
+														? classes.progressDotDone
+														: i === stepIndex
+															? classes.progressDotActive
+															: ''
+												}`}
+												onClick={() => handleStepClick(i)}
+												disabled={submitting}
+												aria-label={`Go to step ${i + 1}: ${s.label}`}
+												aria-current={i === stepIndex ? 'step' : undefined}
+											/>
+										))}
 									</div>
-								</motion.div>
-							)}
-						</AnimatePresence>
-					</div>
+
+									<button
+										type="button"
+										className={`${classes.nextBtn} ${
+											isLastStep ? classes.nextBtnSubmit : ''
+										}`}
+										onClick={handleNext}
+										disabled={
+											submitting ||
+											(isLastStep ? !allStepsValid : !canAdvance)
+										}
+										aria-busy={submitting}
+									>
+										{submitting ? 'Sending…' : isLastStep ? 'Send →' : 'Next →'}
+									</button>
+								</div>
+							</motion.div>
+						)}
+					</AnimatePresence>
 				</div>
-			</main>
-			<div className={classes.footerWrapper}>
-				<Footer />
+
+				<ContactColumn />
 			</div>
+		</main>
 		</div>
 	);
 }

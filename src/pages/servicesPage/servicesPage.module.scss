@@ -11,7 +11,7 @@
 	position: sticky;
 	top: 0;
 	width: 100vw;
-	height: 100vh;
+	height: 100dvh;
 	overflow: hidden;
 }
 
@@ -26,13 +26,21 @@
 	position: absolute;
 	inset: 0;
 	width: 100vw;
-	height: 100vh;
+	height: 100dvh;
 	overflow: hidden;
 	padding-top: 100px; // reserve space for fixed navbar
 }
 
 .sectionInner {
-	width: 50%;
+	// 50% used to leave ~315px of empty band on each side at 1263px and
+	// even more on wider monitors. The clamp scales the inner column with
+	// viewport — minimum 640 so desktops keep a usable column, maximum
+	// 1280 so very wide monitors don't stretch content into uncomfortably
+	// long lines. `min(100%, …)` is a safety net for viewports narrower
+	// than the 640 minimum: without it the inner would overflow the
+	// viewport (e.g. 640 on a 501px screen) and shift centered content
+	// off-screen.
+	width: min(100%, clamp(640px, 80%, 1280px));
 	height: 100%;
 	margin: 0 auto;
 	display: flex;

@@ -1,0 +1,116 @@
+@import 'variables.scss';
+
+// Shared section-level patterns. Repeated hero structures across pages
+// (aboutPage, teamPage, servicesPage) used to declare their own typography
+// + breakpoints inline — this partial centralises those rules so a single
+// edit propagates everywhere. Each page still owns its layout container
+// and copy-specific quirks (font-family, letter-spacing, max-width).
+
+// ---- Eyebrow ------------------------------------------------------------
+
+// Typography only — mono 14px uppercase with mobile reductions. Caller
+// controls display (flex row vs inline-block) and color since those vary:
+// some pages use a two-tone LABEL+BOLD row, team page uses a single tinted
+// span.
+@mixin hero-eyebrow-typography {
+	font-family: $ff-mono;
+	font-size: 14px;
+	line-height: 17px;
+	text-transform: uppercase;
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 12px;
+		line-height: 14px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 11px;
+		line-height: 13px;
+	}
+}
+
+// Full two-tone eyebrow row used by aboutPage and servicesPage heroes.
+// Renders as: <div .eyebrowRow><span .eyebrowLabel/><span .eyebrowBold/></div>
+// Apply on the outer row; pair with the two children mixins below.
+@mixin hero-eyebrow-row {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	@include hero-eyebrow-typography;
+
+	@media (max-width: $breakpoint-phone-md) {
+		gap: 8px;
+	}
+}
+
+@mixin hero-eyebrow-label {
+	font-weight: $fw-medium;
+	color: #acacac;
+}
+
+@mixin hero-eyebrow-bold {
+	font-weight: $fw-semibold;
+	color: #ffffff;
+}
+
+// ---- Heading ------------------------------------------------------------
+
+// Mobile font-size override for hero headings. Caller declares the desktop
+// size with its own `font-size:` line; this mixin layers reductions on top
+// so the title doesn't overflow on narrow screens.
+//
+// $mobile-size defaults to 48px (matches homepage hero 72→48 jump).
+// $tablet-size is optional — pass it when the desktop size is large enough
+// (e.g. services hero at 96px) that a single jump to phone size would feel
+// abrupt at intermediate widths.
+@mixin hero-heading-mobile($mobile-size: 48px, $tablet-size: null) {
+	@if $tablet-size != null {
+		@media (max-width: $breakpoint-md) {
+			font-size: $tablet-size;
+		}
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: $mobile-size;
+	}
+}
+
+// Radial mask fade applied to hero headings per Figma — brightest at the
+// right edge, fading transparent toward the upper-left so the leading word
+// reads dim against the dark background.
+//
+// Implemented as a CSS mask (not background-clip:text) because each animated
+// word is rendered inside a child motion.span with display:inline-block;
+// background-clip:text on the parent doesn't reach text inside such children
+// and would render the heading invisible. The mask composites at the pixel
+// level after children paint, so the fade applies across every descendant.
+//
+// $white-stop varies per design (services 37.99%, about 46.08%); the rest of
+// the gradient geometry is the same across the design system.
+@mixin hero-heading-radial-fade($white-stop: 37.99%) {
+	-webkit-mask-image: radial-gradient(
+		132.31% 221.26% at 97.89% 50%,
+		#000 $white-stop,
+		rgba(0, 0, 0, 0) 98.56%
+	);
+	mask-image: radial-gradient(
+		132.31% 221.26% at 97.89% 50%,
+		#000 $white-stop,
+		rgba(0, 0, 0, 0) 98.56%
+	);
+
+	// Descenders (g, p, y) can extend below the mask's border-box when
+	// line-height is tight. Padding extends the mask region so descenders
+	// render fully instead of getting clipped at the bottom.
+	padding-bottom: 0.18em;
+}
+
+// ---- Animated word span ------------------------------------------------
+
+// Each word inside a hero heading is wrapped in a motion.span; inline-block
+// is required for framer-motion to apply transform/blur per word without
+// breaking the inline text flow.
+@mixin hero-word {
+	display: inline-block;
+}

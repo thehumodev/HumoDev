@@ -1,0 +1,5 @@
+[     488ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:3000/node_modules/.vite/deps/chunk-WRD5HZVH.js?v=87d39652:21550
+[    7364ms] [ERROR] Animation sequence error: Error: controls.start() should only be called after a component has mounted. Consider calling within a useEffect hook.
+    at invariant (http://localhost:3000/node_modules/.vite/deps/framer-motion.js?v=df820070:1639:13)
+    at Object.start (http://localhost:3000/node_modules/.vite/deps/framer-motion.js?v=df820070:8156:7)
+    at runAnimationSequence (http://localhost:3000/@fs/C:/Users/HP/Desktop/HumoDev/src/pages/homepage/sections/initialSection/logoAnimation/logoAnimationSection.tsx:49:28) @ http://localhost:3000/@fs/C:/Users/HP/Desktop/HumoDev/src/pages/homepage/sections/initialSection/logoAnimation/logoAnimationSection.tsx:60

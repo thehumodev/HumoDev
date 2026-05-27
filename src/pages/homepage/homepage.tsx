@@ -354,7 +354,7 @@ export function HomePage() {
 				return (
 					<motion.div
 						key={i}
-						className={`${classes.section} ${i !== 0 ? classes.centered : ''} ${i === 1 ? classes.aboutWide : ''} ${i === 2 ? classes.aboutBodyWide : ''} ${i === 7 ? classes.approachWide : ''} ${i === 8 ? classes.teamWide : ''} ${i === 9 ? classes.teamHeroWide : ''}`}
+						className={`${classes.section} ${i !== 0 ? classes.centered : ''} ${i === 1 ? classes.aboutWide : ''} ${i === 2 ? classes.aboutBodyWide : ''} ${i === 7 ? classes.approachWide : ''} ${i === 8 ? classes.teamWide : ''} ${i === 9 ? classes.teamHeroWide : ''} ${i === 10 ? classes.contactWide : ''}`}
 						style={{
 							transition: 'none',
 							pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',

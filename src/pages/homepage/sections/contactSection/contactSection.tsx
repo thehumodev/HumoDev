@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components';
+import { useOpenContact } from '@/hooks';
 import classes from './contactSection.module.scss';
 
 type Props = { isActive?: boolean };
@@ -11,6 +13,18 @@ const BUTTON_DELAY = 1.5;
 const FADE_OUT_DURATION = 0.25;
 
 export const ContactSection = ({ isActive = false }: Props) => {
+	// Swap the CTA from md → sm at ≤600px so the button visually shrinks
+	// alongside the card's other text without needing extra CSS overrides.
+	const [buttonSize, setButtonSize] = useState<'md' | 'sm'>(
+		typeof window !== 'undefined' && window.innerWidth <= 600 ? 'sm' : 'md',
+	);
+	const openContact = useOpenContact();
+	useEffect(() => {
+		const onResize = () => setButtonSize(window.innerWidth <= 600 ? 'sm' : 'md');
+		window.addEventListener('resize', onResize);
+		return () => window.removeEventListener('resize', onResize);
+	}, []);
+
 	return (
 		<div className={classes.mainContainer}>
 			<motion.div
@@ -85,7 +99,7 @@ export const ContactSection = ({ isActive = false }: Props) => {
 								ease: 'easeOut',
 							}}
 						>
-							<Button size="md" variant="pop-up" className={classes.ctaButton}>
+							<Button size={buttonSize} variant="pop-up" className={classes.ctaButton} onClick={openContact}>
 								Let's Talk
 							</Button>
 						</motion.div>

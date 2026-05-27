@@ -3,11 +3,17 @@
 // One viewport per founder block — UQ alone, then OK + MKP. Photos are
 // full-bleed and extend behind the frosted navbar (intentional — the navbar
 // reads as a translucent overlay on the photo, not a separate stripe).
+//
+// Plain block layout — the actual 50/50 split for the OK + MKP pair happens
+// inside `.pairRow` below, not at this level. An earlier `display: grid`
+// here was redundant and, with no explicit grid-template-rows, allowed the
+// single grid cell to collapse against its child's `height: 100%` at narrow
+// viewports — which made the photo container shrink and leave a black band
+// above it (the page background showing through the missing card area).
 .section {
 	width: 100%;
 	height: 100%;
 	overflow: hidden;
-	display: grid;
 }
 
 // OK + MKP row uses CSS Grid for a guaranteed 50/50 split (no implicit
@@ -47,13 +53,29 @@
 // biased upper-third (25%) so the face lands above the bottom-anchored
 // gradient even when cropping happens. Source images already carry blur;
 // no CSS filter here.
+//
+// The image URL itself comes from CSS custom properties set inline by the
+// `FounderCard` component — `--photo-desktop` for ≥768 and `--photo-mobile`
+// for ≤768 (typically a portrait crop of the same photo). The mobile
+// variable falls back to the desktop URL upstream if no mobile crop is
+// provided, so the SCSS rule below is always safe to reference.
 .photo {
 	position: absolute;
 	inset: 0;
+	background-image: var(--photo-desktop);
 	background-size: cover;
 	background-position: center 25%;
 	background-repeat: no-repeat;
 	z-index: 0;
+
+	// At ≤768 swap to the mobile portrait crop. Inherit `background-position`
+	// from the base (`center 25%`) so the framing is consistent with desktop —
+	// the actual reason the photo wasn't reaching the navbar at narrow widths
+	// was the outer `.section` collapsing (since fixed above), not the
+	// background-position.
+	@media (max-width: $breakpoint-md) {
+		background-image: var(--photo-mobile);
+	}
 }
 
 // Bottom-anchored gradient fades the card into black at the bottom so the
@@ -135,11 +157,28 @@
 	&:focus-visible {
 		color: #ffffff;
 	}
+
+	@media (max-width: $breakpoint-xl) {
+		font-size: 14px;
+		line-height: 17px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 14px;
+		line-height: 17px;
+	}
 }
 
 // UQ uses the 185px Figma offset.
 .cardHero .linkedin {
 	top: 185px;
+
+	// At ≤420 the hero photo is a portrait crop and 185px lands the link
+	// awkwardly in the middle of the image, beside the face. Pull it up to
+	// sit just below the navbar so it reads as a card header chip instead.
+	@media (max-width: $breakpoint-phone-sm) {
+		top: 90px;
+	}
 }
 
 .linkedinArrow {
@@ -157,6 +196,16 @@
 	line-height: 19px;
 	text-transform: uppercase;
 	color: #dadad8;
+
+	@media (max-width: $breakpoint-xl) {
+		font-size: 14px;
+		line-height: 17px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 12px;
+		line-height: 15px;
+	}
 }
 
 .name {
@@ -167,6 +216,14 @@
 	line-height: 110%;
 	letter-spacing: -0.03em;
 	color: #ffffff;
+
+	@media (max-width: $breakpoint-xl) {
+		font-size: 28px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 22px;
+	}
 }
 
 // Description max-width matches Figma's largest spec (UQ 410px); OK 396 and
@@ -180,4 +237,14 @@
 	line-height: 27px;
 	letter-spacing: -0.03em;
 	color: #ffffff;
+
+	@media (max-width: $breakpoint-xl) {
+		font-size: 15px;
+		line-height: 22px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 13px;
+		line-height: 19px;
+	}
 }

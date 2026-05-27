@@ -6,6 +6,10 @@
 	justify-content: center;
 	align-items: center;
 	padding: 0 40px;
+
+	@media (max-width: $breakpoint-md) {
+		padding: 0 24px;
+	}
 }
 
 .row {
@@ -15,6 +19,15 @@
 	flex-direction: row;
 	align-items: flex-start;
 	gap: 109px;
+
+	// Below xl, restructure to nav-grid on top, brand/legal stack on bottom.
+	// column-reverse puts the nav block above the brand block without needing
+	// to reorder JSX (which would break the desktop left-right composition).
+	@media (max-width: $breakpoint-xl) {
+		flex-direction: column-reverse;
+		align-items: flex-start;
+		gap: 60px;
+	}
 }
 
 .navColumns {
@@ -23,6 +36,28 @@
 	align-items: flex-start;
 	gap: 60px;
 	flex: 1;
+
+	// Wrap to a 2-per-row grid at ≤xl. Horizontal gap is 0 (columns flush);
+	// the two columns sit directly side-by-side with each column's content
+	// left-aligned within its 50% slot. Only the vertical (row) gap scales
+	// down with viewport.
+	@media (max-width: $breakpoint-xl) {
+		width: 100%;
+		flex-wrap: wrap;
+		gap: 40px 0;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		gap: 32px 0;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		gap: 28px 0;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 24px 0;
+	}
 }
 
 .brandColumn,
@@ -33,6 +68,30 @@
 	gap: 20px;
 }
 
+.column {
+	@media (max-width: $breakpoint-xl) {
+		flex: 0 0 50%;
+		min-width: 0;
+	}
+}
+
+// At ≤xl flip the brand stack so the copyright sits at the bottom — target
+// order is: Terms → Privacy → © Copyright. column-reverse on the brandColumn
+// puts the linkList above the title; column-reverse on the linkList itself
+// then renders Terms before Privacy (JSX order is Privacy, Terms).
+.brandColumn {
+	@media (max-width: $breakpoint-xl) {
+		flex-direction: column-reverse;
+		gap: 32px;
+	}
+}
+
+.brandColumn .linkList {
+	@media (max-width: $breakpoint-xl) {
+		flex-direction: column-reverse;
+	}
+}
+
 .title {
 	font-family: $ff-mono;
 	font-weight: $fw-semibold;
@@ -41,6 +100,11 @@
 	text-transform: uppercase;
 	color: #ffffff;
 	white-space: nowrap;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 12px;
+		line-height: 15px;
+	}
 }
 
 .linkList {
@@ -50,6 +114,10 @@
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 4px;
+	}
 }
 
 .link {
@@ -66,5 +134,10 @@
 
 	&:hover {
 		color: #ffffff;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 12px;
+		line-height: 15px;
 	}
 }

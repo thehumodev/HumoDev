@@ -18,12 +18,15 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const init = { opacity: 0, y: 24, filter: 'blur(12px)' };
 const anim = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
-type Word = { text: string };
+type Word = { text: string; breakAfter?: boolean };
 
 const PHRASE1: Word[] = [
 	{ text: 'From' },
-	{ text: 'idea' },
-	{ text: 'to' },
+	{ text: 'ideas' },
+	// breakAfter: hard line break after "to" so the wrap pattern
+	// ("From ideas to" / "impact, together.") is enforced structurally at
+	// every viewport, independent of font-size or max-width tuning.
+	{ text: 'to', breakAfter: true },
 	{ text: 'impact,' },
 ];
 
@@ -67,12 +70,12 @@ export function HeroSection({ isActive = true }: Props) {
 						>
 							{word.text}
 						</motion.span>
-						{i < PHRASE1.length - 1 ? ' ' : ''}
+						{word.breakAfter ? <br /> : i < PHRASE1.length - 1 ? ' ' : ''}
 					</span>
 				))}
 				{' '}
 				<motion.span
-					className={classes.word}
+					className={`${classes.word} ${classes.italic}`}
 					initial={init}
 					animate={isActive ? anim : init}
 					transition={{ delay: TOGETHER_DELAY, duration: WORD_DURATION, ease: EASE }}
