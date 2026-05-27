@@ -1,15 +1,15 @@
 import { motion } from 'framer-motion';
 import classes from './teamHeroSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
 type Word = { text: string; italic?: boolean; extraGapBefore?: number };
 
-const INITIAL_DELAY = 0.6;
-const WORD_STAGGER = 0.15;
-const GROUP_GAP = 0.4;
-const WORD_DURATION = 0.6;
-const FADE_OUT_DURATION = 0.25;
+const INITIAL_DELAY = 0.3;
+const WORD_STAGGER = 0.075;
+const GROUP_GAP = 0.2;
+const WORD_DURATION = 0.3;
+const FADE_OUT_DURATION = 0.125;
 
 // Each word knows if it starts a new "group" (extra pause before it).
 const LINES: Word[][] = [
@@ -47,7 +47,7 @@ const WORD_DELAYS: number[][] = (() => {
 	return result;
 })();
 
-export const TeamHeroSection = ({ isActive = false }: Props) => (
+export const TeamHeroSection = ({ isActive = false, hasBeenSeen = false }: Props) => (
 	<div className={classes.mainContainer}>
 		<h2 className={classes.heading}>
 			{LINES.map((line, lineIdx) => (
@@ -61,7 +61,7 @@ export const TeamHeroSection = ({ isActive = false }: Props) => (
 								opacity: isActive ? 1 : 0,
 								filter: isActive ? 'blur(0px)' : 'blur(8px)',
 							}}
-							transition={{
+							transition={hasBeenSeen ? { duration: 0 } : {
 								duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
 								delay: isActive ? WORD_DELAYS[lineIdx][i] : 0,
 								ease: 'easeOut',

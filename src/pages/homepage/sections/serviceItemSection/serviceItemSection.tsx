@@ -12,17 +12,19 @@ type Props = {
 	isActive?: boolean;
 	/** Whether this section's gradient should be fully revealed (crossfade opacity). */
 	isGradientExpanded?: boolean;
+	/** When true, transitions snap to final state instantly (used on re-activation). */
+	hasBeenSeen?: boolean;
 	/** Fires when the CTA button is clicked. Typically navigates to the service's detail page. */
 	onButtonClick?: () => void;
 };
 
-const GRADIENT_DELAY = 0.3;
-const GRADIENT_DURATION = 1;
-const LABEL_DELAY = 1.3;
-const TITLE_DELAY = 1.7;
-const SUBTEXT_DELAY = 2.4;
-const BUTTON_DELAY = 2.9;
-const FADE_OUT_DURATION = 0.25;
+const GRADIENT_DELAY = 0.15;
+const GRADIENT_DURATION = 0.5;
+const LABEL_DELAY = 0.65;
+const TITLE_DELAY = 0.85;
+const SUBTEXT_DELAY = 1.2;
+const BUTTON_DELAY = 1.45;
+const FADE_OUT_DURATION = 0.125;
 
 export const ServiceItemSection = ({
 	label,
@@ -32,6 +34,7 @@ export const ServiceItemSection = ({
 	gradient,
 	isActive = false,
 	isGradientExpanded = false,
+	hasBeenSeen = false,
 	onButtonClick,
 }: Props) => {
 	return (
@@ -41,7 +44,7 @@ export const ServiceItemSection = ({
 				style={{ background: gradient }}
 				initial={{ opacity: 0 }}
 				animate={{ opacity: isGradientExpanded ? 1 : 0 }}
-				transition={{
+				transition={hasBeenSeen ? { duration: 0 } : {
 					duration: GRADIENT_DURATION,
 					delay: isGradientExpanded ? GRADIENT_DELAY : 0,
 					ease: 'easeOut',
@@ -53,8 +56,8 @@ export const ServiceItemSection = ({
 						className={classes.label}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: isActive ? 1 : 0 }}
-						transition={{
-							duration: isActive ? 0.4 : FADE_OUT_DURATION,
+						transition={hasBeenSeen ? { duration: 0 } : {
+							duration: isActive ? 0.2 : FADE_OUT_DURATION,
 							delay: isActive ? LABEL_DELAY : 0,
 							ease: 'easeOut',
 						}}
@@ -69,8 +72,8 @@ export const ServiceItemSection = ({
 							y: isActive ? 0 : 20,
 							filter: isActive ? 'blur(0px)' : 'blur(12px)',
 						}}
-						transition={{
-							duration: isActive ? 0.8 : FADE_OUT_DURATION,
+						transition={hasBeenSeen ? { duration: 0 } : {
+							duration: isActive ? 0.4 : FADE_OUT_DURATION,
 							delay: isActive ? TITLE_DELAY : 0,
 							ease: 'easeOut',
 						}}
@@ -81,8 +84,8 @@ export const ServiceItemSection = ({
 						className={classes.subtext}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: isActive ? 1 : 0 }}
-						transition={{
-							duration: isActive ? 0.5 : FADE_OUT_DURATION,
+						transition={hasBeenSeen ? { duration: 0 } : {
+							duration: isActive ? 0.25 : FADE_OUT_DURATION,
 							delay: isActive ? SUBTEXT_DELAY : 0,
 							ease: 'easeOut',
 						}}
@@ -93,8 +96,8 @@ export const ServiceItemSection = ({
 				<motion.div
 					initial={{ opacity: 0, y: 10 }}
 					animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
-					transition={{
-						duration: isActive ? 0.5 : FADE_OUT_DURATION,
+					transition={hasBeenSeen ? { duration: 0 } : {
+						duration: isActive ? 0.25 : FADE_OUT_DURATION,
 						delay: isActive ? BUTTON_DELAY : 0,
 						ease: 'easeOut',
 					}}

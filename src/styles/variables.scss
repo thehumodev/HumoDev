@@ -90,11 +90,11 @@ $color-gray-600: $neutral-600;
 $color-gray-800: $neutral-800;
 
 // Transitions
-$transition-primary: 0.25s linear;
-$transition-fast: 0.15s ease-in-out;
-$transition-slow: 0.4s ease;
-$transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-$transition-bounce: 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+$transition-primary: 0.125s linear;
+$transition-fast: 0.075s ease-in-out;
+$transition-slow: 0.2s ease;
+$transition-smooth: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-bounce: 0.175s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
 // Gradients
 $bg-gradient-radial: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
@@ -192,7 +192,7 @@ $lh-mono-sm: 1.2;
 $ls-mono-sm: -0.01em;
 
 // Smooth Scrolling Variables
-$scroll-duration: 0.8s;
+$scroll-duration: 0.4s;
 $scroll-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 $scroll-offset: 80px; // For fixed header offset
 
@@ -223,7 +223,7 @@ $scroll-offset: 80px; // For fixed header offset
 	padding: 12px 24px;
 	font-weight: $fw-medium;
 	cursor: pointer;
-	transition: all 0.2s ease;
+	transition: all 0.1s ease;
 
 	&:hover {
 		opacity: 0.9;

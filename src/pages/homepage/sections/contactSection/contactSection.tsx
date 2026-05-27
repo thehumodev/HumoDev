@@ -4,15 +4,15 @@ import { Button } from '@/components';
 import { useOpenContact } from '@/hooks';
 import classes from './contactSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
-const EYEBROW_DELAY = 0.3;
-const HEADING_DELAY = 0.6;
-const SUBTEXT_DELAY = 1.1;
-const BUTTON_DELAY = 1.5;
-const FADE_OUT_DURATION = 0.25;
+const EYEBROW_DELAY = 0.15;
+const HEADING_DELAY = 0.3;
+const SUBTEXT_DELAY = 0.55;
+const BUTTON_DELAY = 0.75;
+const FADE_OUT_DURATION = 0.125;
 
-export const ContactSection = ({ isActive = false }: Props) => {
+export const ContactSection = ({ isActive = false, hasBeenSeen = false }: Props) => {
 	// Swap the CTA from md → sm at ≤600px so the button visually shrinks
 	// alongside the card's other text without needing extra CSS overrides.
 	const [buttonSize, setButtonSize] = useState<'md' | 'sm'>(
@@ -31,9 +31,9 @@ export const ContactSection = ({ isActive = false }: Props) => {
 				className={classes.card}
 				initial={{ opacity: 0, y: 20 }}
 				animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 20 }}
-				transition={{
-					duration: isActive ? 0.7 : FADE_OUT_DURATION,
-					delay: isActive ? 0.1 : 0,
+				transition={hasBeenSeen ? { duration: 0 } : {
+					duration: isActive ? 0.35 : FADE_OUT_DURATION,
+					delay: isActive ? 0.05 : 0,
 					ease: 'easeOut',
 				}}
 			>
@@ -49,8 +49,8 @@ export const ContactSection = ({ isActive = false }: Props) => {
 						className={classes.eyebrow}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: isActive ? 1 : 0 }}
-						transition={{
-							duration: isActive ? 0.4 : FADE_OUT_DURATION,
+						transition={hasBeenSeen ? { duration: 0 } : {
+							duration: isActive ? 0.2 : FADE_OUT_DURATION,
 							delay: isActive ? EYEBROW_DELAY : 0,
 							ease: 'easeOut',
 						}}
@@ -69,8 +69,8 @@ export const ContactSection = ({ isActive = false }: Props) => {
 									y: isActive ? 0 : 20,
 									filter: isActive ? 'blur(0px)' : 'blur(12px)',
 								}}
-								transition={{
-									duration: isActive ? 0.8 : FADE_OUT_DURATION,
+								transition={hasBeenSeen ? { duration: 0 } : {
+									duration: isActive ? 0.4 : FADE_OUT_DURATION,
 									delay: isActive ? HEADING_DELAY : 0,
 									ease: 'easeOut',
 								}}
@@ -81,8 +81,8 @@ export const ContactSection = ({ isActive = false }: Props) => {
 								className={classes.subtext}
 								initial={{ opacity: 0 }}
 								animate={{ opacity: isActive ? 1 : 0 }}
-								transition={{
-									duration: isActive ? 0.5 : FADE_OUT_DURATION,
+								transition={hasBeenSeen ? { duration: 0 } : {
+									duration: isActive ? 0.25 : FADE_OUT_DURATION,
 									delay: isActive ? SUBTEXT_DELAY : 0,
 									ease: 'easeOut',
 								}}
@@ -93,8 +93,8 @@ export const ContactSection = ({ isActive = false }: Props) => {
 						<motion.div
 							initial={{ opacity: 0, y: 10 }}
 							animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
-							transition={{
-								duration: isActive ? 0.5 : FADE_OUT_DURATION,
+							transition={hasBeenSeen ? { duration: 0 } : {
+								duration: isActive ? 0.25 : FADE_OUT_DURATION,
 								delay: isActive ? BUTTON_DELAY : 0,
 								ease: 'easeOut',
 							}}

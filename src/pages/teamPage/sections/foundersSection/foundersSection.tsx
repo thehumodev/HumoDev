@@ -1,7 +1,7 @@
 import { Founder, FounderCard } from './founderCard';
 import classes from './foundersSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
 const UQ: Founder = {
 	role: 'CO-FOUNDER & CEO',
@@ -35,10 +35,10 @@ const MKP: Founder = {
 
 // UQ takes a viewport on his own — full-width landscape card with the photo
 // positioned upper-third so his face lands in frame even at a wide aspect.
-export function FounderHeroSection({ isActive = false }: Props) {
+export function FounderHeroSection({ isActive = false, hasBeenSeen = false }: Props) {
 	return (
 		<section className={classes.section}>
-			<FounderCard founder={UQ} variant="hero" isActive={isActive} />
+			<FounderCard founder={UQ} variant="hero" isActive={isActive} hasBeenSeen={hasBeenSeen} />
 		</section>
 	);
 }
@@ -48,12 +48,12 @@ export function FounderHeroSection({ isActive = false }: Props) {
 // Used at >1024px only; below that the page swaps in two separate full-width
 // sections (FounderOKSection / FounderMKPSection) so each founder gets their
 // own viewport like UQ does.
-export function FounderPairSection({ isActive = false }: Props) {
+export function FounderPairSection({ isActive = false, hasBeenSeen = false }: Props) {
 	return (
 		<section className={classes.section}>
 			<div className={classes.pairRow}>
-				<FounderCard founder={OK} variant="half" isActive={isActive} delayOffset={0} />
-				<FounderCard founder={MKP} variant="half" isActive={isActive} delayOffset={0.15} />
+				<FounderCard founder={OK} variant="half" isActive={isActive} hasBeenSeen={hasBeenSeen} delayOffset={0} />
+				<FounderCard founder={MKP} variant="half" isActive={isActive} hasBeenSeen={hasBeenSeen} delayOffset={0.075} />
 			</div>
 		</section>
 	);
@@ -62,19 +62,19 @@ export function FounderPairSection({ isActive = false }: Props) {
 // OK alone, full-width — replaces half of the pair when the page is in its
 // ≤1024 layout. Uses the hero variant so the framing matches UQ's section
 // (same 185px Figma padding and full-bleed photo).
-export function FounderOKSection({ isActive = false }: Props) {
+export function FounderOKSection({ isActive = false, hasBeenSeen = false }: Props) {
 	return (
 		<section className={classes.section}>
-			<FounderCard founder={OK} variant="hero" isActive={isActive} />
+			<FounderCard founder={OK} variant="hero" isActive={isActive} hasBeenSeen={hasBeenSeen} />
 		</section>
 	);
 }
 
 // MKP alone, full-width — pairs with FounderOKSection above.
-export function FounderMKPSection({ isActive = false }: Props) {
+export function FounderMKPSection({ isActive = false, hasBeenSeen = false }: Props) {
 	return (
 		<section className={classes.section}>
-			<FounderCard founder={MKP} variant="hero" isActive={isActive} />
+			<FounderCard founder={MKP} variant="hero" isActive={isActive} hasBeenSeen={hasBeenSeen} />
 		</section>
 	);
 }

@@ -2,16 +2,16 @@ import { motion } from 'framer-motion';
 import classes from './heroSection.module.scss';
 
 // Sequence: About → HUMO → Built → with → (pause) → Purpose → subtext.
-const ABOUT_DELAY = 0.15;
-const HUMO_DELAY = 0.5;
-const BUILT_DELAY = 1.05;
-const WITH_DELAY = 1.5;
-const PURPOSE_DELAY = 2.3;
-const SUBTEXT_DELAY = 3.0;
+const ABOUT_DELAY = 0.075;
+const HUMO_DELAY = 0.25;
+const BUILT_DELAY = 0.525;
+const WITH_DELAY = 0.75;
+const PURPOSE_DELAY = 1.15;
+const SUBTEXT_DELAY = 1.5;
 
-const WORD_DURATION = 1.0;
-const EYEBROW_DURATION = 0.8;
-const SUBTEXT_DURATION = 0.85;
+const WORD_DURATION = 0.5;
+const EYEBROW_DURATION = 0.4;
+const SUBTEXT_DURATION = 0.425;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const blurInit = { opacity: 0, y: 20, filter: 'blur(12px)' };

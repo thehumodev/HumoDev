@@ -11,10 +11,10 @@
 	z-index: 100;
 	// `top`-based entrance animation avoids `transform`, which creates a containing
 	// block that isolates `backdrop-filter` from seeing content behind the navbar.
-	animation: navbarDrop 0.5s linear 3.5s backwards;
+	animation: navbarDrop 0.25s linear 1.75s backwards;
 	transition:
-		background 0.4s ease,
-		backdrop-filter 0.4s ease;
+		background 0.2s ease,
+		backdrop-filter 0.2s ease;
 }
 
 .instant {
@@ -131,7 +131,7 @@
 
 .logo {
 	mix-blend-mode: luminosity;
-	transition: opacity 0.3s ease;
+	transition: opacity 0.15s ease;
 }
 
 .linkContainer {
@@ -144,7 +144,7 @@
 	& > * {
 		color: $neutral-500;
 		mix-blend-mode: plus-lighter;
-		transition: color 0.4s ease;
+		transition: color 0.2s ease;
 	}
 }
 
@@ -162,8 +162,8 @@
 	font-size: 14px !important;
 	color: $neutral-200 !important;
 	transition:
-		background 1s ease,
-		opacity 0.3s ease !important;
+		background 0.5s ease,
+		opacity 0.15s ease !important;
 }
 
 // Right cluster wraps the Let's Talk button + the mobile hamburger so they
@@ -187,7 +187,7 @@
 	outline: none;
 	color: $neutral-500;
 	cursor: pointer;
-	transition: color 0.2s ease;
+	transition: color 0.1s ease;
 	mix-blend-mode: plus-lighter;
 
 	&:hover,
@@ -284,7 +284,7 @@
 	// panel itself never moves, only its visible region grows from right
 	// to left.
 	clip-path: inset(0 0 0 100%);
-	transition: clip-path 0.3s ease;
+	transition: clip-path 0.15s ease;
 	// Pin the drawer onto its own GPU compositing layer permanently. A
 	// static `translateZ(0)` (no animation) promotes the element, and
 	// `will-change` keeps the browser from de-optimizing it when nothing
@@ -336,7 +336,7 @@
 	text-transform: uppercase;
 	color: $neutral-200;
 	padding: 8px 12px;
-	transition: color 0.2s ease;
+	transition: color 0.1s ease;
 
 	&:hover,
 	&:focus-visible {

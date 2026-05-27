@@ -41,12 +41,12 @@ const inCluster = (idx: number) => idx >= SERVICE_CLUSTER_START && idx <= SERVIC
 
 const WHEEL_THRESHOLD = 200;
 const TOUCH_THRESHOLD = 100;
-const FADE_OUT_MS = 350;
-const BLACK_GAP_MS = 100;
-const FADE_IN_MS = 350;
-const RESET_MS = 180;
+const FADE_OUT_MS = 175;
+const BLACK_GAP_MS = 50;
+const FADE_IN_MS = 175;
+const RESET_MS = 90;
 const PARTIAL_FADE_AMOUNT = 0.3;
-const SERVICE_GRADIENT_FADE_IN_MS = 1300;
+const SERVICE_GRADIENT_FADE_IN_MS = 650;
 
 // Per-section entrance animation duration (ms) from `isActive` flipping to
 // true until the last child animation ends. Scroll input stays locked for
@@ -59,7 +59,7 @@ const SERVICE_GRADIENT_FADE_IN_MS = 1300;
 //   3 ScaleSection     — same shape as LaunchSection
 //   4 EvolveSection    — same
 //   5 ContactSection   — BUTTON_DELAY 1.5 + 0.5
-const SECTION_ENTRANCE_MS = [3060, 5130, 3400, 3400, 3400, 2000];
+const SECTION_ENTRANCE_MS = [1530, 2565, 1700, 1700, 1700, 1000];
 
 type Phase = 'idle' | 'out' | 'in';
 
@@ -70,6 +70,10 @@ export function ServicesPage() {
 	// section's entrance animation plays. A mount effect transitions to
 	// 'idle' after SECTION_ENTRANCE_MS[0] elapses.
 	const [phase, setPhase] = useState<Phase>('in');
+	// Section indices already activated and left. On revisit the section
+	// snaps to its final state instead of replaying the entrance cascade.
+	// Defaults to empty on every mount.
+	const [seen, setSeen] = useState<Set<number>>(() => new Set());
 
 	const accumulatorRef = useRef(0);
 	const resetTimeoutRef = useRef<number | null>(null);
@@ -77,6 +81,9 @@ export function ServicesPage() {
 	const activeRef = useRef(active);
 	const phaseRef = useRef(phase);
 	const prevActiveRef = useRef(active);
+	// Mirrors `seen` so goTo (empty-deps useCallback) always sees the
+	// current set when deciding scroll-lock duration for the next section.
+	const seenRef = useRef<Set<number>>(new Set());
 	const [pendingActive, setPendingActive] = useState(active);
 	const [blueUnderlay, setBlueUnderlay] = useState(false);
 
@@ -86,6 +93,9 @@ export function ServicesPage() {
 	useEffect(() => {
 		phaseRef.current = phase;
 	}, [phase]);
+	useEffect(() => {
+		seenRef.current = seen;
+	}, [seen]);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -110,6 +120,9 @@ export function ServicesPage() {
 		accumulatorRef.current = 0;
 		setPartial(0);
 		prevActiveRef.current = curr;
+		// Mark the section we're leaving as "seen" — entrance cascade
+		// will be short-circuited on a future return.
+		setSeen((s) => (s.has(curr) ? s : new Set(s).add(curr)));
 		setPendingActive(next);
 		setPhase('out');
 
@@ -120,7 +133,11 @@ export function ServicesPage() {
 
 		// Hold 'in' until the incoming section's entrance animation finishes
 		// — keeps scroll input locked while text/cards are still appearing.
-		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[next] ?? 0);
+		// Already-seen sections snap to their final state instantly, so we
+		// only need to hold for the wrapper fade-in.
+		const lockMs = seenRef.current.has(next)
+			? FADE_IN_MS
+			: Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[next] ?? 0);
 		window.setTimeout(
 			() => {
 				setPhase('idle');
@@ -328,21 +345,22 @@ export function ServicesPage() {
 					// Fade in matches the launch wrapper's FADE_IN_MS (0.35s) so the
 					// blue comes in as one movement alongside the section; fade out
 					// 0.6s so the dissolve behind the full launch gradient is gentle.
-					transition={{ duration: blueUnderlay ? 0.35 : 0.6, ease: 'easeOut' }}
+					transition={{ duration: blueUnderlay ? 0.175 : 0.3, ease: 'easeOut' }}
 				/>
 				{SECTIONS.map((_, i) => {
 					const isActive = i === active;
 					const isGradientExpanded = inCluster(i) && active >= i;
+					const hasBeenSeen = seen.has(i);
 					let content: React.ReactNode;
-					if (i === 0) content = <HeroSection isActive={isActive} />;
-					else if (i === 1) content = <ApproachSection isActive={isActive} />;
+					if (i === 0) content = <HeroSection isActive={isActive} hasBeenSeen={hasBeenSeen} />;
+					else if (i === 1) content = <ApproachSection isActive={isActive} hasBeenSeen={hasBeenSeen} />;
 					else if (i === 2)
-						content = <LaunchSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+						content = <LaunchSection isActive={isActive} isGradientExpanded={isGradientExpanded} hasBeenSeen={hasBeenSeen} />;
 					else if (i === 3)
-						content = <ScaleSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
+						content = <ScaleSection isActive={isActive} isGradientExpanded={isGradientExpanded} hasBeenSeen={hasBeenSeen} />;
 					else if (i === 4)
-						content = <EvolveSection isActive={isActive} isGradientExpanded={isGradientExpanded} />;
-					else content = <ContactSection isActive={isActive} />;
+						content = <EvolveSection isActive={isActive} isGradientExpanded={isGradientExpanded} hasBeenSeen={hasBeenSeen} />;
+					else content = <ContactSection isActive={isActive} hasBeenSeen={hasBeenSeen} />;
 
 					return (
 						<motion.div

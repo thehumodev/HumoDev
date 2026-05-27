@@ -7,7 +7,9 @@ const fadeUp = {
 	animate: { opacity: 1, y: 0 },
 };
 
-export function HeroSection() {
+type Props = { hasBeenSeen?: boolean };
+
+export function HeroSection({ hasBeenSeen = false }: Props) {
 	return (
 		<div className={classes.mainContainer}>
 			<div className={classes.headerContainer}>
@@ -21,7 +23,7 @@ export function HeroSection() {
 							style={{ paddingRight: '12px', transition: 'none' }}
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
-							transition={{ duration: 0.5, ease: 'linear', delay: 0.2 }}
+							transition={hasBeenSeen ? { duration: 0 } : { duration: 0.25, ease: 'linear', delay: 0.1 }}
 						>
 							Build
 						</motion.span>
@@ -30,7 +32,7 @@ export function HeroSection() {
 							style={{ transition: 'none' }}
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
-							transition={{ duration: 0.5, ease: 'linear', delay: 0.8 }}
+							transition={hasBeenSeen ? { duration: 0 } : { duration: 0.25, ease: 'linear', delay: 0.4 }}
 						>
 							<span> fo</span>
 							<span style={{ paddingRight: '4px' }}>r</span>
@@ -42,7 +44,7 @@ export function HeroSection() {
 						style={{ transition: 'none' }}
 						initial={{ opacity: 0 }}
 						animate={{ opacity: 1 }}
-						transition={{ duration: 1, ease: 'linear', delay: 1.5 }}
+						transition={hasBeenSeen ? { duration: 0 } : { duration: 0.5, ease: 'linear', delay: 0.75 }}
 					>
 						together.
 					</motion.span>
@@ -52,7 +54,7 @@ export function HeroSection() {
 					style={{ transition: 'none' }}
 					initial={fadeUp.initial}
 					animate={fadeUp.animate}
-					transition={{ duration: 0.5, ease: 'linear', delay: 3.5 }}
+					transition={hasBeenSeen ? { duration: 0 } : { duration: 0.25, ease: 'linear', delay: 1.75 }}
 				>
 					<Typography className={classes.subText} size="md" type="body" variant="primary" weight="regular">
 						We work together with businesses (of all sizes), to help them thrive with tailored digital solutions.
@@ -62,7 +64,7 @@ export function HeroSection() {
 					style={{ transition: 'none' }}
 					initial={fadeUp.initial}
 					animate={fadeUp.animate}
-					transition={{ duration: 0.5, ease: 'linear', delay: 3.5 }}
+					transition={hasBeenSeen ? { duration: 0 } : { duration: 0.25, ease: 'linear', delay: 1.75 }}
 				>
 					<Button variant="primary" size="md" className={classes.button}>
 						Build Now
@@ -76,7 +78,7 @@ export function HeroSection() {
 					className={`${classes.handImage} ${classes.leftHand}`}
 					initial={{ x: '-50vw', rotate: 45 }}
 					animate={{ x: 0, rotate: 0 }}
-					transition={{ duration: 2, ease: 'easeOut', delay: 1.5 }}
+					transition={hasBeenSeen ? { duration: 0 } : { duration: 1, ease: 'easeOut', delay: 0.75 }}
 				/>
 				<motion.img
 					src="/assets/images/rightHand.webp"
@@ -84,7 +86,7 @@ export function HeroSection() {
 					className={classes.handImage}
 					initial={{ x: '50vw', rotate: -45 }}
 					animate={{ x: 0, rotate: 0 }}
-					transition={{ duration: 2, ease: 'easeOut', delay: 1.5 }}
+					transition={hasBeenSeen ? { duration: 0 } : { duration: 1, ease: 'easeOut', delay: 0.75 }}
 				/>
 			</div>
 		</div>

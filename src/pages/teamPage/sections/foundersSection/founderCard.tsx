@@ -21,28 +21,32 @@ type Props = {
 	 *  `half` = portrait-shaped card sitting next to its sibling (OK / MKP). */
 	variant: 'hero' | 'half';
 	isActive?: boolean;
+	hasBeenSeen?: boolean;
 	/** Extra delay added to every animated child — used to stagger right card
 	 *  behind left in the OK/MKP pair without changing the per-card cadence. */
 	delayOffset?: number;
 };
 
-const ENTER_DURATION = 1.0;
-const LINKEDIN_DELAY = 0.1;
-const ROLE_DELAY = 0.2;
-const NAME_DELAY = 0.4;
-const DESC_DELAY = 0.6;
-const FADE_OUT_DURATION = 0.25;
+const ENTER_DURATION = 0.5;
+const LINKEDIN_DELAY = 0.05;
+const ROLE_DELAY = 0.1;
+const NAME_DELAY = 0.2;
+const DESC_DELAY = 0.3;
+const FADE_OUT_DURATION = 0.125;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const blurInit = { opacity: 0, y: 20, filter: 'blur(12px)' };
 const blurAnim = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
-export function FounderCard({ founder, variant, isActive = false, delayOffset = 0 }: Props) {
-	const transition = (delay: number) => ({
-		delay: isActive ? delay + delayOffset : 0,
-		duration: isActive ? ENTER_DURATION : FADE_OUT_DURATION,
-		ease: EASE,
-	});
+export function FounderCard({ founder, variant, isActive = false, hasBeenSeen = false, delayOffset = 0 }: Props) {
+	const transition = (delay: number) =>
+		hasBeenSeen
+			? { duration: 0 }
+			: {
+				delay: isActive ? delay + delayOffset : 0,
+				duration: isActive ? ENTER_DURATION : FADE_OUT_DURATION,
+				ease: EASE,
+			};
 
 	return (
 		<div className={`${classes.card} ${variant === 'hero' ? classes.cardHero : classes.cardHalf}`}>

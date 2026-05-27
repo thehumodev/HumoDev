@@ -46,10 +46,10 @@ const PAIR_BREAKPOINT = 1024;
 
 const WHEEL_THRESHOLD = 200;
 const TOUCH_THRESHOLD = 100;
-const FADE_OUT_MS = 350;
-const BLACK_GAP_MS = 100;
-const FADE_IN_MS = 350;
-const RESET_MS = 180;
+const FADE_OUT_MS = 175;
+const BLACK_GAP_MS = 50;
+const FADE_IN_MS = 175;
+const RESET_MS = 90;
 const PARTIAL_FADE_AMOUNT = 0.3;
 
 // How long each section's internal entrance animation runs (in ms) from the
@@ -66,11 +66,11 @@ const PARTIAL_FADE_AMOUNT = 0.3;
 //   3 FounderPairSection    — same + max delayOffset 0.15
 //   4 TeamPhilosophySection — INITIAL_DELAY 0.6 + last word delay 3.15 +
 //                              WORD_DURATION 0.6 (relative to mount)
-const ENTRANCE_MS_PAIRED = [3310, 3600, 1600, 1750, 3750];
+const ENTRANCE_MS_PAIRED = [1655, 1800, 800, 875, 1875];
 
 // Mobile-separate layout — single-founder sections use the same timing as
 // FounderHeroSection (no pair stagger). TeamPhilosophy shifts to index 5.
-const ENTRANCE_MS_SEPARATE = [3310, 3600, 1600, 1600, 1600, 3750];
+const ENTRANCE_MS_SEPARATE = [1655, 1800, 800, 800, 800, 1875];
 
 type Phase = 'idle' | 'out' | 'in';
 
@@ -81,6 +81,11 @@ export function TeamPage() {
 	// first section's entrance animation plays. A mount effect transitions
 	// to 'idle' after SECTION_ENTRANCE_MS[0] elapses.
 	const [phase, setPhase] = useState<Phase>('in');
+	// Section indices already activated and left. On revisit the section
+	// snaps to its final state instead of replaying the entrance cascade.
+	// Defaults to empty on every mount — a full reload restores the
+	// first-time animations.
+	const [seen, setSeen] = useState<Set<number>>(() => new Set());
 
 	// Tracks whether the page should use the paired (desktop) or separate
 	// (mobile) section layout. Flips when the viewport crosses
@@ -102,6 +107,9 @@ export function TeamPage() {
 	// current layout's values.
 	const sectionsLengthRef = useRef(SECTIONS.length);
 	const sectionEntranceMsRef = useRef(SECTION_ENTRANCE_MS);
+	// Mirrors `seen` so the goTo callback (empty-deps useCallback) always
+	// reads the current set when deciding the scroll-lock duration.
+	const seenRef = useRef<Set<number>>(new Set());
 
 	useEffect(() => {
 		activeRef.current = active;
@@ -113,6 +121,9 @@ export function TeamPage() {
 		sectionsLengthRef.current = SECTIONS.length;
 		sectionEntranceMsRef.current = SECTION_ENTRANCE_MS;
 	}, [SECTIONS.length, SECTION_ENTRANCE_MS]);
+	useEffect(() => {
+		seenRef.current = seen;
+	}, [seen]);
 
 	// Watch viewport width and flip between layouts at PAIR_BREAKPOINT. When
 	// the array length shrinks (e.g. mobile → desktop), clamp `active` so it
@@ -145,8 +156,12 @@ export function TeamPage() {
 		if (next === activeRef.current) return;
 		if (phaseRef.current !== 'idle') return;
 
+		const curr = activeRef.current;
 		accumulatorRef.current = 0;
 		setPartial(0);
+		// Mark the section we're leaving as "seen" — its entrance cascade
+		// will be short-circuited on a future return.
+		setSeen((s) => (s.has(curr) ? s : new Set(s).add(curr)));
 		setPhase('out');
 
 		window.setTimeout(() => {
@@ -156,7 +171,11 @@ export function TeamPage() {
 
 		// Hold 'in' phase until the incoming section's entrance animation
 		// finishes — keeps scroll locked while text is still appearing.
-		const lockMs = Math.max(FADE_IN_MS, sectionEntranceMsRef.current[next] ?? 0);
+		// Already-seen sections snap to their final state instantly, so we
+		// only need to hold for the wrapper fade-in.
+		const lockMs = seenRef.current.has(next)
+			? FADE_IN_MS
+			: Math.max(FADE_IN_MS, sectionEntranceMsRef.current[next] ?? 0);
 		window.setTimeout(
 			() => {
 				setPhase('idle');
@@ -319,6 +338,7 @@ export function TeamPage() {
 			<div className={classes.viewport}>
 				{SECTIONS.map((Section, i) => {
 					const isActive = i === active;
+					const hasBeenSeen = seen.has(i);
 					return (
 						<motion.div
 							key={i}
@@ -330,7 +350,7 @@ export function TeamPage() {
 							animate={{ opacity: getOpacity(i) }}
 							transition={{ duration: getDuration(), ease: 'linear' }}
 						>
-							<Section isActive={isActive} />
+							<Section isActive={isActive} hasBeenSeen={hasBeenSeen} />
 						</motion.div>
 					);
 				})}

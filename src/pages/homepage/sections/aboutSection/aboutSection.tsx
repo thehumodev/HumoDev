@@ -2,9 +2,9 @@ import { motion } from 'framer-motion';
 import { Typography } from '@/components';
 import classes from './aboutSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
-export const AboutSection = ({ isActive = false }: Props) => {
+export const AboutSection = ({ isActive = false, hasBeenSeen = false }: Props) => {
 	return (
 		<div className={classes.mainContainer}>
 			<span className={classes.labelContainer}>
@@ -12,7 +12,7 @@ export const AboutSection = ({ isActive = false }: Props) => {
 					className={classes.labelText}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: isActive ? 1 : 0 }}
-					transition={{ duration: isActive ? 0.4 : 0, ease: 'linear' }}
+					transition={hasBeenSeen ? { duration: 0 } : { duration: isActive ? 0.2 : 0, ease: 'linear' }}
 				>
 					ABOUT
 				</motion.span>
@@ -22,9 +22,9 @@ export const AboutSection = ({ isActive = false }: Props) => {
 						opacity: isActive ? 1 : 0,
 						filter: isActive ? 'blur(0px)' : 'blur(8px)',
 					}}
-					transition={{
-						duration: isActive ? 0.5 : 0,
-						delay: isActive ? 0.4 : 0,
+					transition={hasBeenSeen ? { duration: 0 } : {
+						duration: isActive ? 0.25 : 0,
+						delay: isActive ? 0.2 : 0,
 						ease: 'easeOut',
 					}}
 				>
@@ -41,9 +41,9 @@ export const AboutSection = ({ isActive = false }: Props) => {
 					filter: isActive ? 'blur(0px)' : 'blur(12px)',
 					opacity: isActive ? 1 : 0,
 				}}
-				transition={{
-					duration: isActive ? 1.4 : 0,
-					delay: isActive ? 0.9 : 0,
+				transition={hasBeenSeen ? { duration: 0 } : {
+					duration: isActive ? 0.7 : 0,
+					delay: isActive ? 0.45 : 0,
 					ease: 'easeOut',
 				}}
 			>

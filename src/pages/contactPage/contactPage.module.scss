@@ -221,7 +221,7 @@
 	color: $neutral-100;
 	text-decoration: none;
 	width: fit-content;
-	transition: color 0.2s ease;
+	transition: color 0.1s ease;
 
 	&:hover {
 		color: $accent-brand-200;
@@ -254,7 +254,7 @@
 	color: $neutral-500;
 	text-decoration: none;
 	white-space: nowrap;
-	transition: color 0.2s ease;
+	transition: color 0.1s ease;
 	mix-blend-mode: plus-lighter;
 
 	&:hover {
@@ -302,8 +302,8 @@
 	color: $neutral-100;
 	box-sizing: border-box;
 	transition:
-		border-color 0.2s ease,
-		background 0.2s ease;
+		border-color 0.1s ease,
+		background 0.1s ease;
 
 	// Placeholder strings are already uppercase in the STEPS array (e.g.
 	// "ENTER YOUR NAME HERE") and `text-transform: uppercase` here
@@ -356,8 +356,8 @@
 	padding: 12px 14px;
 	cursor: pointer;
 	transition:
-		border-color 0.2s ease,
-		background 0.2s ease;
+		border-color 0.1s ease,
+		background 0.1s ease;
 	text-align: left;
 
 	&:hover {
@@ -381,7 +381,7 @@
 	border: 1.5px solid $neutral-500;
 	flex-shrink: 0;
 	position: relative;
-	transition: border-color 0.2s ease;
+	transition: border-color 0.1s ease;
 }
 
 .choiceRadioFilled {
@@ -471,10 +471,10 @@
 	padding: 0;
 	cursor: pointer;
 	transition:
-		background 0.3s ease,
-		width 0.3s ease,
-		height 0.3s ease,
-		border-radius 0.3s ease;
+		background 0.15s ease,
+		width 0.15s ease,
+		height 0.15s ease,
+		border-radius 0.15s ease;
 
 	&:hover:not(:disabled) {
 		background: $neutral-500;
@@ -527,9 +527,9 @@
 	letter-spacing: -0.03em;
 	cursor: pointer;
 	transition:
-		border-color 0.2s ease,
-		color 0.2s ease,
-		background 0.2s ease;
+		border-color 0.1s ease,
+		color 0.1s ease,
+		background 0.1s ease;
 
 	&:hover:not(:disabled) {
 		border-color: $neutral-500;
@@ -652,8 +652,8 @@
 	letter-spacing: -0.03em;
 	cursor: pointer;
 	transition:
-		border-color 0.2s ease,
-		color 0.2s ease;
+		border-color 0.1s ease,
+		color 0.1s ease;
 
 	&:hover {
 		border-color: $neutral-500;

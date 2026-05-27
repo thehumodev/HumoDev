@@ -433,56 +433,56 @@ const getSections = (service: ServiceData): SectionType[] => {
 
 const WHEEL_THRESHOLD = 200;
 const TOUCH_THRESHOLD = 100;
-const FADE_OUT_MS = 500;
-const BLACK_GAP_MS = 100;
-const FADE_IN_MS = 350;
-const RESET_MS = 180;
+const FADE_OUT_MS = 250;
+const BLACK_GAP_MS = 50;
+const FADE_IN_MS = 175;
+const RESET_MS = 90;
 
 // Hero entrance is intentionally slowed down — first impression of the page
 // should land gently rather than snap in.
-const EYEBROW_DELAY = 0.5;
-const TITLE_DELAY = 1.2;
-const TAGLINE_DELAY = 0.3;
-const FEATURE_LABEL_DELAY = 0.15;
-const FEATURE_TITLE_DELAY = 0.4;
-const FEATURE_DESC_DELAY = 0.6;
-const CAPABILITIES_LABEL_DELAY = 0.15;
-const CAPABILITIES_ITEM_BASE_DELAY = 0.35;
-const CAPABILITIES_ITEM_STAGGER = 0.12;
+const EYEBROW_DELAY = 0.25;
+const TITLE_DELAY = 0.6;
+const TAGLINE_DELAY = 0.15;
+const FEATURE_LABEL_DELAY = 0.075;
+const FEATURE_TITLE_DELAY = 0.2;
+const FEATURE_DESC_DELAY = 0.3;
+const CAPABILITIES_LABEL_DELAY = 0.075;
+const CAPABILITIES_ITEM_BASE_DELAY = 0.175;
+const CAPABILITIES_ITEM_STAGGER = 0.06;
 // Metadata section has a tight, narrated cadence: labels animate as a unit;
 // body text animates word-by-word with per-line gaps.
-const METADATA_LABEL_DELAY = 0.15;
-const METADATA_POST_LABEL_GAP = 0.5;
-const METADATA_WORD_STAGGER = 0.12;
-const METADATA_WORD_DURATION = 1.1;
-const METADATA_BLOCK_GAP = 0.5;
+const METADATA_LABEL_DELAY = 0.075;
+const METADATA_POST_LABEL_GAP = 0.25;
+const METADATA_WORD_STAGGER = 0.06;
+const METADATA_WORD_DURATION = 0.55;
+const METADATA_BLOCK_GAP = 0.25;
 
-const ENGAGEMENT_EYEBROW_DELAY = 0.15;
-const ENGAGEMENT_HEADING_DELAY = 0.35;
-const ENGAGEMENT_CARD_BASE_DELAY = 0.65;
-const ENGAGEMENT_CARD_STAGGER = 0.2;
-const ENGAGEMENT_DURATION = 0.8;
+const ENGAGEMENT_EYEBROW_DELAY = 0.075;
+const ENGAGEMENT_HEADING_DELAY = 0.175;
+const ENGAGEMENT_CARD_BASE_DELAY = 0.325;
+const ENGAGEMENT_CARD_STAGGER = 0.1;
+const ENGAGEMENT_DURATION = 0.4;
 
-const WHY_EYEBROW_DELAY = 0.15;
-const WHY_HEADING_DELAY = 0.35;
-const WHY_CARD_BASE_DELAY = 0.65;
-const WHY_CARD_STAGGER = 0.15;
-const WHY_DURATION = 0.8;
+const WHY_EYEBROW_DELAY = 0.075;
+const WHY_HEADING_DELAY = 0.175;
+const WHY_CARD_BASE_DELAY = 0.325;
+const WHY_CARD_STAGGER = 0.075;
+const WHY_DURATION = 0.4;
 
-const FIT_EYEBROW_DELAY = 0.15;
-const FIT_HEADING_DELAY = 0.35;
-const FIT_COLUMN_BASE_DELAY = 0.65;
-const FIT_COLUMN_STAGGER = 0.18;
-const FIT_DURATION = 0.8;
+const FIT_EYEBROW_DELAY = 0.075;
+const FIT_HEADING_DELAY = 0.175;
+const FIT_COLUMN_BASE_DELAY = 0.325;
+const FIT_COLUMN_STAGGER = 0.09;
+const FIT_DURATION = 0.4;
 
-const EYEBROW_DURATION = 0.9;
-const TITLE_DURATION = 1.6;
-const TAGLINE_DURATION = 0.9;
-const FEATURE_LABEL_DURATION = 0.6;
-const FEATURE_TITLE_DURATION = 1.0;
-const FEATURE_DESC_DURATION = 0.9;
-const CAPABILITIES_DURATION = 0.8;
-const EXIT_DURATION = 0.45;
+const EYEBROW_DURATION = 0.45;
+const TITLE_DURATION = 0.8;
+const TAGLINE_DURATION = 0.45;
+const FEATURE_LABEL_DURATION = 0.3;
+const FEATURE_TITLE_DURATION = 0.5;
+const FEATURE_DESC_DURATION = 0.45;
+const CAPABILITIES_DURATION = 0.4;
+const EXIT_DURATION = 0.225;
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -600,12 +600,20 @@ export function ServicePage() {
 	// section's entrance animation plays. The slug effect schedules the
 	// transition to 'idle' after the appropriate duration.
 	const [phase, setPhase] = useState<Phase>('in');
+	// Section indices already activated and left. On revisit the section
+	// snaps to its final state instead of replaying the entrance cascade.
+	// Reset on slug change (different service = different animation set)
+	// and on a full page reload.
+	const [seen, setSeen] = useState<Set<number>>(() => new Set());
 
 	const accumulatorRef = useRef(0);
 	const resetTimeoutRef = useRef<number | null>(null);
 	const touchStartRef = useRef<number | null>(null);
 	const activeRef = useRef(active);
 	const phaseRef = useRef(phase);
+	// Mirrors `seen` so goTo (empty-deps useCallback) always reads the
+	// current set when deciding scroll-lock duration for the next section.
+	const seenRef = useRef<Set<number>>(new Set());
 
 	// Ref-mirroring so the wheel/key/touch handlers (attached once, [goTo] dep)
 	// always see the latest values. Without these, sections/service captured in
@@ -621,11 +629,17 @@ export function ServicePage() {
 	useEffect(() => {
 		phaseRef.current = phase;
 	}, [phase]);
+	useEffect(() => {
+		seenRef.current = seen;
+	}, [seen]);
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
 		setActive(0);
 		setPhase('in');
+		// Reset seen-state when switching between service slugs — each slug
+		// has its own section list and entrance cascade.
+		setSeen(new Set());
 		accumulatorRef.current = 0;
 		if (!service) return;
 		// Hold the lock for the hero's full entrance animation (or the
@@ -640,7 +654,11 @@ export function ServicePage() {
 		if (next === activeRef.current) return;
 		if (phaseRef.current !== 'idle') return;
 
+		const curr = activeRef.current;
 		accumulatorRef.current = 0;
+		// Mark the section we're leaving as "seen" — entrance cascade
+		// will be short-circuited on a future return.
+		setSeen((s) => (s.has(curr) ? s : new Set(s).add(curr)));
 		setPhase('out');
 
 		window.setTimeout(() => {
@@ -649,9 +667,14 @@ export function ServicePage() {
 		}, FADE_OUT_MS + BLACK_GAP_MS);
 
 		// Hold 'in' until the incoming section's entrance animation finishes.
+		// Already-seen sections snap to their final state instantly, so we
+		// only need to hold for the wrapper fade-in.
 		const svc = serviceRef.current;
 		const nextType = svc ? sectionsRef.current[next] : undefined;
-		const sectionMs = nextType && svc ? getEntranceMs(nextType, svc) : 0;
+		const sectionMs =
+			seenRef.current.has(next) || !nextType || !svc
+				? 0
+				: getEntranceMs(nextType, svc);
 		const lockMs = Math.max(FADE_IN_MS, sectionMs);
 		window.setTimeout(
 			() => {
@@ -822,7 +845,8 @@ export function ServicePage() {
 	if (active === feature2TitleIdx) lastFeature2YRef.current = '0vh';
 	else if (active === feature2DescIdx) lastFeature2YRef.current = '-100vh';
 
-	const renderSection = (type: SectionType, isActive: boolean): ReactNode => {
+	const renderSection = (type: SectionType, isActive: boolean, hasBeenSeen: boolean): ReactNode => {
+		const tx = (transition: object) => (hasBeenSeen ? { duration: 0 } : transition);
 		switch (type) {
 			case 'hero':
 				return (
@@ -832,11 +856,11 @@ export function ServicePage() {
 								className={classes.eyebrow}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? EYEBROW_DELAY : 0,
 									duration: isActive ? EYEBROW_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								Services
 							</motion.span>
@@ -844,11 +868,11 @@ export function ServicePage() {
 								className={classes.title}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? TITLE_DELAY : 0,
 									duration: isActive ? TITLE_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								{service.title}
 							</motion.h1>
@@ -868,11 +892,11 @@ export function ServicePage() {
 							style={{ width: service.taglineWidth, maxWidth: service.taglineWidth }}
 							initial={init}
 							animate={isActive ? anim : init}
-							transition={{
+							transition={tx({
 								delay: isActive ? TAGLINE_DELAY : 0,
 								duration: isActive ? TAGLINE_DURATION : EXIT_DURATION,
 								ease: EASE,
-							}}
+							})}
 						>
 							{service.tagline}
 						</motion.p>
@@ -896,11 +920,11 @@ export function ServicePage() {
 								className={classes.featureLabel}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? FEATURE_LABEL_DELAY : 0,
 									duration: isActive ? FEATURE_LABEL_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								{f.label}
 							</motion.span>
@@ -912,11 +936,11 @@ export function ServicePage() {
 								}}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? FEATURE_TITLE_DELAY : 0,
 									duration: isActive ? FEATURE_TITLE_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								{f.title}
 							</motion.h2>
@@ -940,11 +964,11 @@ export function ServicePage() {
 							style={{ width: f.descriptionWidth, maxWidth: f.descriptionWidth }}
 							initial={init}
 							animate={isActive ? anim : init}
-							transition={{
+							transition={tx({
 								delay: isActive ? FEATURE_DESC_DELAY : 0,
 								duration: isActive ? FEATURE_DESC_DURATION : EXIT_DURATION,
 								ease: EASE,
-							}}
+							})}
 						>
 							{f.description}
 						</motion.p>
@@ -962,11 +986,11 @@ export function ServicePage() {
 								className={classes.capabilitiesHeader}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? CAPABILITIES_LABEL_DELAY : 0,
 									duration: isActive ? CAPABILITIES_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								<span className={classes.capabilitiesLabel}>Capabilities</span>
 								{c.comingSoon && (
@@ -980,13 +1004,13 @@ export function ServicePage() {
 										className={classes.capabilityItem}
 										initial={init}
 										animate={isActive ? anim : init}
-										transition={{
+										transition={tx({
 											delay: isActive
 												? CAPABILITIES_ITEM_BASE_DELAY + idx * CAPABILITIES_ITEM_STAGGER
 												: 0,
 											duration: isActive ? CAPABILITIES_DURATION : EXIT_DURATION,
 											ease: EASE,
-										}}
+										})}
 									>
 										<span className={classes.capabilityNumber}>{formatCapabilityIndex(idx)}</span>
 										<div className={classes.capabilityRow}>
@@ -1052,11 +1076,11 @@ export function ServicePage() {
 								className={className}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? info.delay : 0,
 									duration: isActive ? METADATA_WORD_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								{info.word}
 							</motion.span>
@@ -1095,11 +1119,11 @@ export function ServicePage() {
 									className={classes.engagementEyebrow}
 									initial={init}
 									animate={isActive ? anim : init}
-									transition={{
+									transition={tx({
 										delay: isActive ? ENGAGEMENT_EYEBROW_DELAY : 0,
 										duration: isActive ? ENGAGEMENT_DURATION : EXIT_DURATION,
 										ease: EASE,
-									}}
+									})}
 								>
 									{em.eyebrow}
 								</motion.span>
@@ -1107,11 +1131,11 @@ export function ServicePage() {
 									className={classes.engagementHeading}
 									initial={init}
 									animate={isActive ? anim : init}
-									transition={{
+									transition={tx({
 										delay: isActive ? ENGAGEMENT_HEADING_DELAY : 0,
 										duration: isActive ? ENGAGEMENT_DURATION : EXIT_DURATION,
 										ease: EASE,
-									}}
+									})}
 								>
 									{em.heading}
 								</motion.h2>
@@ -1123,13 +1147,13 @@ export function ServicePage() {
 										className={`${classes.engagementCard} ${card.highlighted ? classes.engagementCardHighlighted : ''}`}
 										initial={init}
 										animate={isActive ? anim : init}
-										transition={{
+										transition={tx({
 											delay: isActive
 												? ENGAGEMENT_CARD_BASE_DELAY + idx * ENGAGEMENT_CARD_STAGGER
 												: 0,
 											duration: isActive ? ENGAGEMENT_DURATION : EXIT_DURATION,
 											ease: EASE,
-										}}
+										})}
 									>
 										<span className={classes.engagementCardEyebrow}>{card.eyebrow}</span>
 										<div className={classes.engagementCardBody}>
@@ -1183,11 +1207,11 @@ export function ServicePage() {
 								className={classes.whyEyebrow}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? WHY_EYEBROW_DELAY : 0,
 									duration: isActive ? WHY_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								{why.eyebrow}
 							</motion.span>
@@ -1196,11 +1220,11 @@ export function ServicePage() {
 									className={classes.whyHeading}
 									initial={init}
 									animate={isActive ? anim : init}
-									transition={{
+									transition={tx({
 										delay: isActive ? WHY_HEADING_DELAY : 0,
 										duration: isActive ? WHY_DURATION : EXIT_DURATION,
 										ease: EASE,
-									}}
+									})}
 								>
 									{why.heading}
 								</motion.h2>
@@ -1211,11 +1235,11 @@ export function ServicePage() {
 											className={classes.whyCard}
 											initial={init}
 											animate={isActive ? anim : init}
-											transition={{
+											transition={tx({
 												delay: isActive ? WHY_CARD_BASE_DELAY + idx * WHY_CARD_STAGGER : 0,
 												duration: isActive ? WHY_DURATION : EXIT_DURATION,
 												ease: EASE,
-											}}
+											})}
 										>
 											<div className={classes.whyCardHeader}>
 												<span className={classes.whyCardNumber}>{formatCapabilityIndex(idx)}</span>
@@ -1239,11 +1263,11 @@ export function ServicePage() {
 						className={classes.fitColumn}
 						initial={init}
 						animate={isActive ? anim : init}
-						transition={{
+						transition={tx({
 							delay: isActive ? FIT_COLUMN_BASE_DELAY + idx * FIT_COLUMN_STAGGER : 0,
 							duration: isActive ? FIT_DURATION : EXIT_DURATION,
 							ease: EASE,
-						}}
+						})}
 					>
 						<span className={classes.fitColumnLabel}>{col.label}</span>
 						{col.items.map((item, iIdx) => (
@@ -1262,11 +1286,11 @@ export function ServicePage() {
 								className={classes.fitEyebrow}
 								initial={init}
 								animate={isActive ? anim : init}
-								transition={{
+								transition={tx({
 									delay: isActive ? FIT_EYEBROW_DELAY : 0,
 									duration: isActive ? FIT_DURATION : EXIT_DURATION,
 									ease: EASE,
-								}}
+								})}
 							>
 								{fit.eyebrow}
 							</motion.span>
@@ -1275,11 +1299,11 @@ export function ServicePage() {
 									className={classes.fitHeading}
 									initial={init}
 									animate={isActive ? anim : init}
-									transition={{
+									transition={tx({
 										delay: isActive ? FIT_HEADING_DELAY : 0,
 										duration: isActive ? FIT_DURATION : EXIT_DURATION,
 										ease: EASE,
-									}}
+									})}
 								>
 									{fit.heading}
 								</motion.h2>
@@ -1295,7 +1319,7 @@ export function ServicePage() {
 			case 'contact':
 				return (
 					<div className={classes.contactWrapper}>
-						<ContactSection isActive={isActive} />
+						<ContactSection isActive={isActive} hasBeenSeen={hasBeenSeen} />
 					</div>
 				);
 			default:
@@ -1315,8 +1339,8 @@ export function ServicePage() {
 						y: lastFeatureYRef.current,
 					}}
 					transition={{
-						opacity: { duration: 0.6, ease: 'easeOut' },
-						y: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
+						opacity: { duration: 0.3, ease: 'easeOut' },
+						y: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
 					}}
 				/>
 				{service.feature2 && (
@@ -1344,6 +1368,7 @@ export function ServicePage() {
 					const isActive = isFeatureSection
 						? isCurrentActive && phase !== 'out'
 						: isCurrentActive;
+					const hasBeenSeen = seen.has(i);
 					return (
 						<motion.div
 							key={`${slug}-${i}`}
@@ -1355,7 +1380,7 @@ export function ServicePage() {
 							animate={{ opacity: getOpacity(i) }}
 							transition={{ duration: getDuration(), ease: 'linear' }}
 						>
-							<div className={classes.sectionInner}>{renderSection(type, isActive)}</div>
+							<div className={classes.sectionInner}>{renderSection(type, isActive, hasBeenSeen)}</div>
 						</motion.div>
 					);
 				})}

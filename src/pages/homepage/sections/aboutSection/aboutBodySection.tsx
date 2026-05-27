@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components';
 import classes from './aboutBodySection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
 // Word-by-word reveal in four phrases:
 //   1. "HUMO™"
@@ -18,7 +18,7 @@ type Word = { text: string; className?: string; extraGapBefore?: number };
 
 const WORDS: Word[] = [
 	{ text: 'HUMO™', className: 'humo' },
-	{ text: 'is', extraGapBefore: 0.5 },
+	{ text: 'is', extraGapBefore: 0.25 },
 	{ text: 'a' },
 	{ text: 'brand' },
 	{ text: 'and' },
@@ -29,17 +29,17 @@ const WORDS: Word[] = [
 	{ text: 'together' },
 	{ text: 'design' },
 	{ text: 'excellence,' },
-	{ text: 'technical', extraGapBefore: 0.5 },
+	{ text: 'technical', extraGapBefore: 0.25 },
 	{ text: 'precision,' },
-	{ text: 'and', extraGapBefore: 0.5 },
+	{ text: 'and', extraGapBefore: 0.25 },
 	{ text: 'strategic' },
 	{ text: 'clarity.' },
 ];
 
-const FIRST_WORD_DELAY = 0.4;
-const WORD_STAGGER = 0.18;
-const WORD_DURATION = 0.9;
-const FADE_OUT_DURATION = 0.25;
+const FIRST_WORD_DELAY = 0.2;
+const WORD_STAGGER = 0.09;
+const WORD_DURATION = 0.45;
+const FADE_OUT_DURATION = 0.125;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Cumulative delay per word — previous delay + stagger + any phrase gap.
@@ -51,9 +51,9 @@ const WORD_DELAYS: number[] = WORDS.reduce<number[]>((acc, word, i) => {
 
 // Button lands shortly after the last word's animation completes.
 const LAST_WORD_END = WORD_DELAYS[WORD_DELAYS.length - 1] + WORD_DURATION;
-const BUTTON_DELAY = LAST_WORD_END + 0.3;
+const BUTTON_DELAY = LAST_WORD_END + 0.15;
 
-export const AboutBodySection = ({ isActive = false }: Props) => {
+export const AboutBodySection = ({ isActive = false, hasBeenSeen = false }: Props) => {
 	const navigate = useNavigate();
 
 	return (
@@ -71,7 +71,7 @@ export const AboutBodySection = ({ isActive = false }: Props) => {
 								y: isActive ? 0 : 20,
 								filter: isActive ? 'blur(0px)' : 'blur(8px)',
 							}}
-							transition={{
+							transition={hasBeenSeen ? { duration: 0 } : {
 								duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
 								delay: isActive ? WORD_DELAYS[i] : 0,
 								ease: EASE,
@@ -89,8 +89,8 @@ export const AboutBodySection = ({ isActive = false }: Props) => {
 					y: isActive ? 0 : 40,
 					opacity: isActive ? 1 : 0,
 				}}
-				transition={{
-					duration: isActive ? 0.8 : FADE_OUT_DURATION,
+				transition={hasBeenSeen ? { duration: 0 } : {
+					duration: isActive ? 0.4 : FADE_OUT_DURATION,
 					delay: isActive ? BUTTON_DELAY : 0,
 					ease: 'easeOut',
 				}}

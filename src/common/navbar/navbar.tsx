@@ -62,7 +62,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 	// this, the navbar repopulates on click while the drawer is still
 	// visible, producing the flash the user reported.
 	const [menuVisuallyOpen, setMenuVisuallyOpen] = useState(false);
-	const DRAWER_TRANSITION_MS = 300;
+	const DRAWER_TRANSITION_MS = 150;
 
 	// Bumped after every close-transition completes. Used as a React `key`
 	// on the drawer so the next open mounts a fresh DOM element with a

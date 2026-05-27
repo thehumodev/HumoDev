@@ -1,16 +1,16 @@
 import { motion } from 'framer-motion';
 import classes from './projectSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
 export const PROJECT_GRADIENT = 'radial-gradient(93.36% 131.01% at 50% 93.42%, #160FFD 1.14%, #D0CFFE 100%)';
 
-const EYEBROW_DELAY = 0.3;
-const HEADING_DELAY = 0.7;
-const DESCRIPTION_DELAY = 1.5;
-const CTA_DELAY = 1.9;
-const MAC_DELAY = 2.2;
-const FADE_OUT_DURATION = 0.25;
+const EYEBROW_DELAY = 0.15;
+const HEADING_DELAY = 0.35;
+const DESCRIPTION_DELAY = 0.75;
+const CTA_DELAY = 0.95;
+const MAC_DELAY = 1.1;
+const FADE_OUT_DURATION = 0.125;
 
 const MediumLogo = () => (
 	<img src="/assets/images/mediumLogo.webp" alt="Medium" className={classes.mediumLogo} />
@@ -22,7 +22,7 @@ const ArrowIcon = () => (
 	</svg>
 );
 
-export const ProjectSection = ({ isActive = false }: Props) => {
+export const ProjectSection = ({ isActive = false, hasBeenSeen = false }: Props) => {
 	return (
 		<div className={classes.mainContainer}>
 			<div className={classes.gradient} style={{ background: PROJECT_GRADIENT }} />
@@ -31,8 +31,8 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 					className={classes.eyebrow}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: isActive ? 1 : 0 }}
-					transition={{
-						duration: isActive ? 0.4 : FADE_OUT_DURATION,
+					transition={hasBeenSeen ? { duration: 0 } : {
+						duration: isActive ? 0.2 : FADE_OUT_DURATION,
 						delay: isActive ? EYEBROW_DELAY : 0,
 						ease: 'easeOut',
 					}}
@@ -49,8 +49,8 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 						y: isActive ? 0 : 20,
 						filter: isActive ? 'blur(0px)' : 'blur(12px)',
 					}}
-					transition={{
-						duration: isActive ? 0.8 : FADE_OUT_DURATION,
+					transition={hasBeenSeen ? { duration: 0 } : {
+						duration: isActive ? 0.4 : FADE_OUT_DURATION,
 						delay: isActive ? HEADING_DELAY : 0,
 						ease: 'easeOut',
 					}}
@@ -63,8 +63,8 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 					className={classes.description}
 					initial={{ opacity: 0 }}
 					animate={{ opacity: isActive ? 1 : 0 }}
-					transition={{
-						duration: isActive ? 0.5 : FADE_OUT_DURATION,
+					transition={hasBeenSeen ? { duration: 0 } : {
+						duration: isActive ? 0.25 : FADE_OUT_DURATION,
 						delay: isActive ? DESCRIPTION_DELAY : 0,
 						ease: 'easeOut',
 					}}
@@ -77,8 +77,8 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 					className={classes.cta}
 					initial={{ opacity: 0, y: 10 }}
 					animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
-					transition={{
-						duration: isActive ? 0.5 : FADE_OUT_DURATION,
+					transition={hasBeenSeen ? { duration: 0 } : {
+						duration: isActive ? 0.25 : FADE_OUT_DURATION,
 						delay: isActive ? CTA_DELAY : 0,
 						ease: 'easeOut',
 					}}
@@ -94,8 +94,8 @@ export const ProjectSection = ({ isActive = false }: Props) => {
 					className={classes.frame}
 					initial={{ opacity: 0, y: 40 }}
 					animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 40 }}
-					transition={{
-						duration: isActive ? 0.8 : FADE_OUT_DURATION,
+					transition={hasBeenSeen ? { duration: 0 } : {
+						duration: isActive ? 0.4 : FADE_OUT_DURATION,
 						delay: isActive ? MAC_DELAY : 0,
 						ease: 'easeOut',
 					}}

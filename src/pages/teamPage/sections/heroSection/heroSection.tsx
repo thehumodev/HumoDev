@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Fragment } from 'react';
 import classes from './heroSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
 // Title animates word-by-word: "Three" → "Founders," then a deliberate breath
 // before "one Vision" lands. The phrase gap (extraGapBefore on "one") is
@@ -14,21 +14,21 @@ type Word = { text: string; extraGapBefore?: number };
 const TITLE_WORDS: Word[] = [
 	{ text: 'Three' },
 	{ text: 'Founders,' },
-	{ text: 'one', extraGapBefore: 0.85 },
+	{ text: 'one', extraGapBefore: 0.425 },
 	{ text: 'Vision' },
 ];
 
 // Eyebrow splits into two staggered spans — "TEAM" (label, grey) then
 // "HUMO" (bold, white) — matching the about / services hero pattern. HUMO
 // follows TEAM by ~0.25s so the two read as one phrase with a small beat.
-const TEAM_DELAY = 0.4;
-const HUMO_DELAY = 0.65;
-const EYEBROW_DURATION = 0.7;
+const TEAM_DELAY = 0.2;
+const HUMO_DELAY = 0.325;
+const EYEBROW_DURATION = 0.35;
 
-const TITLE_FIRST_DELAY = 0.9;
-const WORD_STAGGER = 0.22;
-const WORD_DURATION = 0.9;
-const FADE_OUT_DURATION = 0.25;
+const TITLE_FIRST_DELAY = 0.45;
+const WORD_STAGGER = 0.11;
+const WORD_DURATION = 0.45;
+const FADE_OUT_DURATION = 0.125;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 // Cumulative delay for each title word — a word's delay is the previous word's
@@ -46,7 +46,7 @@ const TITLE_WORD_DELAYS: number[] = TITLE_WORDS.reduce<number[]>((acc, word, i) 
 const blurInit = { opacity: 0, y: 20, filter: 'blur(12px)' };
 const blurAnim = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
-export function HeroSection({ isActive = false }: Props) {
+export function HeroSection({ isActive = false, hasBeenSeen = false }: Props) {
 	return (
 		<section className={classes.hero}>
 			<div className={classes.content}>
@@ -55,7 +55,7 @@ export function HeroSection({ isActive = false }: Props) {
 						className={classes.eyebrowLabel}
 						initial={blurInit}
 						animate={isActive ? blurAnim : blurInit}
-						transition={{
+						transition={hasBeenSeen ? { duration: 0 } : {
 							delay: isActive ? TEAM_DELAY : 0,
 							duration: isActive ? EYEBROW_DURATION : FADE_OUT_DURATION,
 							ease: EASE,
@@ -67,7 +67,7 @@ export function HeroSection({ isActive = false }: Props) {
 						className={classes.eyebrowBold}
 						initial={blurInit}
 						animate={isActive ? blurAnim : blurInit}
-						transition={{
+						transition={hasBeenSeen ? { duration: 0 } : {
 							delay: isActive ? HUMO_DELAY : 0,
 							duration: isActive ? EYEBROW_DURATION : FADE_OUT_DURATION,
 							ease: EASE,
@@ -86,7 +86,7 @@ export function HeroSection({ isActive = false }: Props) {
 								className={classes.word}
 								initial={blurInit}
 								animate={isActive ? blurAnim : blurInit}
-								transition={{
+								transition={hasBeenSeen ? { duration: 0 } : {
 									delay: isActive ? TITLE_WORD_DELAYS[i] : 0,
 									duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
 									ease: EASE,

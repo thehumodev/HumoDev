@@ -6,7 +6,7 @@
 	font-family: $ff-body;
 	font-weight: $fw-medium;
 	cursor: pointer;
-	transition: all 0.2s ease;
+	transition: all 0.1s ease;
 	outline: none;
 	user-select: none;
 	border: none;
@@ -242,7 +242,7 @@
 	border: 2px solid transparent;
 	border-top: 2px solid currentColor;
 	border-radius: 50%;
-	animation: spin 1s linear infinite;
+	animation: spin 0.5s linear infinite;
 }
 
 @keyframes spin {
@@ -258,7 +258,7 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	transition: transform 0.2s ease;
+	transition: transform 0.1s ease;
 	padding: 0;
 	&.md {
 		width: 12px;

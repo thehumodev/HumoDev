@@ -351,7 +351,7 @@ export function ContactPage() {
 								initial={{ opacity: 0, y: 8 }}
 								animate={{ opacity: 1, y: 0 }}
 								exit={{ opacity: 0, y: -8 }}
-								transition={{ duration: 0.25, ease: 'easeOut' }}
+								transition={{ duration: 0.125, ease: 'easeOut' }}
 							>
 								<h1 className={classes.heroHeading}>
 									Thanks, {formData.name.split(' ')[0]}.
@@ -379,7 +379,7 @@ export function ContactPage() {
 								initial={{ opacity: 0, y: 8 }}
 								animate={{ opacity: 1, y: 0 }}
 								exit={{ opacity: 0, y: -8 }}
-								transition={{ duration: 0.2, ease: 'easeOut' }}
+								transition={{ duration: 0.1, ease: 'easeOut' }}
 							>
 								<h1 className={classes.heroHeading}>{heading}</h1>
 

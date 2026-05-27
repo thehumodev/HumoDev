@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import classes from './meetTheTeamSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
 type Member = { name: string; role: string; image: string };
 
@@ -13,27 +13,27 @@ const MEMBERS: Member[] = [
 
 const CARD_OVERLAY = 'linear-gradient(180deg, rgba(0, 0, 0, 0) 69.08%, rgba(0, 0, 0, 0.62) 100%)';
 
-const EYEBROW_DELAY = 0.3;
-const HEADING_DELAY = 0.7;
+const EYEBROW_DELAY = 0.15;
+const HEADING_DELAY = 0.35;
 // Images fade in one by one first…
-const IMAGES_BASE_DELAY = 1.3;
-const IMAGE_STAGGER = 0.2;
-const IMAGE_DURATION = 0.6;
+const IMAGES_BASE_DELAY = 0.65;
+const IMAGE_STAGGER = 0.1;
+const IMAGE_DURATION = 0.3;
 // …then the name/role text blocks follow in the same left→right order.
-const TEXT_BASE_DELAY = 2.1;
-const TEXT_STAGGER = 0.15;
-const TEXT_DURATION = 0.5;
-const FADE_OUT_DURATION = 0.25;
+const TEXT_BASE_DELAY = 1.05;
+const TEXT_STAGGER = 0.075;
+const TEXT_DURATION = 0.25;
+const FADE_OUT_DURATION = 0.125;
 
-export const MeetTheTeamSection = ({ isActive = false }: Props) => (
+export const MeetTheTeamSection = ({ isActive = false, hasBeenSeen = false }: Props) => (
 	<div className={classes.mainContainer}>
 		<div className={classes.header}>
 			<motion.div
 				className={classes.eyebrow}
 				initial={{ opacity: 0 }}
 				animate={{ opacity: isActive ? 1 : 0 }}
-				transition={{
-					duration: isActive ? 0.4 : FADE_OUT_DURATION,
+				transition={hasBeenSeen ? { duration: 0 } : {
+					duration: isActive ? 0.2 : FADE_OUT_DURATION,
 					delay: isActive ? EYEBROW_DELAY : 0,
 					ease: 'easeOut',
 				}}
@@ -49,8 +49,8 @@ export const MeetTheTeamSection = ({ isActive = false }: Props) => (
 					y: isActive ? 0 : 20,
 					filter: isActive ? 'blur(0px)' : 'blur(12px)',
 				}}
-				transition={{
-					duration: isActive ? 0.8 : FADE_OUT_DURATION,
+				transition={hasBeenSeen ? { duration: 0 } : {
+					duration: isActive ? 0.4 : FADE_OUT_DURATION,
 					delay: isActive ? HEADING_DELAY : 0,
 					ease: 'easeOut',
 				}}
@@ -66,7 +66,7 @@ export const MeetTheTeamSection = ({ isActive = false }: Props) => (
 						style={{ backgroundImage: `${CARD_OVERLAY}, url('${m.image}')` }}
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 20 }}
-						transition={{
+						transition={hasBeenSeen ? { duration: 0 } : {
 							duration: isActive ? IMAGE_DURATION : FADE_OUT_DURATION,
 							delay: isActive ? IMAGES_BASE_DELAY + i * IMAGE_STAGGER : 0,
 							ease: 'easeOut',
@@ -76,7 +76,7 @@ export const MeetTheTeamSection = ({ isActive = false }: Props) => (
 						className={classes.cardMeta}
 						initial={{ opacity: 0, y: 10 }}
 						animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
-						transition={{
+						transition={hasBeenSeen ? { duration: 0 } : {
 							duration: isActive ? TEXT_DURATION : FADE_OUT_DURATION,
 							delay: isActive ? TEXT_BASE_DELAY + i * TEXT_STAGGER : 0,
 							ease: 'easeOut',

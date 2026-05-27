@@ -19,7 +19,7 @@ const STORAGE_KEYS = {
 export const LogoAnimation: React.FC<Props> = ({
 	logoSize = 340,
 	logoClassName = '',
-	transitionDuration = 1,
+	transitionDuration = 0.5,
 	onAnimationComplete,
 	setShowMainPage,
 	videoScaleData,
@@ -35,7 +35,7 @@ export const LogoAnimation: React.FC<Props> = ({
 	useEffect(() => {
 		const runAnimationSequence = async () => {
 			try {
-				await new Promise((resolve) => setTimeout(resolve, 250));
+				await new Promise((resolve) => setTimeout(resolve, 125));
 
 				await backgroundControls.start({
 					backgroundColor: '#000000',
@@ -45,17 +45,17 @@ export const LogoAnimation: React.FC<Props> = ({
 					},
 				});
 
-				await new Promise((resolve) => setTimeout(resolve, isFirstLoad ? 1500 : 250));
+				await new Promise((resolve) => setTimeout(resolve, isFirstLoad ? 750 : 125));
 
 				await logoControls.start({
 					opacity: 0,
 					transition: {
-						duration: 0.75,
+						duration: 0.375,
 						ease: 'easeInOut',
 					},
 				});
 
-				await new Promise((resolve) => setTimeout(resolve, 250));
+				await new Promise((resolve) => setTimeout(resolve, 125));
 
 				sessionStorage.setItem(STORAGE_KEYS.VIDEO_PLAYED, 'true');
 				setShowMainPage(true);

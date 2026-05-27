@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import classes from './approachSection.module.scss';
 
-type Props = { isActive?: boolean };
+type Props = { isActive?: boolean; hasBeenSeen?: boolean };
 
 type Word = { text: string; italic?: boolean };
 
@@ -22,19 +22,19 @@ const LINES: Word[][] = [
 
 const WORDS: Word[] = LINES.flat();
 
-const LABEL_DELAY = 0.3;
-const FIRST_WORD_DELAY = 1.0;
-const WORD_STAGGER = 0.22;
-const WORD_DURATION = 0.9;
-const FADE_OUT_DURATION = 0.25;
+const LABEL_DELAY = 0.15;
+const FIRST_WORD_DELAY = 0.5;
+const WORD_STAGGER = 0.11;
+const WORD_DURATION = 0.45;
+const FADE_OUT_DURATION = 0.125;
 // Extra breath after the comma in "...journey,"
-const COMMA_PAUSE = 0.45;
+const COMMA_PAUSE = 0.225;
 const COMMA_AFTER_INDEX = 5;
 // Extra breath before "together." — word index 9 comes after "forward" (8).
-const FORWARD_PAUSE = 0.8;
+const FORWARD_PAUSE = 0.4;
 const FORWARD_AFTER_INDEX = 8;
 
-export const ApproachSection = ({ isActive = false }: Props) => {
+export const ApproachSection = ({ isActive = false, hasBeenSeen = false }: Props) => {
 	let wordIndex = 0;
 	return (
 		<div className={classes.mainContainer}>
@@ -42,8 +42,8 @@ export const ApproachSection = ({ isActive = false }: Props) => {
 				className={classes.label}
 				initial={{ opacity: 0 }}
 				animate={{ opacity: isActive ? 1 : 0 }}
-				transition={{
-					duration: isActive ? 0.4 : FADE_OUT_DURATION,
+				transition={hasBeenSeen ? { duration: 0 } : {
+					duration: isActive ? 0.2 : FADE_OUT_DURATION,
 					delay: isActive ? LABEL_DELAY : 0,
 					ease: 'easeOut',
 				}}
@@ -64,7 +64,7 @@ export const ApproachSection = ({ isActive = false }: Props) => {
 										opacity: isActive ? 1 : 0,
 										filter: isActive ? 'blur(0px)' : 'blur(8px)',
 									}}
-									transition={{
+									transition={hasBeenSeen ? { duration: 0 } : {
 										duration: isActive ? WORD_DURATION : FADE_OUT_DURATION,
 										delay: isActive
 											? FIRST_WORD_DELAY +
