@@ -9,7 +9,6 @@ interface Props {
 	description: string;
 	hasFeaturedBadge?: boolean;
 	variant?: 'default' | 'blurred';
-	link?: string;
 }
 
 export const ServiceCard: React.FC<Props> = ({
@@ -18,7 +17,6 @@ export const ServiceCard: React.FC<Props> = ({
 	description,
 	hasFeaturedBadge,
 	variant = 'default',
-	link,
 }: Props) => (
 	<section
 		className={clsx(classes.card, {
