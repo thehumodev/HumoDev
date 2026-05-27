@@ -1,6 +1,6 @@
 import React from 'react';
 import { ButtonProps, isLinkButton, isButtonElement } from '../../types/buttonTypes';
-import styles from './Button.module.scss';
+import styles from './button.module.scss';
 
 // Loading Spinner Component
 const LoadingSpinner: React.FC<{ size: 'md' | 'sm' }> = ({ size }) => (
