@@ -120,7 +120,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 		>
 			<div className={classes.container}>
 				<img
-					src="../../../public/assets/icons/HumoLogo.svg"
+					src="/assets/icons/HumoLogo.svg"
 					alt="Humo Logo"
 					className={classes.logo}
 					onClick={() => go('/')}
@@ -177,7 +177,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 							aria-hidden={!menuOpen}
 						>
 							<img
-								src="../../../public/assets/icons/HumoLogo.svg"
+								src="/assets/icons/HumoLogo.svg"
 								alt="Humo Logo"
 								className={classes.drawerLogo}
 								aria-hidden

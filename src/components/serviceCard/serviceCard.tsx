@@ -27,7 +27,7 @@ export const ServiceCard: React.FC<Props> = ({
 		{hasFeaturedBadge && (
 			<div className={classes.featuredBadge}>
 				<img
-					src="../../../public/assets/icons/featuredIcon.svg"
+					src="/assets/icons/featuredIcon.svg"
 					alt="Featured Icon"
 					className={classes.featuredIcon}
 				/>
