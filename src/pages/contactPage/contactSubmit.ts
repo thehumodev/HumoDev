@@ -88,12 +88,12 @@ export async function submitContactForm(payload: ContactPayload): Promise<void> 
 			// Both indicate a client-side bug (wrong origin or wrong method)
 			// rather than something the user can fix. Generic message.
 			throw new ContactSubmitError(
-				'Something went wrong on our end — try again in a moment, or email hello@humodev.com.',
+				'Something went wrong on our end. Try again in a moment, or email hello@humodev.com.',
 				body,
 			);
 		default:
 			throw new ContactSubmitError(
-				'Something went wrong on our end — try again in a moment, or email hello@humodev.com.',
+				'Something went wrong on our end. Try again in a moment, or email hello@humodev.com.',
 				body,
 			);
 	}

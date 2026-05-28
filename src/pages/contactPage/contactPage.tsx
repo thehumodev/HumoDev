@@ -294,7 +294,7 @@ export function ContactPage() {
 			const message =
 				err instanceof ContactSubmitError
 					? err.message
-					: "Something went wrong on our end — try again in a moment, or email hello@humodev.com.";
+					: 'Something went wrong on our end. Try again in a moment, or email hello@humodev.com.';
 			setSubmitError(message);
 		} finally {
 			setSubmitting(false);
