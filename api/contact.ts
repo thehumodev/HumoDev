@@ -9,24 +9,13 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type {
-	ContactEngagement,
-	ContactProjectType,
-} from '../src/pages/contactPage/contactSubmit';
+import type { ContactProjectType } from '../src/pages/contactPage/contactSubmit';
 
 // ---------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------
 
-const PROJECT_TYPES: readonly ContactProjectType[] = [
-	'web-dev',
-	'branding',
-	'product-design',
-	'maas',
-	'other',
-];
-
-const ENGAGEMENTS: readonly ContactEngagement[] = ['full-equity', 'hybrid', 'retainer'];
+const PROJECT_TYPES: readonly ContactProjectType[] = ['web-dev', 'branding', 'mvp', 'other'];
 
 // If the client-sent submittedAt drifts more than this from the server's
 // clock, we clamp to server time instead of trusting the client. Five
@@ -112,7 +101,6 @@ interface NormalisedPayload {
 	email: string;
 	company: string | null;
 	project_type: ContactProjectType;
-	engagement: ContactEngagement;
 	message: string;
 	submitted_at: string; // ISO
 	source_path: string;
@@ -176,16 +164,6 @@ function validate(body: unknown): ValidationResult {
 		projectType = b.projectType as ContactProjectType;
 	}
 
-	// engagement --------------------------------------------------------
-	let engagement: ContactEngagement = 'retainer';
-	if (!isString(b.engagement)) {
-		fields.engagement = 'Required';
-	} else if (!ENGAGEMENTS.includes(b.engagement as ContactEngagement)) {
-		fields.engagement = 'Invalid value';
-	} else {
-		engagement = b.engagement as ContactEngagement;
-	}
-
 	// message -----------------------------------------------------------
 	let message = '';
 	if (!isString(b.message)) {
@@ -232,7 +210,6 @@ function validate(body: unknown): ValidationResult {
 			email,
 			company,
 			project_type: projectType,
-			engagement,
 			message,
 			submitted_at: submittedAt.toISOString(),
 			source_path: source,
@@ -305,7 +282,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 			email: validation.value.email,
 			company: validation.value.company,
 			project_type: validation.value.project_type,
-			engagement: validation.value.engagement,
 			message: validation.value.message,
 			submitted_at: validation.value.submitted_at,
 			source_path: validation.value.source_path,

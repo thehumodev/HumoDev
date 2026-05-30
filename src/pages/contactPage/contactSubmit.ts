@@ -2,21 +2,13 @@
 // When the backend lands, replace the body of `submitContactForm` with a real
 // `fetch()` call — the page component does not need to change.
 
-export type ContactProjectType =
-	| 'web-dev'
-	| 'branding'
-	| 'product-design'
-	| 'maas'
-	| 'other';
-
-export type ContactEngagement = 'full-equity' | 'hybrid' | 'retainer';
+export type ContactProjectType = 'web-dev' | 'branding' | 'mvp' | 'other';
 
 export interface ContactPayload {
 	name: string;
 	email: string;
 	company: string; // empty string when not provided
 	projectType: ContactProjectType;
-	engagement: ContactEngagement;
 	message: string;
 	// Captured at submit time so we can correlate with analytics / replay sessions.
 	submittedAt: string; // ISO timestamp

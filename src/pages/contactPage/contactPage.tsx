@@ -7,12 +7,11 @@ import {
 	ContactSubmitError,
 	type ContactPayload,
 	type ContactProjectType,
-	type ContactEngagement,
 } from './contactSubmit';
 
 // ---- Field schema -------------------------------------------------------
 // Order maps directly to the step sequence the user walks through.
-type FieldKey = 'name' | 'email' | 'company' | 'projectType' | 'engagement' | 'message';
+type FieldKey = 'name' | 'email' | 'company' | 'projectType' | 'message';
 
 type FormData = Record<FieldKey, string>;
 
@@ -50,7 +49,7 @@ const STEPS: Step[] = [
 	{
 		key: 'name',
 		kind: 'input',
-		heading: "Let's build something.",
+		heading: 'Tell us your name',
 		label: 'Name',
 		placeholder: 'ENTER YOUR NAME HERE',
 		inputType: 'text',
@@ -59,7 +58,7 @@ const STEPS: Step[] = [
 	{
 		key: 'email',
 		kind: 'input',
-		heading: 'How can we reach you?',
+		heading: "What's your email?",
 		label: 'Email',
 		placeholder: 'YOU@COMPANY.COM',
 		inputType: 'email',
@@ -68,7 +67,7 @@ const STEPS: Step[] = [
 	{
 		key: 'company',
 		kind: 'input',
-		heading: 'Where are you building?',
+		heading: 'Where do you work at?',
 		label: 'Company / Organization',
 		placeholder: 'COMPANY NAME',
 		inputType: 'text',
@@ -77,37 +76,20 @@ const STEPS: Step[] = [
 	{
 		key: 'projectType',
 		kind: 'choice',
-		heading: 'What kind of project?',
+		heading: 'Where can we help?',
 		label: 'Project type',
 		options: [
 			{ value: 'web-dev', label: 'Web / Product Development' },
 			{ value: 'branding', label: 'Branding & Strategy' },
-			{ value: 'product-design', label: 'Product Design' },
-			{ value: 'maas', label: 'MaaS (Marketing as a Service)' },
+			{ value: 'mvp', label: 'MVP' },
 			{ value: 'other', label: 'Something else' },
-		],
-		required: true,
-	},
-	{
-		key: 'engagement',
-		kind: 'choice',
-		heading: 'How would you like to work together?',
-		label: 'Engagement model',
-		options: [
-			{
-				value: 'full-equity',
-				label: 'Full Equity',
-				description: 'We build alongside you, paid in equity.',
-			},
-			{ value: 'hybrid', label: 'Hybrid', description: 'A mix of cash and equity.' },
-			{ value: 'retainer', label: 'Retainer', description: 'Monthly retainer engagement.' },
 		],
 		required: true,
 	},
 	{
 		key: 'message',
 		kind: 'textarea',
-		heading: 'Tell us about it.',
+		heading: 'Describe your project',
 		label: 'Project details',
 		placeholder:
 			'What are you building, where are you stuck, and what does success look like in 6 months?',
@@ -127,16 +109,6 @@ function isStepValid(step: Step, value: string): boolean {
 	if (step.kind === 'input' && step.inputType === 'email') return EMAIL_RE.test(trimmed);
 	return true;
 }
-
-// Pre-built label lookups for the success summary — keep the render path
-// cheap and avoid re-traversing STEPS for every row.
-const PROJECT_TYPE_LABELS: Record<string, string> = Object.fromEntries(
-	(STEPS.find((s) => s.key === 'projectType') as ChoiceStep).options.map((o) => [o.value, o.label]),
-);
-
-const ENGAGEMENT_LABELS: Record<string, string> = Object.fromEntries(
-	(STEPS.find((s) => s.key === 'engagement') as ChoiceStep).options.map((o) => [o.value, o.label]),
-);
 
 // Contact column — same email + social links across every step + the
 // success state, so it lives outside the step-animated content as a
@@ -184,7 +156,6 @@ export function ContactPage() {
 		email: '',
 		company: '',
 		projectType: '',
-		engagement: '',
 		message: '',
 	});
 	const [submitting, setSubmitting] = useState(false);
@@ -216,38 +187,25 @@ export function ContactPage() {
 	);
 
 	// Personalized step headings — once the user enters their name we
-	// reference it in subsequent prompts; once the company is in, that
-	// takes priority for later steps. Each branch falls back gracefully
-	// so the headings still read fine if the user skips around via the
-	// stepper before filling earlier fields.
+	// reference it on the email step. Other steps stay static. Fall back
+	// gracefully when the name is empty (user jumped via the stepper).
 	const heading = useMemo(() => {
 		const firstName = formData.name.trim().split(' ')[0];
-		const company = formData.company.trim();
 		switch (stepIndex) {
 			case 0:
-				return "Let's build something.";
+				return 'Tell us your name';
 			case 1:
-				return firstName ? `Nice to meet you, ${firstName}.` : 'How can we reach you?';
+				return firstName ? `Hey ${firstName}, what's your email?` : "What's your email?";
 			case 2:
-				return firstName
-					? `Where are you building, ${firstName}?`
-					: 'Where are you building?';
+				return 'Where do you work at?';
 			case 3:
-				if (company) return `What are we making at ${company}?`;
-				if (firstName) return `What kind of project, ${firstName}?`;
-				return 'What kind of project?';
+				return 'Where can we help?';
 			case 4:
-				if (company) return `How should we work together with ${company}?`;
-				if (firstName) return `How should we work together, ${firstName}?`;
-				return 'How would you like to work together?';
-			case 5:
-				if (company) return `Tell us about the work at ${company}.`;
-				if (firstName) return `Tell us about it, ${firstName}.`;
-				return 'Tell us about it.';
+				return 'Describe your project';
 			default:
 				return STEPS[stepIndex]?.heading ?? '';
 		}
-	}, [stepIndex, formData.name, formData.company]);
+	}, [stepIndex, formData.name]);
 
 	const updateField = (key: FieldKey, value: string) => {
 		setFormData((prev) => ({ ...prev, [key]: value }));
@@ -283,7 +241,6 @@ export function ContactPage() {
 				email: formData.email.trim(),
 				company: formData.company.trim(),
 				projectType: formData.projectType as ContactProjectType,
-				engagement: formData.engagement as ContactEngagement,
 				message: formData.message.trim(),
 				submittedAt: new Date().toISOString(),
 				source: typeof window !== 'undefined' ? window.location.pathname : '/contact',
@@ -301,14 +258,6 @@ export function ContactPage() {
 		}
 	};
 
-	const handleRestart = () => {
-		setFormData({ name: '', email: '', company: '', projectType: '', engagement: '', message: '' });
-		setStepIndex(0);
-		setSubmitted(false);
-		setSubmitError(null);
-		setSubmitting(false);
-	};
-
 	// Enter advances on input/email; Ctrl+Enter on textarea so users can
 	// still write multi-line messages without accidentally submitting.
 	const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -319,18 +268,6 @@ export function ContactPage() {
 		e.preventDefault();
 		handleNext();
 	};
-
-	const summary = useMemo(
-		() => [
-			{ key: 'Name', value: formData.name },
-			{ key: 'Email', value: formData.email },
-			{ key: 'Company', value: formData.company || '—' },
-			{ key: 'Project type', value: PROJECT_TYPE_LABELS[formData.projectType] ?? formData.projectType },
-			{ key: 'Engagement', value: ENGAGEMENT_LABELS[formData.engagement] ?? formData.engagement },
-			{ key: 'Project details', value: formData.message },
-		],
-		[formData],
-	);
 
 	return (
 		<div className={classes.page}>
@@ -345,190 +282,176 @@ export function ContactPage() {
 
 						<AnimatePresence mode="wait" initial={false}>
 							{submitted ? (
-							<motion.div
-								key="success"
-								className={classes.successWrap}
-								initial={{ opacity: 0, y: 8 }}
-								animate={{ opacity: 1, y: 0 }}
-								exit={{ opacity: 0, y: -8 }}
-								transition={{ duration: 0.125, ease: 'easeOut' }}
-							>
-								<h1 className={classes.heroHeading}>
-									Thanks, {formData.name.split(' ')[0]}.
-								</h1>
-								<p className={classes.successText}>
-									We'll be in touch at <strong>{formData.email}</strong> within a day. Here's
-									what you sent:
-								</p>
-								<ul className={classes.summaryList}>
-									{summary.map((row) => (
-										<li key={row.key} className={classes.summaryRow}>
-											<span className={classes.summaryKey}>{row.key}</span>
-											<span className={classes.summaryValue}>{row.value}</span>
-										</li>
-									))}
-								</ul>
-								<button type="button" className={classes.restartBtn} onClick={handleRestart}>
-									Send another →
-								</button>
-							</motion.div>
-						) : (
-							<motion.div
-								key={`step-${stepIndex}`}
-								className={classes.stepWrap}
-								initial={{ opacity: 0, y: 8 }}
-								animate={{ opacity: 1, y: 0 }}
-								exit={{ opacity: 0, y: -8 }}
-								transition={{ duration: 0.1, ease: 'easeOut' }}
-							>
-								<h1 className={classes.heroHeading}>{heading}</h1>
-
-								<div
-									className={`${classes.formColumn} ${
-										step.kind === 'textarea' ? classes.formColumnWide : ''
-									}`}
+								<motion.div
+									key="success"
+									className={classes.successWrap}
+									initial={{ opacity: 0, y: 8 }}
+									animate={{ opacity: 1, y: 0 }}
+									exit={{ opacity: 0, y: -8 }}
+									transition={{ duration: 0.125, ease: 'easeOut' }}
 								>
-									{step.kind === 'input' && (
-										<div className={classes.field}>
-											<label htmlFor={`field-${step.key}`} className={classes.label}>
-												{step.label}
-												{!step.required && (
-													<span className={classes.helperText}> · optional</span>
-												)}
-											</label>
-											<input
-												id={`field-${step.key}`}
-												className={classes.input}
-												type={step.inputType}
-												placeholder={step.placeholder}
-												value={currentValue}
-												onChange={(e) => updateField(step.key, e.target.value)}
-												onKeyDown={handleKeyDown}
-												autoFocus
-												autoComplete={step.inputType === 'email' ? 'email' : 'name'}
-											/>
-										</div>
-									)}
-
-									{step.kind === 'textarea' && (
-										<div className={classes.field}>
-											<label htmlFor={`field-${step.key}`} className={classes.label}>
-												{step.label}
-											</label>
-											<textarea
-												id={`field-${step.key}`}
-												className={classes.textarea}
-												placeholder={step.placeholder}
-												value={currentValue}
-												onChange={(e) => updateField(step.key, e.target.value)}
-												onKeyDown={handleKeyDown}
-												autoFocus
-											/>
-											<span className={classes.helperText}>
-												Press Ctrl+Enter to submit
-											</span>
-										</div>
-									)}
-
-									{step.kind === 'choice' && (
-										<div
-											className={classes.field}
-											role="radiogroup"
-											aria-label={step.label}
-										>
-											<span className={classes.label}>{step.label}</span>
-											<div className={classes.choices}>
-												{step.options.map((option, idx) => {
-													const selected = currentValue === option.value;
-													return (
-														<button
-															type="button"
-															key={option.value}
-															ref={idx === 0 ? firstChoiceRef : undefined}
-															className={`${classes.choice} ${
-																selected ? classes.choiceSelected : ''
-															}`}
-															onClick={() => updateField(step.key, option.value)}
-															role="radio"
-															aria-checked={selected}
-															disabled={submitting}
-														>
-															<span
-																className={`${classes.choiceRadio} ${
-																	selected ? classes.choiceRadioFilled : ''
-																}`}
-															/>
-															<span>
-																<span className={classes.choiceLabel}>
-																	{option.label}
-																</span>
-																{option.description && (
-																	<>
-																		<br />
-																		<span className={classes.helperText}>
-																			{option.description}
-																		</span>
-																	</>
-																)}
-															</span>
-														</button>
-													);
-												})}
-											</div>
-										</div>
-									)}
-								</div>
-
-								{submitError && (
-									<p className={classes.errorText} role="alert">
-										{submitError}
+									<h1 className={classes.heroHeading}>Your message is with us.</h1>
+									<p className={classes.successText}>
+										We'll be in touch soon to move forward.
 									</p>
-								)}
+								</motion.div>
+							) : (
+								<motion.div
+									key={`step-${stepIndex}`}
+									className={classes.stepWrap}
+									initial={{ opacity: 0, y: 8 }}
+									animate={{ opacity: 1, y: 0 }}
+									exit={{ opacity: 0, y: -8 }}
+									transition={{ duration: 0.1, ease: 'easeOut' }}
+								>
+									<h1 className={classes.heroHeading}>{heading}</h1>
 
-								<div className={classes.controls}>
-									<div className={classes.progress} role="tablist" aria-label="Form steps">
-										{STEPS.map((s, i) => (
-											<button
-												key={i}
-												type="button"
-												className={`${classes.progressDot} ${
-													i < stepIndex
-														? classes.progressDotDone
-														: i === stepIndex
-															? classes.progressDotActive
-															: ''
-												}`}
-												onClick={() => handleStepClick(i)}
-												disabled={submitting}
-												aria-label={`Go to step ${i + 1}: ${s.label}`}
-												aria-current={i === stepIndex ? 'step' : undefined}
-											/>
-										))}
+									<div
+										className={`${classes.formColumn} ${
+											step.kind === 'textarea' ? classes.formColumnWide : ''
+										}`}
+									>
+										{step.kind === 'input' && (
+											<div className={classes.field}>
+												<label htmlFor={`field-${step.key}`} className={classes.label}>
+													{step.label}
+													{!step.required && (
+														<span className={classes.helperText}> · optional</span>
+													)}
+												</label>
+												<input
+													id={`field-${step.key}`}
+													className={classes.input}
+													type={step.inputType}
+													placeholder={step.placeholder}
+													value={currentValue}
+													onChange={(e) => updateField(step.key, e.target.value)}
+													onKeyDown={handleKeyDown}
+													autoFocus
+													autoComplete={step.inputType === 'email' ? 'email' : 'name'}
+												/>
+											</div>
+										)}
+
+										{step.kind === 'textarea' && (
+											<div className={classes.field}>
+												<label htmlFor={`field-${step.key}`} className={classes.label}>
+													{step.label}
+												</label>
+												<textarea
+													id={`field-${step.key}`}
+													className={classes.textarea}
+													placeholder={step.placeholder}
+													value={currentValue}
+													onChange={(e) => updateField(step.key, e.target.value)}
+													onKeyDown={handleKeyDown}
+													autoFocus
+												/>
+												<span className={classes.helperText}>
+													Press Ctrl+Enter to submit
+												</span>
+											</div>
+										)}
+
+										{step.kind === 'choice' && (
+											<div
+												className={classes.field}
+												role="radiogroup"
+												aria-label={step.label}
+											>
+												<span className={classes.label}>{step.label}</span>
+												<div className={classes.choices}>
+													{step.options.map((option, idx) => {
+														const selected = currentValue === option.value;
+														return (
+															<button
+																type="button"
+																key={option.value}
+																ref={idx === 0 ? firstChoiceRef : undefined}
+																className={`${classes.choice} ${
+																	selected ? classes.choiceSelected : ''
+																}`}
+																onClick={() => updateField(step.key, option.value)}
+																role="radio"
+																aria-checked={selected}
+																disabled={submitting}
+															>
+																<span
+																	className={`${classes.choiceRadio} ${
+																		selected ? classes.choiceRadioFilled : ''
+																	}`}
+																/>
+																<span>
+																	<span className={classes.choiceLabel}>
+																		{option.label}
+																	</span>
+																	{option.description && (
+																		<>
+																			<br />
+																			<span className={classes.helperText}>
+																				{option.description}
+																			</span>
+																		</>
+																	)}
+																</span>
+															</button>
+														);
+													})}
+												</div>
+											</div>
+										)}
 									</div>
 
-									<button
-										type="button"
-										className={`${classes.nextBtn} ${
-											isLastStep ? classes.nextBtnSubmit : ''
-										}`}
-										onClick={handleNext}
-										disabled={
-											submitting ||
-											(isLastStep ? !allStepsValid : !canAdvance)
-										}
-										aria-busy={submitting}
-									>
-										{submitting ? 'Sending…' : isLastStep ? 'Send →' : 'Next →'}
-									</button>
-								</div>
-							</motion.div>
-						)}
-					</AnimatePresence>
-				</div>
+									{submitError && (
+										<p className={classes.errorText} role="alert">
+											{submitError}
+										</p>
+									)}
 
-				<ContactColumn />
-			</div>
-		</main>
+									<div className={classes.controls}>
+										<div className={classes.progress} role="tablist" aria-label="Form steps">
+											{STEPS.map((s, i) => (
+												<button
+													key={i}
+													type="button"
+													className={`${classes.progressDot} ${
+														i < stepIndex
+															? classes.progressDotDone
+															: i === stepIndex
+																? classes.progressDotActive
+																: ''
+													}`}
+													onClick={() => handleStepClick(i)}
+													disabled={submitting}
+													aria-label={`Go to step ${i + 1}: ${s.label}`}
+													aria-current={i === stepIndex ? 'step' : undefined}
+												/>
+											))}
+										</div>
+
+										<button
+											type="button"
+											className={`${classes.nextBtn} ${
+												isLastStep ? classes.nextBtnSubmit : ''
+											}`}
+											onClick={handleNext}
+											disabled={
+												submitting ||
+												(isLastStep ? !allStepsValid : !canAdvance)
+											}
+											aria-busy={submitting}
+										>
+											{submitting ? 'Sending…' : isLastStep ? 'Send →' : 'Next →'}
+										</button>
+									</div>
+								</motion.div>
+							)}
+						</AnimatePresence>
+					</div>
+
+					<ContactColumn />
+				</div>
+			</main>
 		</div>
 	);
 }
