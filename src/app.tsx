@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import styles from './app.module.scss';
 import { AboutPage } from './pages/aboutPage';
 import { ContactPage } from './pages/contactPage';
+import { FounderAccordsPage } from './pages/founderAccordsPage';
 import { HomePage } from './pages/homepage';
 import { InitialSection } from './pages/homepage/sections';
 import { ServicePage } from './pages/servicePage';
@@ -23,6 +24,7 @@ function App() {
 				<Route path="/services" element={<ServicesPage />} />
 				<Route path="/services/:slug" element={<ServicePage />} />
 				<Route path="/team" element={<TeamPage />} />
+				<Route path="/founderaccords" element={<FounderAccordsPage />} />
 				<Route path="/contact" element={<ContactPage />} />
 			</Routes>
 		</div>

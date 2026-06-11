@@ -20,6 +20,23 @@
 		justify-content: flex-start;
 		padding-top: clamp(70px, 10vh, 110px);
 	}
+
+	// Short viewports (e.g. 1366×768 laptops): once header + hands exceed
+	// the section height, centering pushes the headline up under the fixed
+	// 70px navbar. Pin the composition to the top with guaranteed clearance
+	// instead — the hands absorb the shortfall at the bottom. Width-scoped
+	// so portrait phones keep their tuned layout.
+	@media (max-height: 800px) and (min-width: #{$breakpoint-phone-lg + 1}) {
+		justify-content: flex-start;
+		padding-top: clamp(90px, 12vh, 130px);
+	}
+
+	// Very short windows: tighten the navbar clearance a step further.
+	// 50px sits above the 70px fixed navbar's bottom edge, but the heading's
+	// internal line-box space keeps the glyphs themselves clear of it.
+	@media (max-height: 700px) and (min-width: #{$breakpoint-phone-lg + 1}) {
+		padding-top: 50px;
+	}
 }
 .headerContainer {
 	@include flex-center;
@@ -194,6 +211,21 @@
 	// the call-to-action and the imagery below.
 	@media (max-width: $breakpoint-phone-lg) {
 		margin-top: 80px;
+	}
+
+	// Short viewports: the vw-scaled gap (~90px on wide screens) is the
+	// first thing to give — pull the hands up toward the button so the
+	// composition fits without crowding the navbar. Width-scoped to leave
+	// the phone spacing above alone.
+	@media (max-height: 800px) and (min-width: #{$breakpoint-phone-lg + 1}) {
+		margin-top: clamp(6px, 1.5vh, 12px);
+	}
+
+	// Very short windows: pull the hands up INTO the composition — the
+	// negative margin is safe because the hand shapes rise at the outer
+	// edges while the center band under the button stays empty.
+	@media (max-height: 700px) and (min-width: #{$breakpoint-phone-lg + 1}) {
+		margin-top: -24px;
 	}
 }
 

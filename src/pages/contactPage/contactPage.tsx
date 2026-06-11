@@ -120,7 +120,7 @@ const ContactColumn = () => (
 		</a>
 		<div className={classes.socials}>
 			<a
-				href="https://linkedin.com/company/humodev"
+				href="https://www.linkedin.com/company/humo-dev/"
 				target="_blank"
 				rel="noopener noreferrer"
 				className={classes.socialLink}
@@ -128,7 +128,7 @@ const ContactColumn = () => (
 				LinkedIn ↗
 			</a>
 			<a
-				href="https://instagram.com/humodev"
+				href="https://www.instagram.com/humo.dev/"
 				target="_blank"
 				rel="noopener noreferrer"
 				className={classes.socialLink}
@@ -136,7 +136,7 @@ const ContactColumn = () => (
 				Instagram ↗
 			</a>
 			<a
-				href="https://x.com/humodev"
+				href="https://x.com/humodev_"
 				target="_blank"
 				rel="noopener noreferrer"
 				className={classes.socialLink}

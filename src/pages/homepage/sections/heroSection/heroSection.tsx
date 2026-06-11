@@ -1,5 +1,6 @@
 import { Button, Typography } from '@/components';
 import { motion } from 'framer-motion';
+import { useOpenContact } from '@/hooks';
 import classes from './heroSection.module.scss';
 
 const fadeUp = {
@@ -10,6 +11,7 @@ const fadeUp = {
 type Props = { hasBeenSeen?: boolean };
 
 export function HeroSection({ hasBeenSeen = false }: Props) {
+	const openContact = useOpenContact();
 	return (
 		<div className={classes.mainContainer}>
 			<div className={classes.headerContainer}>
@@ -66,7 +68,7 @@ export function HeroSection({ hasBeenSeen = false }: Props) {
 					animate={fadeUp.animate}
 					transition={hasBeenSeen ? { duration: 0 } : { duration: 0.25, ease: 'linear', delay: 1.75 }}
 				>
-					<Button variant="primary" size="md" className={classes.button}>
+					<Button variant="primary" size="md" className={classes.button} onClick={openContact}>
 						Build Now
 					</Button>
 				</motion.div>

@@ -120,7 +120,8 @@
 	}
 }
 
-.link {
+.link,
+.linkPlaceholder {
 	font-family: $ff-mono;
 	font-weight: $fw-medium;
 	font-size: 14px;
@@ -130,14 +131,22 @@
 	mix-blend-mode: plus-lighter;
 	text-decoration: none;
 	white-space: nowrap;
-	transition: color $transition-fast;
-
-	&:hover {
-		color: #ffffff;
-	}
 
 	@media (max-width: $breakpoint-phone-sm) {
 		font-size: 12px;
 		line-height: 15px;
 	}
+}
+
+.link {
+	transition: color $transition-fast;
+
+	&:hover {
+		color: #ffffff;
+	}
+}
+
+// Labels without a destination yet — same look, no interactive affordance.
+.linkPlaceholder {
+	cursor: default;
 }

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Fragment, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { Navbar } from '@/common';
 import { Button, Footer } from '@/components';
 import { ContactSection } from '@/pages/homepage/sections';
@@ -400,7 +400,7 @@ const SERVICES: Record<string, ServiceData> = {
 	},
 };
 
-type SectionType =
+export type SectionType =
 	| 'hero'
 	| 'subHero'
 	| 'featureTitle'
@@ -587,15 +587,23 @@ const getEntranceMs = (type: SectionType, service: ServiceData): number => {
 
 export function ServicePage() {
 	const { slug } = useParams();
+	const location = useLocation();
 	const service = slug ? SERVICES[slug] : undefined;
 	const sections: SectionType[] = service ? getSections(service) : [];
+
+	// Footer links can request a specific section via the URL hash
+	// (/services/launch#engagementModels) — the page opens directly on it.
+	// Hash (not router state) so new-tab opens and direct loads work too.
+	const requestedSection = location.hash ? location.hash.slice(1) : undefined;
+	const requestedIndex = requestedSection ? sections.indexOf(requestedSection as SectionType) : -1;
+	const startIndex = requestedIndex >= 0 ? requestedIndex : 0;
 
 	// Keep the current section count in a ref so the wheel/key/touch handlers
 	// (attached once) always read the correct value when the slug changes.
 	const sectionCountRef = useRef(sections.length);
 	sectionCountRef.current = sections.length;
 
-	const [active, setActive] = useState(0);
+	const [active, setActive] = useState(startIndex);
 	// Initial phase 'in' (not 'idle') keeps scroll locked while the first
 	// section's entrance animation plays. The slug effect schedules the
 	// transition to 'idle' after the appropriate duration.
@@ -614,6 +622,17 @@ export function ServicePage() {
 	// Mirrors `seen` so goTo (empty-deps useCallback) always reads the
 	// current set when deciding scroll-lock duration for the next section.
 	const seenRef = useRef<Set<number>>(new Set());
+	// Ids of goTo's in-flight transition timeouts. A section jump (footer link)
+	// resets phase/active outside goTo; without clearing these, an orphaned
+	// setPhase('idle') from the interrupted transition would unlock scrolling
+	// in the middle of the new section's entrance animation.
+	const transitionTimersRef = useRef<number[]>([]);
+	// Track the previously handled slug/location so the reset effect can tell
+	// "switched service" (full reset) from "same-slug section jump" (jump, keep
+	// seen-set) from unrelated location changes like the placeholder '#' CTAs
+	// pushing a hash entry (leave the page alone).
+	const prevSlugRef = useRef<string | undefined>(undefined);
+	const prevKeyRef = useRef<string | undefined>(undefined);
 
 	// Ref-mirroring so the wheel/key/touch handlers (attached once, [goTo] dep)
 	// always see the latest values. Without these, sections/service captured in
@@ -634,20 +653,55 @@ export function ServicePage() {
 	}, [seen]);
 
 	useEffect(() => {
+		const slugChanged = prevSlugRef.current !== slug;
+		const navChanged = prevKeyRef.current !== location.key;
+		prevSlugRef.current = slug;
+		prevKeyRef.current = location.key;
+
+		const hasJump = requestedIndex >= 0;
+		if (requestedSection && !hasJump) {
+			// Only reachable via a typo'd key in footer link data (or a key
+			// that doesn't exist in this slug's section list).
+			console.warn(`ServicePage: unknown section key "${requestedSection}" for slug "${slug}"`);
+		}
+		// A navigation that neither switches slug nor requests a section (e.g.
+		// a placeholder '#' CTA pushing a hash entry) must not reset the page.
+		// StrictMode effect re-runs (same location.key) fall through so the
+		// lock timer cleared by the previous cleanup gets re-established.
+		if (navChanged && !slugChanged && !hasJump) return;
+
+		// Kill any in-flight goTo transition so its orphaned setPhase('idle')
+		// can't unlock scrolling mid-entrance after this reset.
+		transitionTimersRef.current.forEach((id) => clearTimeout(id));
+		transitionTimersRef.current = [];
+
 		window.scrollTo(0, 0);
-		setActive(0);
+		if (slugChanged) {
+			// Different service = different section list and entrance cascade.
+			setSeen(new Set());
+		} else {
+			// Same-slug jump: keep the seen-set so already-watched sections
+			// don't replay their cascades, and mark the one we're leaving.
+			const curr = activeRef.current;
+			setSeen((s) => (s.has(curr) ? s : new Set(s).add(curr)));
+		}
+		setActive(startIndex);
 		setPhase('in');
-		// Reset seen-state when switching between service slugs — each slug
-		// has its own section list and entrance cascade.
-		setSeen(new Set());
 		accumulatorRef.current = 0;
 		if (!service) return;
-		// Hold the lock for the hero's full entrance animation (or the
-		// standard crossfade, whichever is longer).
-		const lockMs = Math.max(FADE_IN_MS, getEntranceMs('hero', service));
+		// Hold the lock for the starting section's full entrance animation (or
+		// the standard crossfade, whichever is longer). On a same-slug jump to
+		// an already-seen section the cascade snaps, so only the fade matters.
+		const startType = sections[startIndex] ?? 'hero';
+		const entranceMs =
+			!slugChanged && seenRef.current.has(startIndex) ? 0 : getEntranceMs(startType, service);
+		const lockMs = Math.max(FADE_IN_MS, entranceMs);
 		const t = window.setTimeout(() => setPhase('idle'), lockMs);
 		return () => clearTimeout(t);
-	}, [slug, service]);
+		// location.key re-runs this on every navigation, so a footer link
+		// targeting a section of the slug already on screen still jumps.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [slug, service, location.key]);
 
 	const goTo = useCallback((next: number) => {
 		if (next < 0 || next >= sectionCountRef.current) return;
@@ -661,10 +715,14 @@ export function ServicePage() {
 		setSeen((s) => (s.has(curr) ? s : new Set(s).add(curr)));
 		setPhase('out');
 
-		window.setTimeout(() => {
-			setActive(next);
-			setPhase('in');
-		}, FADE_OUT_MS + BLACK_GAP_MS);
+		// goTo only runs at idle, so no transition timers can be pending here.
+		transitionTimersRef.current = [];
+		transitionTimersRef.current.push(
+			window.setTimeout(() => {
+				setActive(next);
+				setPhase('in');
+			}, FADE_OUT_MS + BLACK_GAP_MS),
+		);
 
 		// Hold 'in' until the incoming section's entrance animation finishes.
 		// Already-seen sections snap to their final state instantly, so we
@@ -676,11 +734,13 @@ export function ServicePage() {
 				? 0
 				: getEntranceMs(nextType, svc);
 		const lockMs = Math.max(FADE_IN_MS, sectionMs);
-		window.setTimeout(
-			() => {
-				setPhase('idle');
-			},
-			FADE_OUT_MS + BLACK_GAP_MS + lockMs,
+		transitionTimersRef.current.push(
+			window.setTimeout(
+				() => {
+					setPhase('idle');
+				},
+				FADE_OUT_MS + BLACK_GAP_MS + lockMs,
+			),
 		);
 	}, []);
 
@@ -1376,7 +1436,7 @@ export function ServicePage() {
 							style={{
 								pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',
 							}}
-							initial={{ opacity: i === 0 ? 1 : 0 }}
+							initial={{ opacity: i === startIndex ? 1 : 0 }}
 							animate={{ opacity: getOpacity(i) }}
 							transition={{ duration: getDuration(), ease: 'linear' }}
 						>

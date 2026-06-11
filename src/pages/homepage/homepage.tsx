@@ -2,6 +2,7 @@ import { Navbar } from '@/common';
 import { Footer } from '@/components';
 import { motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import classes from './homepage.module.scss';
 import {
 	AboutBodySection,
@@ -42,6 +43,27 @@ const SECTION_GRADIENTS: Record<number, string> = {
 	6: EVOLVE_GRADIENT,
 };
 
+// Jump-target keys for links that land mid-page (footer/navbar). Passed via
+// the URL hash ('/#projects') so they survive new-tab opens and direct
+// loads. The service cluster (indices 4-6) is deliberately not addressable:
+// mounting directly into the cluster renders sibling gradients blended
+// (getOpacity assumes the cluster is entered via a transition) — add those
+// keys only together with cluster-aware mount handling.
+const SECTION_INDEX = {
+	hero: 0,
+	about: 1,
+	aboutBody: 2,
+	projects: 3,
+	approach: 7,
+	team: 8,
+	teamHero: 9,
+	contact: 10,
+} as const;
+export type HomeSectionKey = keyof typeof SECTION_INDEX;
+
+const sectionIndexFor = (key: string | undefined): number | undefined =>
+	key === undefined ? undefined : (SECTION_INDEX as Record<string, number | undefined>)[key];
+
 const WHEEL_THRESHOLD = 200; // ~2 wheel notches (Windows wheel ~100px/notch)
 const TOUCH_THRESHOLD = 100;
 const FADE_OUT_MS = 175;
@@ -75,7 +97,14 @@ const SECTION_ENTRANCE_MS = [
 type Phase = 'idle' | 'out' | 'in';
 
 export function HomePage() {
-	const [active, setActive] = useState(0);
+	const location = useLocation();
+	const requestedSection = location.hash ? location.hash.slice(1) : undefined;
+	// Captured once on mount — the page opens directly on the requested
+	// section instead of flashing the hero first.
+	const initialIndexRef = useRef(sectionIndexFor(requestedSection) ?? 0);
+	const initialIndex = initialIndexRef.current;
+
+	const [active, setActive] = useState(initialIndex);
 	const [partial, setPartial] = useState(0);
 	// Initial phase 'in' (not 'idle') keeps scroll locked while the first
 	// section's entrance animation plays. A mount effect transitions to
@@ -111,9 +140,10 @@ export function HomePage() {
 	}, [seen]);
 
 	useEffect(() => {
-		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[0] ?? 0);
+		const lockMs = Math.max(FADE_IN_MS, SECTION_ENTRANCE_MS[initialIndex] ?? 0);
 		const t = window.setTimeout(() => setPhase('idle'), lockMs);
 		return () => clearTimeout(t);
+		// eslint-disable-next-line react-hooks/exhaustive-deps -- initialIndex is fixed for the mount
 	}, []);
 
 	// Body scrolls normally now — page is tall enough for the footer to live below
@@ -164,6 +194,41 @@ export function HomePage() {
 			);
 		}
 	}, []);
+
+	// Section-jump requests arriving via the URL hash. On first mount `active`
+	// already starts at the target (see initialIndexRef), so the jump no-ops;
+	// this handles repeat navigations while the page is mounted (e.g. navbar
+	// PROJECTS clicked from the homepage).
+	useEffect(() => {
+		if (!requestedSection) return;
+		const target = sectionIndexFor(requestedSection);
+		if (target === undefined) {
+			// Only reachable via a typo'd key in footer/navbar link data.
+			console.warn(`HomePage: unknown section key "${requestedSection}"`);
+			return;
+		}
+		// goTo drops calls while a transition/entrance lock is running — poll
+		// until the page goes idle. The active/target comparison must happen at
+		// idle time, not here: a click during the first ~225ms of a transition
+		// away from the target would read the stale pre-transition `active`.
+		let prevPhase = phaseRef.current;
+		let t: number;
+		const tryJump = () => {
+			const p = phaseRef.current;
+			if (p === 'idle') {
+				if (activeRef.current !== target) goTo(target);
+				return;
+			}
+			// 'in' → 'out' between polls means a brand-new transition started,
+			// which only user input can do (goTo requires idle) — their newer
+			// intent wins, abandon the jump.
+			if (prevPhase === 'in' && p === 'out') return;
+			prevPhase = p;
+			t = window.setTimeout(tryJump, 100);
+		};
+		t = window.setTimeout(tryJump, 0);
+		return () => clearTimeout(t);
+	}, [location.key, requestedSection, goTo]);
 
 	// Wheel / trackpad
 	useEffect(() => {
@@ -379,7 +444,7 @@ export function HomePage() {
 							transition: 'none',
 							pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',
 						}}
-						initial={{ opacity: i === 0 ? 1 : 0 }}
+						initial={{ opacity: i === initialIndex ? 1 : 0 }}
 						animate={{ opacity: getOpacity(i) }}
 						transition={{ duration: getDuration(i), ease: 'linear' }}
 					>

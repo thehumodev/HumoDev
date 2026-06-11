@@ -2,6 +2,8 @@
 .next/
 out/
 
+# Env files with real secrets — only .env.example is committed.
+.env
 .env.local
 .env.development.local
 .env.test.local

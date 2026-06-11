@@ -1,15 +1,18 @@
 // Contact form submission endpoint.
 //
-// Phase 2 scope: method + origin guards, server-side validation, Supabase
-// insert. Spam protection (honeypot + rate limiting) lands in Phase 3.
-// Email notification (Resend) in Phase 4. Notion mirror in Phase 5.
+// Implemented: method + origin guards, server-side validation, Supabase
+// insert (Phase 2), Notion mirror (Phase 5). Spam protection (honeypot +
+// rate limiting, Phase 3) and email notification (Resend, Phase 4) are
+// still pending.
 //
 // Single-project Supabase setup — dev / preview / local submissions get
-// tagged with `is_test = true` so production reports stay clean.
+// tagged with `is_test = true` so production reports stay clean (and show
+// up in Notion with the Test checkbox set, filterable out of views).
 
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { ContactProjectType } from '../src/pages/contactPage/contactSubmit';
+import { mirrorToNotion } from './_notion';
 
 // ---------------------------------------------------------------------
 // Constants
@@ -302,6 +305,39 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 		is_test: isTest,
 		project_type: validation.value.project_type,
 	});
+
+	// Notion mirror — awaited (a detached promise can be frozen once the
+	// response is sent on serverless), but internally time-boxed and
+	// failure-proof: a Notion outage costs a few seconds of latency, never
+	// the submission. When email (Phase 4) lands, run both through
+	// Promise.allSettled here.
+	const notionPageId = await mirrorToNotion({
+		rowId: data.id,
+		name: validation.value.name,
+		email: validation.value.email,
+		company: validation.value.company,
+		projectType: validation.value.project_type,
+		message: validation.value.message,
+		submittedAt: validation.value.submitted_at,
+		sourcePath: validation.value.source_path,
+		origin,
+		isTest,
+	});
+
+	if (notionPageId) {
+		// Back-fill the row so missed mirrors are queryable
+		// (`notion_page_id IS NULL`) for a future backfill script.
+		const { error: backfillError } = await supabase
+			.from('contact_submissions')
+			.update({ notion_page_id: notionPageId })
+			.eq('id', data.id);
+		if (backfillError) {
+			console.error('[contact] notion_page_id backfill failed', {
+				id: data.id,
+				error: backfillError,
+			});
+		}
+	}
 
 	return res.status(200).json({ ok: true, id: data.id });
 }

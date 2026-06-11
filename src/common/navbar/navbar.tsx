@@ -135,8 +135,13 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 					<Typography size="md" type="mono" variant="medium" onClick={() => navigate('/about')}>
 						ABOUT
 					</Typography>
-					<Typography size="md" type="mono" variant="medium">
-						PROJECTS<ExternalArrow />
+					<Typography
+						size="md"
+						type="mono"
+						variant="medium"
+						onClick={() => navigate('/#projects')}
+					>
+						PROJECTS
 					</Typography>
 					<Typography size="md" type="mono" variant="medium" onClick={() => navigate('/services')}>
 						SERVICES
@@ -190,8 +195,12 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 								>
 									ABOUT
 								</button>
-								<button type="button" className={classes.mobileLink}>
-									PROJECTS<ExternalArrow />
+								<button
+									type="button"
+									className={classes.mobileLink}
+									onClick={() => go('/#projects')}
+								>
+									PROJECTS
 								</button>
 								<button
 									type="button"
