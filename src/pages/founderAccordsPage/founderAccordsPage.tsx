@@ -53,7 +53,7 @@ export function FounderAccordsPage() {
 		// Direct loads get this from the route's static HTML (see
 		// scripts/build-og-pages.mjs) — this covers SPA navigations.
 		const previous = document.title;
-		document.title = 'FounderAccords — A HUMO venture';
+		document.title = 'FounderAccords From HUMO Group';
 		return () => {
 			document.title = previous;
 		};

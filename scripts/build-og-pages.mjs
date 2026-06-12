@@ -15,14 +15,23 @@ import { dirname, resolve } from 'node:path';
 
 const DIST = resolve(import.meta.dirname, '..', 'dist');
 
+// index.html is authored against the canonical domain, but link-preview
+// crawlers must be able to actually FETCH the og:image — so every absolute
+// URL is rewritten to the domain this build will really serve from.
+// VERCEL_PROJECT_PRODUCTION_URL is the project's shortest production
+// domain: humo-dev.vercel.app today, humodev.com automatically once the
+// custom domain is connected. The fallback keeps local builds resolvable.
+const CANONICAL_ORIGIN = 'https://humodev.com';
+const ORIGIN = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || 'humo-dev.vercel.app'}`;
+
 const ROUTES = [
 	{
 		path: 'founderaccords',
-		title: 'FounderAccords — A HUMO venture',
+		title: 'FounderAccords From HUMO Group',
 		description:
 			'Give before you take. A founder community where what you’ve built counts for more than how you talk about it. India-first, lives on WhatsApp.',
-		url: 'https://humodev.com/founderaccords',
-		image: 'https://humodev.com/assets/images/FounderAccordsLogo.jpeg',
+		url: `${ORIGIN}/founderaccords`,
+		image: `${ORIGIN}/assets/images/FounderAccordsLogo.jpeg`,
 		imageType: 'image/jpeg',
 		imageWidth: '1263',
 		imageHeight: '689',
@@ -30,7 +39,14 @@ const ROUTES = [
 	},
 ];
 
-const base = readFileSync(resolve(DIST, 'index.html'), 'utf8');
+// Point the base page's own absolute URLs (og:url, og:image, twitter:image)
+// at the live origin before deriving the per-route variants from it.
+const base = readFileSync(resolve(DIST, 'index.html'), 'utf8').replaceAll(
+	CANONICAL_ORIGIN,
+	ORIGIN,
+);
+writeFileSync(resolve(DIST, 'index.html'), base);
+console.log(`build-og-pages: absolute URLs -> ${ORIGIN}`);
 
 // Replace the content="..." of one meta tag, asserting it exists — a
 // silently-missed pattern would ship the wrong share card.

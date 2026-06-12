@@ -68,7 +68,7 @@ function sourceUrl(origin: string | undefined, sourcePath: string): string | nul
 function buildPagePayload(databaseId: string, input: NotionMirrorInput): Record<string, unknown> {
 	const truncated =
 		input.message.length > RICH_TEXT_CHUNK
-			? `${input.message.slice(0, RICH_TEXT_CHUNK)}… [truncated — full message inside this page]`
+			? `${input.message.slice(0, RICH_TEXT_CHUNK)}… [truncated - full message inside this page]`
 			: input.message;
 	const url = sourceUrl(input.origin, input.sourcePath);
 

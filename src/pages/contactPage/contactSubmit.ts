@@ -72,7 +72,7 @@ export async function submitContactForm(payload: ContactPayload): Promise<void> 
 			);
 		case 'rate_limit':
 			throw new ContactSubmitError(
-				"You've sent a few in a row — give it a minute and try again.",
+				"You've sent a few in a row. Give it a minute and try again.",
 				body,
 			);
 		case 'forbidden':
