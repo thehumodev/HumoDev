@@ -1,3 +1,25 @@
 {
-	"rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
+	"rewrites": [
+		{ "source": "/founderaccords", "destination": "/founderaccords/index.html" },
+		{ "source": "/founderaccords/", "destination": "/founderaccords/index.html" },
+		{ "source": "/((?!api/).*)", "destination": "/index.html" }
+	],
+	"headers": [
+		{
+			"source": "/assets/((?!images/|video/).*)",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+		},
+		{
+			"source": "/assets/(images|video)/(.*)",
+			"headers": [
+				{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
+			]
+		},
+		{
+			"source": "/fonts/(.*)",
+			"headers": [
+				{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
+			]
+		}
+	]
 }

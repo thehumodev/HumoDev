@@ -213,6 +213,14 @@
 		margin-top: 80px;
 	}
 
+	// Mid-size laptops (e.g. 1632×816 at 125% zoom): the vw-scaled gap is
+	// near its 100px max while the height is already tight — shrink it when
+	// the viewport is BOTH ≤1700 wide and ≤850 tall. The shorter-height
+	// tiers below still win in their ranges.
+	@media (max-width: 1700px) and (max-height: 850px) and (min-width: #{$breakpoint-phone-lg + 1}) {
+		margin-top: clamp(6px, 1.5vh, 12px);
+	}
+
 	// Short viewports: the vw-scaled gap (~90px on wide screens) is the
 	// first thing to give — pull the hands up toward the button so the
 	// composition fits without crowding the navbar. Width-scoped to leave

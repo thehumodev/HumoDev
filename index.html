@@ -2,24 +2,38 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
+		<link rel="icon" type="image/png" href="/assets/images/favIcon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Humo Dev</title>
 
-		<!-- Preconnect to improve font loading -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap"
-			rel="stylesheet"
-		/>
+		<!-- Fonts are self-hosted (src/styles/_fonts.scss) — preload the faces
+		     used by the navbar and hero so first paint doesn't swap. Keep
+		     these hrefs in sync with the @font-face declarations. -->
+		<link rel="preload" href="/fonts/woff2/Poppins-500.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/woff2/InstrumentSerif-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/woff2/SplineSansMono-500.woff2" as="font" type="font/woff2" crossorigin />
 
-		<!-- Meta tags for SEO and social sharing -->
-		<meta name="description" content="Humo Dev - Interactive Animation Experience" />
-		<meta name="author" content="Humo Dev" />
-		<meta property="og:title" content="Humo Dev" />
-		<meta property="og:description" content="Interactive Animation Experience" />
+		<!-- Meta tags for SEO and social sharing.
+		     Crawlers don't run JS, so these are the tags every route serves —
+		     except /founderaccords, which gets its own copy of this file with
+		     swapped values (see scripts/build-og-pages.mjs). Image URLs must
+		     be absolute: link-preview bots resolve nothing. -->
+		<meta name="description" content="HUMO is a brand and technology agency that brings together design excellence, technical precision, and strategic clarity." />
+		<meta name="author" content="HUMO" />
+		<meta property="og:site_name" content="HUMO" />
+		<meta property="og:title" content="HUMO — Build forward, together." />
+		<meta property="og:description" content="We work together with businesses of all sizes, to help them thrive with tailored digital solutions." />
 		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://humodev.com/" />
+		<meta property="og:image" content="https://humodev.com/assets/images/HumoLogo.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="3050" />
+		<meta property="og:image:height" content="2268" />
+		<meta property="og:image:alt" content="HUMO logo" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="HUMO — Build forward, together." />
+		<meta name="twitter:description" content="We work together with businesses of all sizes, to help them thrive with tailored digital solutions." />
+		<meta name="twitter:image" content="https://humodev.com/assets/images/HumoLogo.png" />
 
 		<!-- Prevent zoom on mobile -->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />

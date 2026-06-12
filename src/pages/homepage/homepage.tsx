@@ -96,7 +96,13 @@ const SECTION_ENTRANCE_MS = [
 
 type Phase = 'idle' | 'out' | 'in';
 
-export function HomePage() {
+type HomePageProps = {
+	/** True when the intro was skipped (SPA return to '/') — the navbar
+	 * appears in place instead of replaying its 3.5s drop-in. */
+	instantNav?: boolean;
+};
+
+export function HomePage({ instantNav = false }: HomePageProps) {
 	const location = useLocation();
 	const requestedSection = location.hash ? location.hash.slice(1) : undefined;
 	// Captured once on mount — the page opens directly on the requested
@@ -458,6 +464,7 @@ export function HomePage() {
 			</div>
 			<Navbar
 				frosted={active > 0}
+				instant={instantNav}
 				onService={inCluster(active) || active === 3}
 				buttonTint={SECTION_GRADIENTS[active] ? getNavbarTintFromGradient(SECTION_GRADIENTS[active]) : undefined}
 			/>

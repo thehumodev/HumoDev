@@ -50,6 +50,16 @@ export function FounderAccordsPage() {
 	}, []);
 
 	useEffect(() => {
+		// Direct loads get this from the route's static HTML (see
+		// scripts/build-og-pages.mjs) — this covers SPA navigations.
+		const previous = document.title;
+		document.title = 'FounderAccords — A HUMO venture';
+		return () => {
+			document.title = previous;
+		};
+	}, []);
+
+	useEffect(() => {
 		// Smooth wheel/touch scrolling via Lenis — same tuning as the about page.
 		const lenis = new Lenis({
 			duration: 0.9,

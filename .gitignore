@@ -2,6 +2,9 @@
 .next/
 out/
 
+# Build output — Vercel builds from source; never commit dist.
+dist/
+
 # Env files with real secrets — only .env.example is committed.
 .env
 .env.local

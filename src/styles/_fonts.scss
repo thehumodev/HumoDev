@@ -1,137 +1,78 @@
-// Instrument Serif is loaded via Google Fonts in index.html
+// Self-hosted fonts — latin woff2 subsets (downloaded from Google Fonts).
+//
+// All three families load from our own origin: no render-blocking Google
+// stylesheet, no fonts.googleapis.com → fonts.gstatic.com connection chain.
+// Declaring a face costs nothing at runtime — the browser only downloads
+// files for variants that actually render. The two hero-critical files
+// (Poppins 500, Instrument Serif italic) are preloaded in index.html; keep
+// those <link> tags in sync if file names here ever change.
+//
+// Latin subset only (the site is English) — glyphs outside the range fall
+// back to the next family in the stack.
 
-// Poppins - Regular
-@font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-Regular.ttf') format('truetype');
-	font-weight: 300 400 500;
-	font-style: normal;
-	font-display: swap;
+$latin-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+	U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+
+// ---- Poppins (body) --------------------------------------------------------
+
+@each $weight in 400, 500, 600, 700 {
+	@font-face {
+		font-family: 'Poppins';
+		src: url('/fonts/woff2/Poppins-#{$weight}.woff2') format('woff2');
+		font-weight: $weight;
+		font-style: normal;
+		font-display: swap;
+		unicode-range: $latin-range;
+	}
+
+	@font-face {
+		font-family: 'Poppins';
+		src: url('/fonts/woff2/Poppins-#{$weight}-italic.woff2') format('woff2');
+		font-weight: $weight;
+		font-style: italic;
+		font-display: swap;
+		unicode-range: $latin-range;
+	}
 }
 
-@font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-Italic.ttf') format('truetype');
-	font-weight: 400;
-	font-style: italic;
-	font-display: swap;
-}
-
-// Poppins - Medium (500)
-@font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-Medium.ttf') format('truetype');
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
-}
+// ---- Instrument Serif (headings / italic accents) --------------------------
 
 @font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-MediumItalic.ttf') format('truetype');
-	font-weight: 500;
-	font-style: italic;
-	font-display: swap;
-}
-
-// Poppins - SemiBold (600)
-@font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-SemiBold.ttf') format('truetype');
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-SemiBoldItalic.ttf') format('truetype');
-	font-weight: 600;
-	font-style: italic;
-	font-display: swap;
-}
-
-// Poppins - Bold (700)
-@font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-Bold.ttf') format('truetype');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Poppins';
-	src: url('/fonts/Poppins/Poppins-BoldItalic.ttf') format('truetype');
-	font-weight: 700;
-	font-style: italic;
-	font-display: swap;
-}
-
-// SplineSansMono - Regular (400)
-@font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-Regular.ttf') format('truetype');
+	font-family: 'Instrument Serif';
+	src: url('/fonts/woff2/InstrumentSerif-400.woff2') format('woff2');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
+	unicode-range: $latin-range;
 }
 
 @font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-Italic.ttf') format('truetype');
+	font-family: 'Instrument Serif';
+	src: url('/fonts/woff2/InstrumentSerif-400-italic.woff2') format('woff2');
 	font-weight: 400;
 	font-style: italic;
 	font-display: swap;
+	unicode-range: $latin-range;
 }
 
-// SplineSansMono - Medium (500)
-@font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-Medium.ttf') format('truetype');
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
-}
+// ---- Spline Sans Mono (eyebrows, footer, labels) ---------------------------
 
-@font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-MediumItalic.ttf') format('truetype');
-	font-weight: 500;
-	font-style: italic;
-	font-display: swap;
-}
+@each $weight in 400, 500, 600, 700 {
+	@font-face {
+		font-family: 'SplineSansMono';
+		src: url('/fonts/woff2/SplineSansMono-#{$weight}.woff2') format('woff2');
+		font-weight: $weight;
+		font-style: normal;
+		font-display: swap;
+		unicode-range: $latin-range;
+	}
 
-// SplineSansMono - SemiBold (600)
-@font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-SemiBold.ttf') format('truetype');
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-SemiBoldItalic.ttf') format('truetype');
-	font-weight: 600;
-	font-style: italic;
-	font-display: swap;
-}
-
-// SplineSansMono - Bold (700)
-@font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-Bold.ttf') format('truetype');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'SplineSansMono';
-	src: url('/fonts/SplineSansMono/static/SplineSansMono-BoldItalic.ttf') format('truetype');
-	font-weight: 700;
-	font-style: italic;
-	font-display: swap;
+	@font-face {
+		font-family: 'SplineSansMono';
+		src: url('/fonts/woff2/SplineSansMono-#{$weight}-italic.woff2') format('woff2');
+		font-weight: $weight;
+		font-style: italic;
+		font-display: swap;
+		unicode-range: $latin-range;
+	}
 }

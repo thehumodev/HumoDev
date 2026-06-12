@@ -20,29 +20,30 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	// Reserve space for the navbar so the heading doesn't tuck behind it on
-	// shorter viewports where the bottom-anchored content otherwise overflows.
+	// Bound the stack to the section height — the image (flex: 1 below)
+	// absorbs any shortfall by cropping, so the text can never be pushed
+	// up into the navbar no matter how short the viewport gets.
+	height: 100%;
+	// With the height bound, this top padding IS the guaranteed gap between
+	// the eyebrow and the 70px fixed navbar — keep every step above it.
 	padding: 100px 40px 0;
-	// Vertical gap shrinks on shorter viewports — keeps the heading + image
-	// stack from exceeding viewport height when the screen gets shorter.
-	gap: clamp(16px, 2.5vh, 30px);
+	// Vertical gap shrinks on shorter viewports — keeps more of the image
+	// visible before cropping has to kick in.
+	gap: clamp(12px, 2vh, 30px);
 	text-align: center;
 	width: 100%;
 	max-width: 960px;
 
-	// Real phones are short — iPhone SE is 667px, iPhone 14 is 844px. The
-	// flex-end-anchored layout cuts off the heading at the top when total
-	// content exceeds viewport height, so tighten top padding progressively.
 	@media (max-height: 900px) {
-		padding-top: 80px;
+		padding-top: 90px;
 	}
 
 	@media (max-height: 800px) {
-		padding-top: 70px;
+		padding-top: 85px;
 	}
 
 	@media (max-height: 700px) {
-		padding-top: 50px;
+		padding-top: 80px;
 	}
 }
 
@@ -179,24 +180,33 @@
 
 .frame {
 	// Top margin scales with viewport — minimal on shorter screens, full on tall.
-	margin-top: clamp(16px, 3vh, 40px);
-	display: block;
+	margin-top: clamp(8px, 2vh, 40px);
 	width: 100%;
 	max-width: 921px;
+	// Take exactly the height left over after the text block, and clip
+	// whatever part of the image doesn't fit — the crop comes off the
+	// image's bottom edge (see margin-top: auto on the img).
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
 }
 
 .frameImage {
 	width: 100%;
-	// Cap the image height to a fraction of the viewport. With max-height +
-	// width:100% and object-fit:contain, the image scales by whichever
-	// constraint hits first, preserving aspect ratio. Without this cap the
-	// 921×native image dwarfs the heading on shorter viewports and shoves
-	// the bottom-anchored content past the navbar.
-	max-height: 50vh;
 	height: auto;
+	// No-op on desktop (height: auto keeps the natural aspect) but required
+	// on phones where the max-width/max-height ladder below constrains both
+	// axes — without it the iPhone frame would distort.
 	object-fit: contain;
 	display: block;
-	margin: 0 auto;
+	align-self: center;
+	// margin-top: auto only absorbs *positive* free space: on tall viewports
+	// it pushes the image down to hug the section bottom (the old flex-end
+	// look); on short ones it collapses to 0, so the image top-aligns and
+	// the overflow-hidden frame crops it from the bottom instead.
+	margin: auto 0 0;
 
 	// At ≤640px the source swaps to the portrait iPhone frame. The ladder
 	// below is strictly monotonically decreasing — both max-width and
