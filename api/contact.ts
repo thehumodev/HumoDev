@@ -12,7 +12,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { ContactProjectType } from '../src/pages/contactPage/contactSubmit';
-import { mirrorToNotion } from './_notion';
+import { mirrorToNotion } from './_notion.js';
 
 // ---------------------------------------------------------------------
 // Constants
