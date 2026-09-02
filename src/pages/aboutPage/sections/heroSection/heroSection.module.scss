@@ -16,8 +16,10 @@
 		padding: 70px 24px 18vh;
 	}
 
+	// 70px is the fixed navbar's height — going below it puts the eyebrow
+	// behind the bar, which the previous 64px did by 6px.
 	@media (max-width: $breakpoint-phone-md) {
-		padding: 64px 16px 14vh;
+		padding: 70px 16px 14vh;
 	}
 }
 
@@ -57,7 +59,11 @@
 	text-align: center;
 	color: #ffffff;
 
-	@include hero-heading-mobile(48px);
+	// 72px desktop → 60px at ≤768 (md) → 48px at ≤600 (phone-lg). Without the
+	// tablet size the mixin emits no md step, so the heading held 72px all the
+	// way down to 601px and crowded the edges at tablet widths. Same ladder as
+	// the team hero, which starts from the same 72px.
+	@include hero-heading-mobile($mobile-size: 48px, $tablet-size: 60px);
 
 	// Radial fade per Figma — "Built" reads dim on the left, "Purpose" stays
 	// bright on the right. White stop is 46.08% (vs services' 37.99%), giving

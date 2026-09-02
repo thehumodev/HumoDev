@@ -37,6 +37,31 @@
 		gap: 8px;
 		padding-top: 1vh;
 	}
+
+	// 40px of gutter per side is a quarter of a 320px viewport, and the founder
+	// row is the one piece of content on this page that needs every pixel of
+	// width it can get.
+	@media (max-width: $breakpoint-phone-lg) {
+		padding-left: 24px;
+		padding-right: 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	// The remaining vh of top padding is pure bias. Once the parent centres
+	// inside a box that actually clears the navbar (homepage.module.scss), the
+	// nudge has nothing left to do — and on a short viewport it is height the
+	// three cards cannot spare.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 700px) {
+		padding-top: 0;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		gap: 6px;
+	}
 }
 
 .header {
@@ -44,6 +69,14 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 20px;
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 700px) {
+		gap: 10px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		gap: 8px;
+	}
 }
 
 .eyebrow {
@@ -88,6 +121,21 @@
 	@media (max-width: $breakpoint-phone-sm) {
 		font-size: 32px;
 	}
+
+	// The width ladder never looks at height, so a 932×430 landscape phone got
+	// the full 56px — 62px of heading, plus a 17px eyebrow, on top of a 344px
+	// card. These steps price the heading against the axis it is competing for.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		font-size: 36px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		font-size: 30px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 360px) {
+		font-size: 26px;
+	}
 }
 
 .italic {
@@ -122,6 +170,22 @@
 		@media (max-height: 700px) {
 			gap: 4px;
 		}
+
+		// 320×568-class phones: the stack still needs 514px inside a 488px box.
+		// This is the last of several small trims that close that gap.
+		@media (max-height: 620px) {
+			gap: 3px;
+		}
+	}
+
+	// Stacking is a portrait-only trade — three cards in a column cost roughly
+	// three times the height, which a landscape phone does not have (568×320
+	// measured 423px of cards inside a 246px box). Below 500px of height the
+	// row comes back; width is the axis with room to spare there.
+	@media (max-width: $breakpoint-phone-lg) and (max-height: 500px) {
+		flex-direction: row;
+		align-items: flex-end;
+		gap: 12px;
 	}
 }
 
@@ -165,6 +229,42 @@
 			width: 86px;
 			gap: 3px;
 		}
+
+		@media (max-height: 620px) {
+			width: 76px;
+			gap: 2px;
+		}
+	}
+
+	// Height-driven pairs for the restored landscape row. Each width here is
+	// the 305/381 partner of the `.cardImage` height at the same step, so the
+	// photo keeps its portrait crop while the card shrinks along the axis that
+	// is actually short. They start at 500px to line up with the row restore
+	// above — between 501px and 620px of height the column ladder still owns
+	// the sizing.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 500px) {
+		width: 160px;
+		gap: 6px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 440px) {
+		width: 136px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 400px) {
+		width: 120px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 370px) {
+		width: 106px;
+		gap: 5px;
+	}
+
+	// Floor: 100px is what "Mayank Kumar" needs at the 14px `.cardName` size,
+	// and `.card` cannot usefully go under its own nowrap name width.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 340px) {
+		width: 100px;
+		gap: 4px;
 	}
 }
 
@@ -213,6 +313,42 @@
 			height: 102px;
 			border-radius: 10px;
 		}
+
+		@media (max-height: 620px) {
+			width: 76px;
+			height: 94px;
+		}
+	}
+
+	// Paired with the `.card` widths above. The image is what makes this
+	// section tall — it is also the only part of the card that can give height
+	// back without touching type size, so the ladder is steepest here.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 500px) {
+		width: 160px;
+		height: 200px;
+		border-radius: 14px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 440px) {
+		width: 136px;
+		height: 170px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 400px) {
+		width: 120px;
+		height: 150px;
+		border-radius: 12px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 370px) {
+		width: 106px;
+		height: 132px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 340px) {
+		width: 100px;
+		height: 125px;
+		border-radius: 10px;
 	}
 }
 
@@ -221,6 +357,10 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 5px;
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 700px) {
+		gap: 4px;
+	}
 }
 
 .cardName {

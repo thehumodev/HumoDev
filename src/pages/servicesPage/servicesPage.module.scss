@@ -29,6 +29,32 @@
 	height: 100dvh;
 	overflow: hidden;
 	padding-top: 100px; // reserve space for fixed navbar
+
+	// The navbar costs a flat 70px no matter how tall the viewport is, so a
+	// 100px reserve is 12% of a laptop screen but 26% of a landscape phone —
+	// spent on empty space the content then has to overflow into, with no
+	// scrollbar to recover it. Ladder it down by height, never below the
+	// navbar's own 70px plus enough clearance that a descender doesn't touch
+	// the frosted edge.
+	//
+	// Every step is width-gated at 1279px: desktop is clean today and must
+	// stay pixel-identical, and 1280x800 / 1440x900 would otherwise match the
+	// 800px step below.
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 800px) {
+		padding-top: 92px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 700px) {
+		padding-top: 86px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 560px) {
+		padding-top: 80px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 440px) {
+		padding-top: 76px;
+	}
 }
 
 .sectionInner {
@@ -46,6 +72,20 @@
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
+
+	// `height: 100%` is a *definite* height, so a stack taller than the box
+	// centres itself around the box's middle and overflows equally off both
+	// edges — the top half disappearing under the opaque navbar inside an
+	// `overflow: hidden` section that cannot scroll. Swapping to
+	// `min-height` lets the box grow instead: content stays pinned below the
+	// navbar reserve and any shortfall leaves from the bottom only, where at
+	// least it degrades to "cut off" rather than "cut off and hidden".
+	// Identical rendering whenever the content fits, which is every viewport
+	// at and above 1280px.
+	@media (max-width: $breakpoint-xl - 1px) {
+		height: auto;
+		min-height: 100%;
+	}
 }
 
 .centered .sectionInner {
@@ -53,6 +93,50 @@
 	// Pushes content above true center so sections sit closer to the top of
 	// the viewport rather than dead-centered.
 	padding-bottom: 34vh;
+
+	// This reserve is a deliberate upward bias, not navbar clearance — but it
+	// is measured in `vh` inside a box sized in `100dvh`, so on mobile it
+	// resolves against the *large* viewport and over-reserves by 2–4% exactly
+	// where the budget is already blown. Re-declared in `dvh`, capped in
+	// pixels so tall phones stop donating a third of the screen to it, and
+	// laddered down by height: at 390px tall the original 34vh left ~157px of
+	// usable content height, which nothing on this page fits into.
+	//
+	// `safe center` is the companion to the `min-height` swap above — it
+	// degrades centring to start alignment the moment the content stops
+	// fitting. Redundant while `min-height` holds, but it costs nothing and
+	// keeps the guarantee if a child ever re-introduces a definite height.
+	// Browsers without box-alignment safety drop the declaration and fall
+	// back to the plain `center` above.
+	@media (max-width: $breakpoint-xl - 1px) {
+		justify-content: safe center;
+		padding-bottom: min(30dvh, 200px);
+	}
+
+	// Narrower viewports wrap the same copy into more lines, so the taller
+	// the stack gets the less the page can afford to reserve.
+	@media (max-width: $breakpoint-md) {
+		padding-bottom: min(24dvh, 160px);
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding-bottom: min(20dvh, 120px);
+	}
+
+	// Height steps come last so they win over the width steps above — a
+	// landscape phone is the case where the bias has to give way almost
+	// entirely for the section to fit at all.
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 700px) {
+		padding-bottom: 14dvh;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 560px) {
+		padding-bottom: 9dvh;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 440px) {
+		padding-bottom: 5dvh;
+	}
 }
 
 .footerWrapper {

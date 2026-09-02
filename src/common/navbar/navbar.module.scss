@@ -64,8 +64,16 @@
 	// `linkContainer` is already display:none at mobile widths via the
 	// breakpoint rules. The Let's Talk button fades out at every drawer
 	// width — it would otherwise sit on top of the drawer content.
+	//
+	// `visibility: hidden` rides along with the opacity because neither
+	// `opacity: 0` nor `pointer-events: none` takes a button out of the tab
+	// order: without it, tabbing with the drawer open lands on an invisible
+	// "Let's Talk". It costs nothing visually — the open state already snaps
+	// (`transition: none`), and on close the class drops so visibility
+	// returns instantly while the base rule's 0.15s opacity fade plays.
 	.button {
 		opacity: 0 !important;
+		visibility: hidden !important;
 		pointer-events: none !important;
 		transition: none !important;
 	}
@@ -284,7 +292,19 @@
 	// panel itself never moves, only its visible region grows from right
 	// to left.
 	clip-path: inset(0 0 0 100%);
-	transition: clip-path 0.15s ease;
+	// Of the three things hiding the closed drawer — `clip-path`,
+	// `pointer-events: none` and `aria-hidden` on the container — none removes
+	// its five buttons from the tab order, so keyboard focus used to walk
+	// straight off-screen through invisible links (axe `aria-hidden-focus`,
+	// WCAG 4.1.2). `visibility: hidden` is the one that actually does it.
+	// It has to wait out the slide-out or the panel would disappear the
+	// instant the class drops instead of animating away, hence the 0.15s
+	// delay here against a 0s delay on the open state below — the reveal
+	// still starts on the first frame.
+	visibility: hidden;
+	transition:
+		clip-path 0.15s ease,
+		visibility 0s linear 0.15s;
 	// Pin the drawer onto its own GPU compositing layer permanently. A
 	// static `translateZ(0)` (no animation) promotes the element, and
 	// `will-change` keeps the browser from de-optimizing it when nothing
@@ -304,11 +324,25 @@
 	// Crisper text rasterization on retina displays during the compositing
 	// pass — also helps the items render sharply through the animation.
 	-webkit-font-smoothing: antialiased;
+
+	// The panel takes programmatic focus on open (see navbar.tsx) so keyboard
+	// focus follows the drawer instead of being stranded behind it. It is
+	// `tabIndex={-1}`, never in the tab sequence, so a ring around the whole
+	// 50vw panel would be noise rather than an affordance — the links keep
+	// their own focus styling once the user tabs into them.
+	&:focus,
+	&:focus-visible {
+		outline: none;
+	}
 }
 
 .mobileMenuOpen {
 	clip-path: inset(0 0 0 0%);
 	pointer-events: auto;
+	visibility: visible;
+	transition:
+		clip-path 0.15s ease,
+		visibility 0s linear 0s;
 }
 
 // Items wrapper — left-aligns the items along a shared left edge while
@@ -354,23 +388,36 @@
 	}
 }
 
-// At ≤1046px the full desktop nav still shows but with tighter spacing —
-// the original 170px outer gap and 41px inter-link gap don't fit cleanly
-// once the viewport drops below ~1100px.
-@media (max-width: $breakpoint-mobile-nav) {
+// The desktop row eases its spacing down over the last stretch before it
+// collapses. Held at the full 170px/41px it measures 958px wide, which at
+// 1047px — one pixel above the collapse point — leaves only 44px of air on
+// each side. Both clamps hit their ceiling at ~1278px and the band is capped
+// at 1279px, so ≥1280px renders pixel-identically to before and there is no
+// snap on the way into the band either.
+@media (min-width: ($breakpoint-mobile-nav + 1px)) and (max-width: ($breakpoint-xl - 1px)) {
 	.container {
-		gap: clamp(40px, 8vw, 80px);
+		gap: clamp(80px, 13.3vw, 170px);
 	}
 
 	.linkContainer {
-		gap: clamp(20px, 2.5vw, 28px);
+		gap: clamp(26px, 3.21vw, 41px);
 	}
 }
 
-// At ≤768px (tablet portrait) the nav links collapse into the hamburger
-// menu — even tightened spacing can't fit five links at this width.
-@media (max-width: $breakpoint-md) {
+// The collapse point, and it has to be `$breakpoint-mobile-nav`: variables.scss
+// documents 1046px as the width at which this navbar becomes a hamburger, and
+// navbar.tsx dismisses the drawer against the same number. While this query
+// sat at `$breakpoint-md` the three disagreed, and the 769–1046 band was a
+// trap — open the drawer below 768, resize up into it, and the drawer and its
+// toggle both went `display: none` while React still thought the menu was
+// open. The body scroll lock and the scrim's `pointer-events: auto` stayed
+// live with nothing on screen to release them, so the page read as frozen.
+@media (max-width: $breakpoint-mobile-nav) {
 	.container {
+		// A flat 24px gutter rather than a centred cluster, because that is
+		// what puts the close X at the same 24px inset as the drawer's own
+		// `.drawerLogo` — it is what keeps the X on the drawer's top-right
+		// corner at every collapsed width.
 		justify-content: space-between;
 		gap: 0;
 		padding: 0 24px;
@@ -391,7 +438,13 @@
 	.scrim {
 		display: block;
 	}
+}
 
+// The Let's Talk button's step-down stays at 768px. It tracks phone-sized
+// layout, not the nav collapse, so it deliberately does not ride up to 1046px
+// with the query above — between 769 and 1046 the button keeps its 30px
+// height and 14px type.
+@media (max-width: $breakpoint-md) {
 	.button {
 		height: 26px !important;
 		padding: 6px 14px !important;

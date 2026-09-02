@@ -5,6 +5,37 @@
 	width: 100%;
 	background-color: #000000;
 	color: $text-primary;
+
+	// Single source of truth for how much room the fixed 70px frosted navbar
+	// needs on this page. It can't live on `.section` below: the founder
+	// cards are deliberately full-bleed and read as a photo *under* a
+	// translucent navbar, so padding there would push the photos down and
+	// open a black band across the top of every card. Instead the three text
+	// sections (hero, quote, philosophy) opt in with
+	// `padding: var(--team-nav-reserve) …` and this ladder is the only place
+	// the number changes.
+	//
+	// The steps only ever shrink, because on a 320px-tall landscape phone the
+	// reserve is competing with the content for the same pixels — but they
+	// never drop to the navbar's bare 70px, which would leave the first line
+	// touching the frosted edge.
+	//
+	// Consumers read this only inside `max-width: 1279px` queries, so the
+	// height steps below are safe to leave un-gated: at desktop widths
+	// nothing reads the variable at all.
+	--team-nav-reserve: 100px;
+
+	@media (max-height: 800px) {
+		--team-nav-reserve: 92px;
+	}
+
+	@media (max-height: 640px) {
+		--team-nav-reserve: 86px;
+	}
+
+	@media (max-height: 440px) {
+		--team-nav-reserve: 80px;
+	}
 }
 
 // Sticky viewport so the section-locked area stays in place while we crossfade

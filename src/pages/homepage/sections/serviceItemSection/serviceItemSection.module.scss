@@ -8,6 +8,11 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	// `inset: 0` resolves against the *padding* box of the positioned section
+	// above, whose top edge is y=0 — so this container sits behind the section's
+	// 100px navbar reserve rather than inside it, and sections 4-6 get no top
+	// clearance at all. `.content` re-declares that reserve for itself below,
+	// the same way projectSection does.
 }
 
 .gradient {
@@ -24,6 +29,42 @@
 	gap: 50px;
 	text-align: center;
 	padding: 0 40px;
+
+	// Below the desktop-nav breakpoint, take over the navbar reserve that the
+	// parent's `inset: 0` bypassed: bind the stack to the section height and
+	// pad the top by the same ladder homepage.module.scss uses for its centred
+	// sections. `safe center` means an over-tall stack pins to the top of that
+	// padding rather than sliding half of itself under the navbar.
+	@media (max-width: $breakpoint-mobile-nav) {
+		height: 100%;
+		padding-top: 100px;
+		justify-content: safe center;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 900px) {
+		padding-top: 90px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 800px) {
+		padding-top: 85px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 700px) {
+		padding-top: 80px;
+		// The 50px column gap is a third of a phone-landscape viewport on its
+		// own — it has to come down before the type does.
+		gap: 28px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		padding-top: 76px;
+		gap: 20px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		padding-top: 74px;
+		gap: 16px;
+	}
 }
 
 .textGroup {
@@ -31,6 +72,16 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 20px;
+
+	// Two 20px gaps around the display title; halving them is 20px of stack
+	// height at the sizes where 20px matters.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		gap: 12px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		gap: 10px;
+	}
 }
 
 .label {
@@ -62,6 +113,21 @@
 	}
 
 	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 72px;
+	}
+
+	// The width ladder alone leaves 140px of display type on a 430px-tall
+	// landscape phone — a third of the viewport for one word. These steps are
+	// keyed off height so the title scales with the axis it is competing for.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		font-size: 110px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		font-size: 88px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 370px) {
 		font-size: 72px;
 	}
 }

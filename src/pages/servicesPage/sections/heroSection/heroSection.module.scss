@@ -20,6 +20,20 @@
 		padding: 0 16px;
 		gap: 16px;
 	}
+
+	// On a landscape phone the whole section has ~250px between the navbar
+	// reserve and the bottom bias to hold two lines of 56–80px display type,
+	// so the eyebrow gap is the cheapest thing to spend: it is purely
+	// vertical and nothing reflows when it shrinks. Declared after the width
+	// steps above so the short-viewport value wins where both match, and
+	// width-gated at 1279 so desktop is untouched.
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 560px) {
+		gap: 12px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 440px) {
+		gap: 8px;
+	}
 }
 
 .eyebrow {

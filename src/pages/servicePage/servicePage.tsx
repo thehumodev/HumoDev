@@ -1,8 +1,17 @@
 import { motion } from 'framer-motion';
-import { Fragment, ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import {
+	Fragment,
+	MouseEvent as ReactMouseEvent,
+	ReactNode,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
+} from 'react';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { Navbar } from '@/common';
 import { Button, Footer } from '@/components';
+import { useOpenContact } from '@/hooks';
 import { ContactSection } from '@/pages/homepage/sections';
 import { getNavbarTintFromGradient } from '@/utils';
 import classes from './servicePage.module.scss';
@@ -175,7 +184,7 @@ const SERVICES: Record<string, ServiceData> = {
 					title: 'Project Based',
 					description:
 						'Bring a brief. HUMO scopes, designs, and builds your MVP end to end. Fixed price, full ownership.',
-					primaryCta: { label: 'Start a Project', href: '#' },
+					primaryCta: { label: 'Start a Project', href: '/contact' },
 				},
 				{
 					eyebrow: 'HPP',
@@ -183,7 +192,7 @@ const SERVICES: Record<string, ServiceData> = {
 					titleItalic: true,
 					description:
 						'HUMO backs your idea with time, craft, and a full team. You compensate us only when it starts working, through equity or revenue share.',
-					primaryCta: { label: 'Apply for HPP', href: '#' },
+					primaryCta: { label: 'Apply for HPP', href: '/contact' },
 					secondaryCta: { label: 'See how it works', href: '#' },
 					highlighted: true,
 				},
@@ -588,8 +597,23 @@ const getEntranceMs = (type: SectionType, service: ServiceData): number => {
 export function ServicePage() {
 	const { slug } = useParams();
 	const location = useLocation();
+	const openContact = useOpenContact();
 	const service = slug ? SERVICES[slug] : undefined;
 	const sections: SectionType[] = service ? getSections(service) : [];
+
+	// Engagement CTAs keep a real href so middle-click and cmd-click still open
+	// a tab, but a plain left-click routes through the SPA instead of reloading.
+	// Contact destinations go via useOpenContact so every contact CTA on the
+	// site stays a single edit away from moving. Mirrors footer.tsx.
+	const handleCtaClick = useCallback(
+		(href: string) => (e: ReactMouseEvent<HTMLAnchorElement>) => {
+			if (href !== '/contact') return; // '#' placeholders keep their no-op
+			if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+			e.preventDefault();
+			openContact();
+		},
+		[openContact],
+	);
 
 	// Footer links can request a specific section via the URL hash
 	// (/services/launch#engagementModels) — the page opens directly on it.
@@ -1229,6 +1253,7 @@ export function ServicePage() {
 													size="md"
 													variant="pop-up"
 													href={card.primaryCta.href}
+													onClick={handleCtaClick(card.primaryCta.href)}
 													className={
 														card.highlighted
 															? classes.engagementCardPrimaryLight
@@ -1243,6 +1268,7 @@ export function ServicePage() {
 														size="md"
 														variant="ghost"
 														href={card.secondaryCta.href}
+														onClick={handleCtaClick(card.secondaryCta.href)}
 														className={classes.engagementCardSecondary}
 													>
 														{card.secondaryCta.label}

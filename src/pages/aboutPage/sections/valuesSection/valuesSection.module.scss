@@ -5,6 +5,17 @@
 	display: flex;
 	justify-content: center;
 	padding: 0 40px;
+
+	// 40px each side eats a quarter of a 320px viewport. Step the gutter down
+	// to the same 40 → 24 → 16 ladder the hero on this page already uses, so
+	// every section on /about shares one edge.
+	@media (max-width: $breakpoint-md) {
+		padding: 0 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 0 16px;
+	}
 }
 
 .inner {
@@ -31,6 +42,22 @@
 	flex-direction: row;
 	align-items: flex-start;
 	gap: 156px;
+
+	// The row cannot compress: .heading is flex-shrink: 0 at 194px and the
+	// gutter is a fixed 156px, so 350px is spent before .columns gets its
+	// first pixel and the row needs ~732px to lay out. At 320px .columns
+	// starts at x=390 — every value is off-screen, and because
+	// `body { overflow-x: hidden }` suppresses the scrollbar the section
+	// renders as a heading above an empty void with no sign anything is
+	// missing. Stack the lead-in above the values instead.
+	//
+	// `stretch` is required here: flex-start cross-alignment in a column
+	// container sizes children to their content, not to the container.
+	@media (max-width: $breakpoint-md) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 24px;
+	}
 }
 
 .heading {
@@ -43,6 +70,26 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #f2f2f2;
+
+	// Stacked, the 194px cap would set this lead-in as a four-line sliver
+	// above a full-width block of values. Give it a normal measure.
+	@media (max-width: $breakpoint-md) {
+		max-width: 420px;
+	}
+
+	// Matches the step-down used by every other /about section heading so the
+	// page keeps one type scale on phones.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 21px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 19px;
+	}
 }
 
 .columns {
@@ -51,6 +98,16 @@
 	flex-direction: row;
 	align-items: flex-start;
 	gap: 46px;
+
+	// Once .content stacks, two card columns survive to ~600px (~250px each).
+	// Below that a column is roughly twenty characters wide, so fold the six
+	// values into one stream. The gap matches .column's own 50px card rhythm
+	// so the six cards read as evenly spaced rather than grouped in threes.
+	@media (max-width: $breakpoint-phone-lg) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 50px;
+	}
 }
 
 .column {
@@ -75,6 +132,21 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #f2f2f2;
+
+	// Six of these stack on a phone. At 24px each card title carried almost as
+	// much weight as the section heading above it, which flattened the
+	// hierarchy and made the list feel endless.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 19px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 18px;
+	}
 }
 
 .cardText {

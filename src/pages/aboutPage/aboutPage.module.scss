@@ -15,9 +15,35 @@
 	display: flex;
 	flex-direction: column;
 	gap: 180px;
+
+	// 180px reads as breathing room on a desktop column; on a 568px-tall phone
+	// it is a third of the viewport of empty black between one section and the
+	// next, so the page scrolls through voids instead of content. Ladder it
+	// down — /founderaccords already takes the same 180 → 140 step at md.
+	@media (max-width: $breakpoint-md) {
+		gap: 140px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 110px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 88px;
+	}
 }
 
 .footerWrapper {
 	width: 100%;
 	padding: 280px 0 40px;
+
+	// Same reasoning as .main's gap: 280px of lead-in is half a phone viewport
+	// of dead space before the footer, and the run-out below it can shrink too.
+	@media (max-width: $breakpoint-md) {
+		padding: 180px 0 32px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 140px 0 24px;
+	}
 }

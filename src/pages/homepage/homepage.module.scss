@@ -60,6 +60,59 @@
 	// fixed top padding — the imbalance was pushing content visibly
 	// below center on mobile.
 	padding-bottom: 100px;
+
+	// …and that symmetry is exactly why the top reserve buys no clearance.
+	// `height: 100%` is definite, so the content box spans y=100 … y=H−100;
+	// centering a stack of height C in it lands at 100 + (H−200−C)/2, which
+	// reduces to H/2 − C/2 — the true viewport middle, as if the 100px reserve
+	// were not there. Worse, a definite (not min-) height means a stack taller
+	// than H−200 overflows *both* ways into `overflow: hidden`: the top slides
+	// under the opaque navbar while the bottom is clipped away, and neither
+	// half can be scrolled to.
+	//
+	// Below the desktop-nav breakpoint the bottom reserve is dropped, making
+	// the box [100 … H] instead of [100 … H−100]. The reserve then does what it
+	// was always meant to do, and the section gets 100px of usable height back.
+	// Width-guarded because 1280×800 / 1440×900 must stay pixel-identical.
+	@media (max-width: $breakpoint-mobile-nav) {
+		padding-bottom: 0;
+		// `safe` downgrades to start alignment the instant the stack no longer
+		// fits. Start is the top of the content box — i.e. below the reserve —
+		// so an over-tall section now loses only its bottom edge instead of
+		// losing its first line behind the navbar at the same time.
+		justify-content: safe center;
+	}
+}
+
+// Navbar-reserve ladder for the centred sections. The navbar is a flat 70px at
+// every width (navbar.module.scss:8 — only its contents shrink), so the 100px
+// reserve can shed 30px before content starts touching it, and every pixel
+// shed is a pixel handed back to a section that has nowhere else to get one.
+//
+// Scoped to `.centered` rather than `.section` so the top-anchored hero keeps
+// its flat 100px, and width-guarded so nothing at ≥1047px moves.
+.centered {
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 900px) {
+		padding-top: 90px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 800px) {
+		padding-top: 85px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 700px) {
+		padding-top: 80px;
+	}
+
+	// Phone-landscape territory. 70px of navbar plus 4px of breathing room is
+	// the floor — below this the reserve would start cutting into the navbar.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		padding-top: 76px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		padding-top: 74px;
+	}
 }
 
 // AboutSection-only widening at lg (1024px) and below — only when the section
@@ -133,6 +186,16 @@
 // founder cards need significantly more horizontal room than the default 50%
 // column once the viewport drops below tablet so they don't overflow.
 .teamWide .sectionInner {
+	// The founder cards are a row of three whose *minimum* width is pinned by
+	// the fixed-width `.cardImage` inside each one (min-width: auto resolves to
+	// min-content), so the row physically cannot compress: at 1024px the row
+	// needs 714px inside a 432px column and simply hangs 141px out of each
+	// gutter. Widening from the desktop-nav breakpoint down gives it the room
+	// it was already taking, instead of taking it out of the margins.
+	@media (max-width: $breakpoint-mobile-nav) {
+		width: 90%;
+	}
+
 	@media (max-width: $breakpoint-md) {
 		width: 90%;
 	}

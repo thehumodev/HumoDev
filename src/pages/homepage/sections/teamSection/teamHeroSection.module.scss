@@ -49,6 +49,21 @@
 		font-size: 26px;
 		max-width: 300px;
 	}
+
+	// This section was already clean, but only just: the two `.line` blocks each
+	// wrap in landscape, so at 932×430 a 56px heading measured 246px inside a
+	// 230px box. The shared geometry fix (homepage.module.scss) gives it 356px
+	// of room; these steps convert that from "just fits" to real slack, and pair
+	// max-width with every size step the way the width ladder above does.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		font-size: 44px;
+		max-width: 620px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 400px) {
+		font-size: 36px;
+		max-width: 540px;
+	}
 }
 
 .line {

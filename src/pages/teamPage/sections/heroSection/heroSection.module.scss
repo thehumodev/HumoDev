@@ -12,12 +12,30 @@
 	// requested whitespace below the main text only on this section.
 	padding: 70px 40px 20vh;
 
+	// `vh` here resolves against the *large* viewport while the box is sized
+	// in `100dvh`, so on mobile browsers the bias over-reserves by a few
+	// percent. Both of these steps are already below desktop, so the unit can
+	// simply be corrected in place.
 	@media (max-width: $breakpoint-md) {
-		padding: 70px 24px 16vh;
+		padding: 70px 24px 16dvh;
 	}
 
 	@media (max-width: $breakpoint-phone-md) {
-		padding: 64px 16px 12vh;
+		padding: 64px 16px 12dvh;
+	}
+
+	// 70px of top padding is exactly the navbar's height — and 64px below
+	// 500px is less than it. The box is `min-height`, so as soon as the title
+	// outgrows it the stack starts at the padding edge, which means the first
+	// line would be painted flush against (or behind) the frosted navbar with
+	// no margin for error. Swap in the shared reserve; the bottom bias stays
+	// the larger of the two so the "whitespace under the title" look this
+	// section is built around survives.
+	//
+	// Declared last so it wins over the two shorthands above, and width-gated
+	// at 1279 so desktop keeps its exact 70px.
+	@media (max-width: $breakpoint-xl - 1px) {
+		padding-top: var(--team-nav-reserve);
 	}
 }
 

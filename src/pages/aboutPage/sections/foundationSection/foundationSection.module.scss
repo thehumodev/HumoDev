@@ -5,6 +5,17 @@
 	display: flex;
 	justify-content: center;
 	padding: 0 40px;
+
+	// 40px each side eats a quarter of a 320px viewport. Step the gutter down
+	// to the same 40 → 24 → 16 ladder the hero on this page already uses, so
+	// every section on /about shares one edge.
+	@media (max-width: $breakpoint-md) {
+		padding: 0 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 0 16px;
+	}
 }
 
 .inner {
@@ -42,6 +53,20 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #f2f2f2;
+
+	// Matches the step-down used by every other /about section heading so the
+	// page keeps one type scale on phones.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 21px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 19px;
+	}
 }
 
 .columns {
@@ -50,6 +75,16 @@
 	flex-direction: row;
 	align-items: flex-start;
 	gap: 20px;
+
+	// Two columns of long-form prose. At 320px that is ~110px apiece — about
+	// twelve characters a line — and the columns' min-content floor pushes the
+	// right one past the edge. Stack at the same breakpoint the rest of the
+	// page collapses on, keeping .content's 30px rhythm between the blocks.
+	@media (max-width: $breakpoint-md) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 30px;
+	}
 }
 
 .column {

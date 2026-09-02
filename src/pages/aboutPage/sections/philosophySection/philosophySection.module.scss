@@ -5,6 +5,17 @@
 	display: flex;
 	justify-content: center;
 	padding: 0 40px;
+
+	// 40px each side eats a quarter of a 320px viewport. Step the gutter down
+	// to the same 40 → 24 → 16 ladder the hero on this page already uses, so
+	// every section on /about shares one edge.
+	@media (max-width: $breakpoint-md) {
+		padding: 0 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 0 16px;
+	}
 }
 
 .inner {
@@ -32,6 +43,16 @@
 	justify-content: space-between;
 	align-items: flex-start;
 	gap: 75px;
+
+	// A 336px heading plus a 75px gutter plus the body's min-content floor
+	// needs ~361px before the row can lay out at all; under that it overflows
+	// to the right, and `body { overflow-x: hidden }` swallows the body copy
+	// without a scrollbar. Stack it — /founderaccords carries the identical
+	// .row rule with this exact override and is clean at every width.
+	@media (max-width: $breakpoint-md) {
+		flex-direction: column;
+		gap: 24px;
+	}
 }
 
 .heading {
@@ -43,6 +64,27 @@
 	line-height: 110%;
 	letter-spacing: -0.03em;
 	color: #f2f2f2;
+
+	// The desktop 36px was holding all the way down to 320px. Once .row stacks
+	// the heading spans the full column instead of a 336px cap, so at phone
+	// widths it reads as a wall of type — three lines of near-display size
+	// before the reader reaches any actual prose. Step it down so the heading
+	// still leads the section without owning most of the screen.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 30px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 27px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 22px;
+	}
 }
 
 .body {

@@ -24,6 +24,20 @@
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	overflow: hidden;
+
+	// teamPage.tsx (PAIR_BREAKPOINT = 1024) swaps this section out for two
+	// full-width ones at 1024 and below, so the two-column grid should never
+	// be painted narrow. `max-width: $breakpoint-lg` is the exact CSS
+	// complement of the JS `innerWidth > 1024`, and this is the insurance for
+	// the frames where they disagree — the resize listener fires after paint,
+	// and a 320px viewport would otherwise try to fit two 160px-wide founder
+	// cards side by side. Explicit rows because the grid has a definite
+	// height: without them the two implicit rows are content-sized and the
+	// cards' own `height: 100%` has nothing to resolve against.
+	@media (max-width: $breakpoint-lg) {
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr 1fr;
+	}
 }
 
 .card {
@@ -76,6 +90,29 @@
 	@media (max-width: $breakpoint-md) {
 		background-image: var(--photo-mobile);
 	}
+
+	// The swap above keys off 768 but the *card variant* keys off 1024, and
+	// the two bands that fall between them both end up cropping a landscape
+	// source into a portrait box.
+	//
+	// 1025–1279: still the paired layout, so each card is roughly half the
+	// viewport wide against a full-height column — the most portrait box on
+	// the page. (≥1280 is deliberately left alone; the cards are wide enough
+	// there for the desktop crop to survive, and desktop must not change.)
+	@media (min-width: $breakpoint-lg + 1px) and (max-width: $breakpoint-xl - 1px) {
+		.cardHalf & {
+			background-image: var(--photo-mobile);
+		}
+	}
+
+	// 769–1024: full-bleed hero cards, so the card's aspect *is* the
+	// viewport's — 769x800 is 0.96:1, portrait enough that the landscape crop
+	// loses most of its width. Keying off aspect rather than width alone
+	// leaves genuinely landscape tablets (1024x768) on the desktop crop,
+	// which is the right one for them.
+	@media (min-width: $breakpoint-md + 1px) and (max-width: $breakpoint-lg) and (max-aspect-ratio: 1 / 1) {
+		background-image: var(--photo-mobile);
+	}
 }
 
 // Bottom-anchored gradient fades the card into black at the bottom so the
@@ -113,6 +150,39 @@
 	// (Figma Frame 301/302/303).
 	gap: 10px;
 	color: #ffffff;
+
+	// `11.5vw` is measured against the viewport, but in the paired layout the
+	// card it pads is only half of it — at 1025px that is 236px of gutter
+	// inside a 512px card, leaving the description a 276px column. Halve the
+	// vw term (and the ceiling with it) for exactly the band where the pair
+	// renders below desktop. ≥1280 stays on the Figma 221px.
+	@media (min-width: $breakpoint-lg + 1px) and (max-width: $breakpoint-xl - 1px) {
+		padding-left: clamp(24px, 5.75vw, 110px);
+		padding-right: clamp(24px, 5.75vw, 110px);
+	}
+
+	// `flex-end` against a definite height overflows off the *top* when the
+	// copy outgrows the box — i.e. straight under the navbar, in a section
+	// that cannot scroll. `safe` degrades to start alignment in that case so
+	// the overflow leaves from the bottom instead. Browsers without box
+	// alignment safety drop the declaration and keep the plain `flex-end`.
+	@media (max-width: $breakpoint-xl - 1px) {
+		justify-content: safe flex-end;
+	}
+
+	// Vertical ladder for the paired cards — see `.cardHero .content` below
+	// for the arithmetic. The hero override has higher specificity and wins
+	// wherever both match, so these two steps only ever reach OK/MKP in the
+	// 1025–1279 band.
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 720px) {
+		padding-top: 88px;
+		padding-bottom: 72px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 440px) {
+		padding-top: 84px;
+		padding-bottom: 44px;
+	}
 }
 
 // UQ's solo card uses the larger 185px top/bottom padding from the Figma
@@ -120,6 +190,34 @@
 .cardHero .content {
 	padding-top: 185px;
 	padding-bottom: 185px;
+
+	// 185 + 185 is a Figma number for a 1080px-tall frame, and until now it
+	// survived unchanged all the way down — while below 1024px *every*
+	// founder renders as one of these full-width hero cards. At 390px tall
+	// that leaves a 20px content box: the bottom-anchored stack overflows
+	// upward out of it, putting "CO-FOUNDER & CTO" 93% behind the navbar and
+	// the description directly underneath the LinkedIn link pinned at 185px —
+	// two white `plus-lighter` layers on top of each other, both unreadable.
+	//
+	// Each step keeps the content box taller than the ~155px the
+	// role/name/description stack needs at its widest wrap, and the top value
+	// never drops below the navbar's 70px plus clearance. Width-gated at 1279
+	// so 1280x800 — which would match the 720px step — renders as it does
+	// today.
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 720px) {
+		padding-top: 140px;
+		padding-bottom: 120px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 560px) {
+		padding-top: 110px;
+		padding-bottom: 72px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 440px) {
+		padding-top: 92px;
+		padding-bottom: 44px;
+	}
 }
 
 // Inner block: name + description, gap 7px (Figma Frame 245).
@@ -167,17 +265,51 @@
 		font-size: 14px;
 		line-height: 17px;
 	}
+
+	// Track the halved gutter `.content` uses in the paired band, or the link
+	// would sit 120px inboard of the text it aligns with.
+	@media (min-width: $breakpoint-lg + 1px) and (max-width: $breakpoint-xl - 1px) {
+		left: clamp(24px, 5.75vw, 110px);
+	}
+
+	// Follows `.content`'s vertical ladder so the link stays level with the
+	// top padding edge it was placed against.
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 720px) {
+		top: 88px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 440px) {
+		top: 84px;
+	}
 }
 
 // UQ uses the 185px Figma offset.
 .cardHero .linkedin {
 	top: 185px;
 
-	// At ≤420 the hero photo is a portrait crop and 185px lands the link
-	// awkwardly in the middle of the image, beside the face. Pull it up to
-	// sit just below the navbar so it reads as a card header chip instead.
-	@media (max-width: $breakpoint-phone-sm) {
+	// The hero photo is the portrait crop from ≤768 down (see `.photo`), and
+	// against that crop 185px lands the link in the middle of the image
+	// beside the face. Pull it up to sit just below the navbar so it reads as
+	// a card header chip instead. This override used to stop at 420px, which
+	// left 421–768 — the same portrait crop — on the desktop offset.
+	@media (max-width: $breakpoint-md) {
 		top: 90px;
+	}
+
+	// On short viewports the content block has climbed with its own ladder
+	// above, so the link has to climb with it or it lands on top of the
+	// description — the 844x390 / 932x430 overlap. Declared after the width
+	// rule so height wins wherever both match.
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 720px) {
+		top: 110px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 560px) {
+		top: 92px;
+	}
+
+	@media (max-width: $breakpoint-xl - 1px) and (max-height: 440px) {
+		top: 86px;
 	}
 }
 

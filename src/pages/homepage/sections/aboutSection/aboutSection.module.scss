@@ -5,6 +5,16 @@
 	flex-direction: column;
 	gap: 30px;
 	text-align: center;
+
+	// The label and the heading are the whole section, so the gap between them
+	// is the only spacing there is to give back on a short viewport.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		gap: 18px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		gap: 14px;
+	}
 }
 
 .labelContainer {
@@ -52,6 +62,18 @@
 		width: 95%;
 	}
 
+	// Between lg and sm the column kept widening but the type never stepped:
+	// 72px held from 1535px all the way down to 641px and then dropped to 48px
+	// in a single pixel. These two steps make that a ladder instead of a cliff,
+	// and they are what keeps the heading to two lines at 667px and 740px.
+	@media (max-width: $breakpoint-md-lg) {
+		font-size: 60px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 54px;
+	}
+
 	// At sm (640px) drop the font-size — 72px is too dominant once the
 	// viewport gets this narrow and starts forcing aggressive wraps.
 	@media (max-width: $breakpoint-sm) {
@@ -62,5 +84,20 @@
 	// compact heading to keep the line count from blowing out.
 	@media (max-width: $breakpoint-phone-md) {
 		font-size: 40px;
+	}
+
+	// Height steps. The width ladder cannot see that a 932×430 phone has 356px
+	// of section for a heading that wants three 79px lines; these price the
+	// heading against the short axis instead.
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 560px) {
+		font-size: 48px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 430px) {
+		font-size: 40px;
+	}
+
+	@media (max-width: $breakpoint-mobile-nav) and (max-height: 360px) {
+		font-size: 34px;
 	}
 }

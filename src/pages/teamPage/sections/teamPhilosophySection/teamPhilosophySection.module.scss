@@ -1,3 +1,5 @@
+@import '../../../../styles/variables.scss';
+
 .section {
 	width: 100%;
 	min-height: 100dvh;
@@ -5,4 +7,19 @@
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+
+	// No vertical padding at all: the wrapped homepage heading is centred on
+	// the true viewport middle, so a longer string (or a narrower viewport
+	// wrapping it into another line) walks its first line straight under the
+	// frosted navbar, inside a section that cannot scroll.
+	//
+	// The reserve is symmetric on purpose. With `min-height` the box grows
+	// rather than overflowing, so while the heading fits the centred position
+	// is bit-for-bit what it is today; once it doesn't, the stack starts at
+	// the reserve and the shortfall leaves from the bottom instead of the
+	// top. Width-gated at 1279 so desktop is untouched. Horizontal padding
+	// stays with the heading's own container, which already has it.
+	@media (max-width: $breakpoint-xl - 1px) {
+		padding: var(--team-nav-reserve) 0;
+	}
 }

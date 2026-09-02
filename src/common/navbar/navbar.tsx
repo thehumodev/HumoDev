@@ -1,9 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { Button, Typography } from '@/components';
 import { useOpenContact } from '@/hooks';
 import classes from './navbar.module.scss';
+
+// The width at or below which the navbar collapses to a hamburger. This
+// mirrors `$breakpoint-mobile-nav` in src/styles/variables.scss, which the
+// stylesheet's collapse query uses — SCSS variables can't be imported into
+// TS, so the value is named once here and the media query string is derived
+// from it rather than the number being spelled out at each use site. If the
+// SCSS breakpoint moves, this has to move with it or the drawer and the JS
+// that dismisses it stop agreeing about when the drawer exists.
+const MOBILE_NAV_BREAKPOINT = 1046;
+const MOBILE_NAV_QUERY = `(max-width: ${MOBILE_NAV_BREAKPOINT}px)`;
 
 interface NavbarProps {
 	frosted?: boolean;
@@ -74,6 +84,15 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 	// element it has never composited before.
 	const [drawerInstance, setDrawerInstance] = useState(0);
 
+	const toggleRef = useRef<HTMLButtonElement>(null);
+	const drawerRef = useRef<HTMLDivElement>(null);
+	// Tracks whether focus was deliberately parked inside the drawer, so the
+	// close path knows whether it owes the toggle its focus back. It can't be
+	// derived from `document.activeElement` at close time: marking the drawer
+	// inert blurs whatever was focused inside it during the same commit, well
+	// before any effect gets to look.
+	const focusParkedInDrawer = useRef(false);
+
 	useEffect(() => {
 		if (menuOpen) {
 			setMenuVisuallyOpen(true);
@@ -97,15 +116,62 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 		};
 	}, [menuOpen]);
 
-	// Close menu on viewport upsize past the breakpoint — otherwise the
-	// overlay stays mounted invisibly and traps body scroll.
+	// Hand focus to the drawer when it opens and back to the toggle when it
+	// closes, so a keyboard user is never left focused on a control that has
+	// just slid off-screen.
+	//
+	// Focus lands on the panel itself (`tabIndex={-1}`, ring suppressed in the
+	// stylesheet) rather than on ABOUT: focusing the first link paints a focus
+	// ring on it for mouse and touch users too, which is a visible change to
+	// the drawer nobody asked for. From the panel, one Tab reaches ABOUT with
+	// its ring intact and Shift+Tab reaches the toggle, so nothing is lost.
+	//
+	// `preventScroll` because the panel is mid clip-path reveal here and the
+	// browser would otherwise try to scroll the still-clipped region into
+	// view. The initial mount is skipped for free: `menuOpen` starts false
+	// with the flag unset, so nothing fires until the drawer has been opened.
 	useEffect(() => {
-		const onResize = () => {
-			if (window.innerWidth > 1046) setMenuOpen(false);
+		if (menuOpen) {
+			drawerRef.current?.focus({ preventScroll: true });
+			focusParkedInDrawer.current = true;
+			return;
+		}
+		if (focusParkedInDrawer.current) {
+			focusParkedInDrawer.current = false;
+			toggleRef.current?.focus({ preventScroll: true });
+		}
+	}, [menuOpen]);
+
+	// Close the menu the moment the navbar stops being collapsed. Above the
+	// breakpoint the drawer and its toggle are both `display: none`, so a
+	// `menuOpen` left true up there keeps the body scroll lock and the scrim's
+	// `pointer-events: auto` alive with nothing on screen to dismiss them —
+	// the page can't scroll and the first click anywhere is eaten by an
+	// invisible full-viewport layer.
+	//
+	// Driven by `matchMedia` against the same breakpoint the stylesheet uses,
+	// rather than a `resize` handler reading `innerWidth`: it fires exactly on
+	// the crossing (including orientation changes) instead of on every
+	// intermediate pixel, and it can't drift out of step with the CSS.
+	useEffect(() => {
+		const mq = window.matchMedia(MOBILE_NAV_QUERY);
+		const onChange = () => {
+			if (!mq.matches) setMenuOpen(false);
 		};
-		window.addEventListener('resize', onResize);
-		return () => window.removeEventListener('resize', onResize);
+		mq.addEventListener('change', onChange);
+		return () => mq.removeEventListener('change', onChange);
 	}, []);
+
+	// `aria-hidden` on the closed drawer was only half the story: it hid the
+	// five links from assistive tech while `clip-path` and `pointer-events`
+	// left them fully tabbable, so focus walked off-screen through invisible
+	// buttons that navigate on Enter — the axe `aria-hidden-focus` rule, and a
+	// WCAG 4.1.2 failure. `inert` is what actually takes the subtree out of
+	// the tab order. React 18's DOM typings predate it (it only became a real
+	// boolean prop in React 19), so it goes on as the plain string attribute
+	// the HTML spec defines; a boolean here would trip React 18's non-boolean
+	// attribute warning.
+	const drawerInert = (menuOpen ? {} : { inert: '' }) as Record<string, string>;
 
 	const go = (path: string) => {
 		setMenuOpen(false);
@@ -158,6 +224,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 						Let's Talk
 					</Button>
 					<button
+						ref={toggleRef}
 						type="button"
 						className={classes.menuToggle}
 						aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -178,8 +245,13 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 							aria-hidden
 						/>
 						<div
+							ref={drawerRef}
 							className={`${classes.mobileMenu} ${menuOpen ? classes.mobileMenuOpen : ''}`}
 							aria-hidden={!menuOpen}
+							// Programmatic focus target on open only — negative index keeps
+							// the panel itself out of the tab sequence.
+							tabIndex={-1}
+							{...drawerInert}
 						>
 							<img
 								src="/assets/icons/HumoLogo.svg"

@@ -8,6 +8,30 @@
 	justify-content: center;
 	align-items: center;
 	padding: 0 40px;
+
+	// Zero vertical padding means the quote is centred on the true middle of
+	// the viewport with no navbar reserve at all — it happens to fit with the
+	// current copy, but one extra wrapped line at 568x320 puts the first line
+	// under the frosted navbar with nothing to scroll it back into view.
+	//
+	// Because the box is `min-height` rather than a fixed height, a
+	// *symmetric* reserve is free: while the quote fits, the content box is
+	// still centred on the viewport middle and the rendering is unchanged;
+	// the moment it doesn't, the box grows downward from the reserve instead
+	// of splitting its overflow across both edges. The narrower side gutters
+	// at the two smaller steps also buy the serif more line width, which is
+	// what stops it wrapping into the extra line in the first place.
+	@media (max-width: $breakpoint-xl - 1px) {
+		padding: var(--team-nav-reserve) 40px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		padding: var(--team-nav-reserve) 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: var(--team-nav-reserve) 16px;
+	}
 }
 
 .text {

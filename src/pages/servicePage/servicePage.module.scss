@@ -25,7 +25,15 @@
 	top: 0;
 	left: 0;
 	right: 0;
-	height: 200dvh;
+	// `vh`, not `dvh`, and deliberately so: the TSX animates this element by
+	// `y: '-100vh'` when the description half becomes active. On desktop the
+	// two units are identical, but on mobile `dvh` shrinks with the browser
+	// chrome while the translate stays in `vh` — so the second half lands
+	// offset by the difference and the description section shows a slice
+	// straddling both halves instead of the bottom one. Matching the unit to
+	// the translate is the half of that fix that lives in CSS; the tidier fix
+	// is `-100dvh` in the TSX with `200dvh` back here.
+	height: 200vh;
 	z-index: 0;
 	pointer-events: none;
 }
@@ -37,6 +45,31 @@
 	height: 100dvh;
 	overflow: hidden;
 	padding-top: 100px; // reserve space for fixed navbar
+
+	// The navbar is 70px tall; the other 30px is breathing room that costs
+	// nothing on a desktop window. On a 390px-tall landscape phone it is 30px
+	// of the ~212px the section has left to work with — spent on empty space
+	// above content that is already being clipped off the bottom. Ladder it
+	// back toward the navbar's real height without ever going under it, so the
+	// first line of content still clears the frosted bar.
+	//
+	// Every threshold sits strictly below 800px so the desktop set
+	// (1280×800 / 1440×900 / 1920×1080) never enters this ladder.
+	@media (max-height: 780px) {
+		padding-top: 92px;
+	}
+
+	@media (max-height: 700px) {
+		padding-top: 86px;
+	}
+
+	@media (max-height: 620px) {
+		padding-top: 82px;
+	}
+
+	@media (max-height: 480px) {
+		padding-top: 78px;
+	}
 }
 
 .sectionInner {
@@ -49,11 +82,89 @@
 	align-items: center;
 	padding-bottom: 20vh;
 
+	// `height` above is definite and `.section` clips, so a stack taller than
+	// this box gets centred *through both edges at once*: the top vanishing
+	// behind the opaque fixed navbar and the bottom behind `overflow: hidden`,
+	// with no scroll to recover either. `safe` falls back to flex-start the
+	// instant the item overflows, so the shortfall is taken off the bottom
+	// only and the first line always clears the navbar.
+	//
+	// It behaves identically to plain `center` whenever the content fits, so
+	// the query below is belt-and-braces: it keeps the declaration away from
+	// the one desktop case that *does* overflow today (Scale's five-item
+	// capabilities list at 1280×800) so desktop stays byte-identical, while
+	// still covering every viewport narrower than 1280 and every short window
+	// at any width. Engines that don't parse the `safe` keyword drop the
+	// declaration and fall back to the plain `center` above.
+	@media (max-width: $breakpoint-xl - 1px), (max-height: 780px) {
+		justify-content: safe center;
+	}
+
+	// 20vh of deliberate empty space under the stack reads as composition on a
+	// tall window and as lost content on a short one: at 390px tall it is 78px
+	// taken out of the ~212px the section has left after the navbar reserve.
+	//
+	// Two ladders, because the stack overflows for two independent reasons.
+	// First by width — every row below this point collapses into a column on
+	// narrow screens, so the content grows taller at exactly the widths where
+	// the viewport height hasn't changed at all …
+	@media (max-width: $breakpoint-mobile-nav) {
+		padding-bottom: 16vh;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		padding-bottom: 12vh;
+	}
+
+	@media (max-width: $breakpoint-sm) {
+		padding-bottom: 8vh;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding-bottom: 4vh;
+	}
+
+	// … and then by height, declared second so the height value wins wherever
+	// both ladders match — on a short viewport the height ladder is always the
+	// tighter of the two. Thresholds stay under 800px so the desktop set never
+	// matches.
+	@media (max-height: 780px) {
+		padding-bottom: 13vh;
+	}
+
+	@media (max-height: 700px) {
+		padding-bottom: 8vh;
+	}
+
+	@media (max-height: 620px) {
+		padding-bottom: 4vh;
+	}
+
+	@media (max-height: 480px) {
+		padding-bottom: 0;
+	}
+
 	// Capabilities list is tall — the standard 20vh bottom padding leaves a
 	// large empty band under the last item. Tighten it so the list sits closer
 	// to vertical center on this screen only.
 	&:has(.capabilities) {
 		padding-bottom: 5vh;
+
+		// This is the tallest stack on the page — five items on Scale, which
+		// already outgrows its box by ~90px at 1280×800. From the first step
+		// below the desktop range the remaining 5vh is the difference between
+		// the last capability rendering and being clipped away, so give it up
+		// entirely. (Declared inside the `:has()` block because that selector
+		// outranks the plain `.sectionInner` ladders above and would otherwise
+		// pin the padding at 5vh for exactly the section that can least afford
+		// it.)
+		@media (max-width: $breakpoint-mobile-nav) {
+			padding-bottom: 0;
+		}
+
+		@media (max-height: 700px) {
+			padding-bottom: 0;
+		}
 	}
 }
 
@@ -217,6 +328,54 @@
 	}
 }
 
+// Scale sub-hero tagline — this class did not exist, and because the JSX
+// resolves `classes[`tagline_${slug}`]`, its absence meant `undefined`: no
+// responsive rule applied to Scale at ANY width. The data's inline `23%` was
+// therefore held all the way down, so "For businesses ready to build what
+// lasts." was rendering as 72px type inside a 176px column at 768px wide — a
+// 554px-tall stack of one- and two-word lines, most of it clipped.
+//
+// Same shape as `.tagline_launch`: the percentage grows as the viewport
+// shrinks so the heading keeps a workable absolute measure, then the type
+// steps down once percentages alone stop being enough. The ladder starts at
+// 1279px rather than 1280px so desktop rendering is untouched.
+.tagline_scale {
+	@media (max-width: $breakpoint-xl - 1px) {
+		width: 34% !important;
+		max-width: 34% !important;
+	}
+
+	@media (max-width: 1133px) {
+		width: 42% !important;
+		max-width: 42% !important;
+	}
+
+	@media (max-width: $breakpoint-lg) {
+		width: 52% !important;
+		max-width: 52% !important;
+		font-size: 60px;
+	}
+
+	@media (max-width: $breakpoint-md-lg) {
+		width: 64% !important;
+		max-width: 64% !important;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		width: 80% !important;
+		max-width: 80% !important;
+		font-size: 48px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 40px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 32px;
+	}
+}
+
 // -------- Sections 2 & 3: Feature halves (title + description) --------
 
 .featureHalf {
@@ -238,6 +397,17 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 30px;
+
+	// The label/title pair only needs 30px of separation when there is height
+	// to spare. On a landscape phone that gap competes directly with the title
+	// it is separating, so trade it back.
+	@media (max-height: 620px) {
+		gap: 16px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 10px;
+	}
 }
 
 .featureLabel {
@@ -268,6 +438,20 @@
 
 	@media (max-width: $breakpoint-phone-xxs) {
 		font-size: 56px !important;
+	}
+
+	// Height-driven twin of the width ladder above — the width ladder can't
+	// see the problem at all in landscape. MaaS at its 200px inline size is a
+	// 220px line, which is most of what a 390px-tall phone has left after the
+	// navbar reserve, at a width (844px) where nothing here matches. Slug
+	// classes are declared after this one, so these only reach titles whose
+	// per-slug ladder has nothing to say at that width.
+	@media (max-height: 620px) {
+		font-size: 140px !important;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 110px !important;
 	}
 }
 
@@ -309,6 +493,44 @@
 
 	@media (max-width: $breakpoint-phone-xxs) {
 		font-size: 62px !important;
+	}
+}
+
+// Scale-only feature title override — this class did not exist either, so
+// `classes[`featureTitle_${slug}`]` resolved to `undefined` for Scale and its
+// 128px inline size was held from 1920px right down to 421px, where the
+// generic `.featureTitle` phone rules finally caught it. "Product Development"
+// and "Branding & Strategy" are both two long words: the binding constraint is
+// the widest single word ("Development", ~5× the font size), which needs the
+// ladder to start a good deal earlier than the generic rules do.
+//
+// Every step is `!important` and re-declared per breakpoint for the same
+// reasons spelled out on `.featureTitle_evolve` above — the inline `fontSize`
+// otherwise wins, and this class sits after `.featureTitle` in source order so
+// whatever it declares carries down until the next step replaces it.
+.featureTitle_scale {
+	@media (max-width: $breakpoint-lg) {
+		font-size: 96px !important;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 80px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 72px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 64px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 56px !important;
+	}
+
+	@media (max-width: $breakpoint-phone-xxs) {
+		font-size: 44px !important;
 	}
 }
 
@@ -379,6 +601,87 @@
 	}
 }
 
+// Scale-only feature description ladder — the third missing slug class. Scale
+// is the one service whose `descriptionWidth` is a raw percentage (`50%`)
+// rather than a `min(px, 100%)`, so as the viewport narrows the measure
+// narrows with it *and* the type stays at 36px: at 390px wide that is 36px
+// type in a 195px column, a 713px-tall paragraph inside a 575px box. Widening
+// the column is the larger half of the fix, so it leads; the type ladder then
+// follows the same shape as `.featureDescription_evolve`.
+//
+// `!important` on the widths because the JSX sets `width`/`maxWidth` inline
+// from the service data and inline styles otherwise win the cascade — the same
+// reason `.tagline_launch` needs it.
+.featureDescription_scale {
+	@media (max-width: $breakpoint-lg) {
+		width: 70% !important;
+		max-width: 70% !important;
+		font-size: 30px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		width: 100% !important;
+		max-width: 100% !important;
+		font-size: 26px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 22px;
+	}
+
+	// Same weight drop as Evolve: medium reads heavy once the type is this
+	// small and the lighter regular is easier on a phone.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 18px;
+		font-weight: $fw-regular;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 15px;
+	}
+
+	@media (max-width: $breakpoint-phone-xxs) {
+		font-size: 13px;
+	}
+}
+
+// Launch-only feature description ladder — the last of the three. Launch's
+// copy is by far the shortest of the set and its width is already capped at
+// `min(560px, 100%)`, so it never overflowed; what it did do was hold 36px
+// type in a 310px column on a phone, breaking eight words across five ragged
+// lines. This ladder stays a notch above the Evolve / Scale ones at every
+// step precisely because there is so little copy to place.
+.featureDescription_launch {
+	@media (max-width: $breakpoint-md) {
+		font-size: 30px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 26px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 22px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 18px;
+
+		// The `fast` / `confidence` emphases are the only italics in this
+		// paragraph; at this size the serif switch reads as ornament rather
+		// than emphasis, so fall back to the surrounding face.
+		em {
+			font-family: inherit;
+			font-style: normal;
+			font-weight: inherit;
+		}
+	}
+
+	@media (max-width: $breakpoint-phone-xxs) {
+		font-size: 16px;
+	}
+}
+
 // -------- Capabilities section ----------------------------------------------
 
 .capabilities {
@@ -394,6 +697,42 @@
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
+
+	// Everything in this section is laddered on the same principle: the list
+	// itself is fixed-length content that cannot be shortened, so the only
+	// height available to reclaim is the space *between* things. Take it back
+	// from the outside in — the header/list gap first, then the gaps inside
+	// each item — before touching type size.
+	//
+	// The ladder has to start at the first step below the desktop range, not
+	// at tablet widths: Scale's five items are already ~90px taller than their
+	// box at 1280×800, and the container stops growing at its 940px cap while
+	// the viewport keeps shrinking, so the overflow is at its worst in the
+	// 1024–1046 band where nothing else has kicked in yet.
+	@media (max-width: $breakpoint-mobile-nav) {
+		gap: 36px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		gap: 32px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 26px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 20px;
+	}
+
+	// Landscape phones are wide enough that no width rule above fires, and
+	// short enough that this section overflows by more than 300px. Height is
+	// the only query that can see them. The values here are deliberately at
+	// the floor of what still reads as separation — Scale's five-item list is
+	// the tallest thing on the site and needs every one of them.
+	@media (max-height: 480px) {
+		gap: 12px;
+	}
 }
 
 .capabilitiesHeader {
@@ -402,6 +741,18 @@
 	align-items: center;
 	gap: 20px;
 	padding: 12px 0;
+
+	// 24px of vertical padding around a 17px label is pure spacing; it is the
+	// cheapest height in the section to give back.
+	@media (max-width: $breakpoint-phone-sm) {
+		padding: 4px 0;
+		gap: 12px;
+	}
+
+	@media (max-height: 480px) {
+		padding: 0;
+		gap: 12px;
+	}
 }
 
 .capabilitiesLabel {
@@ -431,12 +782,44 @@
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
+
+	// Five items on Scale means four of these gaps — 200px, which is most of
+	// what a landscape phone has for the whole section, and the single biggest
+	// contributor to the list overflowing its box even on a small desktop.
+	@media (max-width: $breakpoint-mobile-nav) {
+		gap: 32px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		gap: 28px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 22px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 18px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 10px;
+	}
 }
 
 .capabilityItem {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+
+	// Multiplied by five items, so worth reclaiming even though it is small.
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 6px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 3px;
+	}
 }
 
 .capabilityNumber {
@@ -452,6 +835,17 @@
 	@media (max-width: $breakpoint-md) {
 		font-size: 14px;
 	}
+
+	// The 10px of vertical padding buys nothing once the item gap above has
+	// already been tightened; it just multiplies by the item count.
+	@media (max-width: $breakpoint-phone-lg) {
+		padding: 0;
+	}
+
+	@media (max-height: 480px) {
+		padding: 0;
+		font-size: 13px;
+	}
 }
 
 .capabilityRow {
@@ -460,6 +854,29 @@
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: 50px;
+
+	// Title + 50px gap + a 393px description is ~733px of non-negotiable width
+	// (both children were `flex: 0 0 auto`, i.e. forbidden to shrink), inside a
+	// container that is only `100vw - 80px`. Below ~713px the row simply ran
+	// off the right edge — invisibly, because `body` clips horizontal
+	// overflow. Two stages of relief:
+	//
+	// First, let the row compress. The description becomes shrinkable and the
+	// gap halves, which is enough to keep the two-column reading order down to
+	// the point where the description column stops being a column at all.
+	// `max-width: 393px` on the description still caps it at its design width
+	// wherever there is room, so nothing changes visually while the row fits.
+	@media (max-width: $breakpoint-md) {
+		gap: 24px;
+	}
+
+	// Second, stack. At this width the description can no longer hold a
+	// readable measure beside the title, so title and copy become a column and
+	// each gets the full container width.
+	@media (max-width: $breakpoint-sm) {
+		flex-direction: column;
+		gap: 6px;
+	}
 }
 
 .capabilityTitle {
@@ -474,6 +891,14 @@
 
 	@media (max-width: $breakpoint-md) {
 		font-size: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 18px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 18px;
 	}
 }
 
@@ -491,6 +916,31 @@
 	@media (max-width: $breakpoint-md) {
 		font-size: 14px;
 		line-height: 20px;
+		// `flex: 0 0 auto` is what made the row rigid: it lays the paragraph
+		// out at max-content and forbids it to shrink, so the row overflows
+		// instead of compressing. `1 1 auto` + `min-width: 0` lets it give
+		// ground; the 393px cap above still holds wherever there is room.
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	// Stacked (see `.capabilityRow`): the 393px design cap would now leave
+	// the copy short of the container on tablets, so release it.
+	@media (max-width: $breakpoint-sm) {
+		max-width: 100%;
+	}
+
+	// Five descriptions stacked under five titles is the whole height budget
+	// of a phone screen, and the line-height is doing more of that damage
+	// than the font size is.
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 13px;
+		line-height: 17px;
 	}
 }
 
@@ -510,6 +960,48 @@
 	flex-direction: row;
 	align-items: flex-start;
 	gap: 312px;
+
+	// 312px is a Figma measurement taken off the full 940px inner width, and
+	// it only ever fits there. Both blocks were `flex: 0 0 auto` around a
+	// 345px-capped paragraph, so the row needed 345 + 312 + 345 ≈ 1002px of
+	// container — more than the 940px it gets even at 1280px wide, and the
+	// Timeline block walked off the right edge from there down (measured 703px
+	// past it on Scale). The gap ladder is the first half of the fix; the
+	// second half is on `.metadataBlock` below, which has to be allowed to
+	// shrink or no gap value can save the row.
+	//
+	// Starts at 1279px so desktop rendering is untouched.
+	@media (max-width: $breakpoint-xl - 1px) {
+		gap: 160px;
+	}
+
+	@media (max-width: $breakpoint-lg) {
+		gap: 112px;
+	}
+
+	@media (max-width: $breakpoint-md-lg) {
+		gap: 72px;
+	}
+
+	@media (max-width: $breakpoint-md) {
+		gap: 48px;
+	}
+
+	// Below this the two blocks can't both hold a readable measure on one
+	// line — each would be under ~240px for 18px type — so read them top to
+	// bottom instead.
+	@media (max-width: $breakpoint-phone-lg) {
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	// Landscape phones are wide enough to keep the two blocks side by side, so
+	// this tier only has to close the gutter. The `min-width` guard keeps it
+	// off the stacked layout above — without it a 568×320 phone would take
+	// this looser gap purely because it is declared later.
+	@media (max-height: 480px) and (min-width: $breakpoint-phone-lg + 1px) {
+		gap: 48px;
+	}
 }
 
 .metadataBlock {
@@ -518,6 +1010,26 @@
 	align-items: flex-start;
 	gap: 20px;
 	flex: 0 0 auto;
+
+	// The other half of the overflow: `flex-shrink: 0` pins each block at the
+	// 345px max-content width of its paragraph no matter how little room the
+	// row has. Letting them shrink turns the fixed 690px of column into
+	// something the container can actually distribute — the paragraphs simply
+	// wrap a line earlier. `min-width: 0` is required as well, or the flex
+	// item's automatic minimum size floors it at min-content and the shrink
+	// never happens.
+	@media (max-width: $breakpoint-xl - 1px) {
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 12px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 10px;
+	}
 }
 
 .metadataLabel {
@@ -538,6 +1050,23 @@
 	line-height: 27px;
 	letter-spacing: -0.03em;
 	color: #f2f2f2;
+
+	// Once the blocks are stacked the 345px cap is the only thing keeping the
+	// copy off the container edge, so it stays; only the type steps down.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 16px;
+		line-height: 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 14px;
+		line-height: 21px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 15px;
+		line-height: 22px;
+	}
 }
 
 .metadataLine {
@@ -568,6 +1097,27 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 56px;
+
+	@media (max-width: $breakpoint-md) {
+		gap: 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		gap: 20px;
+	}
+
+	// Two stacked cards, each carrying an eyebrow, a display headline, a
+	// paragraph and a button row, is the heaviest section on the site. It
+	// cannot be made to fit a 320×568 screen — see the note on
+	// `.engagementCards` — so this last tier is about how much of card 02
+	// survives, not about clearing the overflow.
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 14px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 16px;
+	}
 }
 
 .engagementHeader {
@@ -575,6 +1125,18 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 20px;
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 12px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 8px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 8px;
+	}
 }
 
 .engagementEyebrow {
@@ -596,6 +1158,15 @@
 	letter-spacing: -0.03em;
 	text-align: center;
 	color: #f2f2f2;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		max-width: 220px;
+		font-size: 20px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 20px;
+	}
 }
 
 .engagementCards {
@@ -604,6 +1175,30 @@
 	flex-direction: row;
 	align-items: stretch;
 	gap: 24px;
+
+	@media (max-width: $breakpoint-md) {
+		gap: 16px;
+	}
+
+	// Two cards carrying a 48px headline, a paragraph and a button row need
+	// ~236px each to stay legible; below this the pair can't be a pair.
+	// Landscape phones deliberately keep the row — they are short, not narrow,
+	// and stacking would be exactly the wrong trade there.
+	//
+	// Worth stating plainly: stacking removes the horizontal loss (card 02 was
+	// laid out past the right edge and clipped away), but two cards of this
+	// weight need ~600px of height at legible sizes and a 320×568 screen has
+	// ~464px. The ladders below take that as far as it goes; the rest would
+	// need the section to scroll, which the page's wheel handler currently
+	// forbids.
+	@media (max-width: $breakpoint-phone-lg) {
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 10px;
+	}
 }
 
 .engagementCard {
@@ -620,6 +1215,40 @@
 	background: #0e0e0e;
 	border: 1px solid #28282c;
 	border-radius: 35px;
+
+	@media (max-width: $breakpoint-md) {
+		padding: 24px 20px;
+		gap: 16px;
+	}
+
+	// `min-height: 320px` is a floor for a card that would otherwise look
+	// stunted next to its neighbour. Stacked, it stops being a floor and
+	// becomes 640px of forced height in a box that has ~460px to give; in
+	// landscape it exceeds the whole section on its own. Release it in both
+	// cases and let the content set the height.
+	//
+	// `flex` has to be reset alongside it in the stacked case: `1 1 0` puts a
+	// zero flex-basis on whichever axis is the main one, and once that axis is
+	// vertical the only thing holding the card open is the automatic minimum
+	// size — which `min-height: 0` then removes, collapsing the card to
+	// nothing. `0 0 auto` sizes it from its content instead.
+	@media (max-width: $breakpoint-phone-lg) {
+		flex: 0 0 auto;
+		min-height: 0;
+		padding: 20px;
+		gap: 14px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		padding: 14px;
+		gap: 10px;
+	}
+
+	@media (max-height: 480px) {
+		min-height: 0;
+		padding: 16px;
+		gap: 12px;
+	}
 }
 
 .engagementCardHighlighted {
@@ -712,6 +1341,22 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 30px;
+
+	@media (max-width: $breakpoint-md) {
+		gap: 18px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 14px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 10px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 12px;
+	}
 }
 
 .engagementCardTitle {
@@ -727,6 +1372,25 @@
 	&.italic {
 		font-style: italic;
 	}
+
+	// "HUMO Partners Program" at 48px needs ~430px to stay on one line; below
+	// that it wraps to three, and three 55px lines is more than the stacked
+	// card can spare. Step the type instead of letting it wrap.
+	@media (max-width: $breakpoint-md) {
+		font-size: 36px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 32px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 24px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 28px;
+	}
 }
 
 .engagementCardDescription {
@@ -740,6 +1404,28 @@
 	line-height: 24px;
 	letter-spacing: -0.03em;
 	color: #ffffff;
+
+	// The 70% cap exists to hold the copy in a compact column *beside* the
+	// card's empty right-hand side. On a card that is now the full width of a
+	// phone, the same cap only forces extra lines into the tightest height
+	// budget on the page — so release it and shorten the paragraph instead.
+	@media (max-width: $breakpoint-phone-lg) {
+		max-width: 100%;
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	// The HPP card's copy is 133 characters — at 14px in a 240px column that is
+	// eight lines, and the line-height is costing more than the type size.
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 13px;
+		line-height: 18px;
+	}
 }
 
 .engagementCardCtas {
@@ -747,6 +1433,19 @@
 	flex-direction: row;
 	align-items: center;
 	gap: 20px;
+
+	// "Apply for HPP" + "See how it works" side by side is wider than a 320px
+	// card's content box. Wrapping is the only way this row fits without
+	// touching the buttons themselves, which are a separate pass.
+	@media (max-width: $breakpoint-phone-md) {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	@media (max-height: 480px) {
+		flex-wrap: wrap;
+		gap: 12px;
+	}
 }
 
 .engagementCardPrimary {
@@ -794,6 +1493,14 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 20px;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 12px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 10px;
+	}
 }
 
 .whyEyebrow {
@@ -811,6 +1518,22 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 56px;
+
+	@media (max-width: $breakpoint-md) {
+		gap: 28px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 16px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 20px;
+	}
 }
 
 .whyHeading {
@@ -823,6 +1546,18 @@
 	letter-spacing: -0.03em;
 	text-align: center;
 	color: #f2f2f2;
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 28px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 24px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 24px;
+	}
 }
 
 .whyCards {
@@ -831,6 +1566,32 @@
 	flex-direction: row;
 	align-items: stretch;
 	gap: 38px;
+
+	// Three cards plus two 38px gaps need ~478px before the copy starts
+	// breaking one word per line. The row never collapsed, so at 320px card 03
+	// was laid out entirely past the right edge and clipped away without a
+	// scrollbar. Tighten the gaps first …
+	@media (max-width: $breakpoint-md) {
+		gap: 20px;
+	}
+
+	// … then stack, at the width where a third of the container stops being a
+	// column and starts being a gutter. Landscape phones keep the row on
+	// purpose: they have width to spare and no height at all.
+	@media (max-width: $breakpoint-phone-lg) {
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 10px;
+	}
+
+	// Guarded to the row layout only — a narrow-and-short phone has already
+	// stacked and taken the tighter 12px above.
+	@media (max-height: 480px) and (min-width: $breakpoint-phone-lg + 1px) {
+		gap: 16px;
+	}
 }
 
 .whyCard {
@@ -845,6 +1606,32 @@
 	background: #0e0e0e;
 	border: 2px solid #28282c;
 	border-radius: 20px;
+
+	// `min-height` keeps three side-by-side cards the same size when one has
+	// less copy. Stacked, or in landscape, it is no longer levelling anything
+	// — it is just 186px × 3 of guaranteed height in a section that has less
+	// than that in total.
+	//
+	// The `flex` reset goes with it in the stacked case, for the reason spelled
+	// out on `.engagementCard`: `1 1 0` on a vertical main axis is a zero
+	// height, and with the automatic minimum removed the card would collapse.
+	@media (max-width: $breakpoint-phone-lg) {
+		flex: 0 0 auto;
+		min-height: 0;
+		padding: 14px;
+		gap: 10px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		padding: 12px;
+		gap: 8px;
+	}
+
+	@media (max-height: 480px) {
+		min-height: 0;
+		padding: 14px;
+		gap: 10px;
+	}
 }
 
 .whyCardHeader {
@@ -853,6 +1640,18 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 10px;
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 6px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		gap: 4px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 6px;
+	}
 }
 
 .whyCardNumber {
@@ -862,6 +1661,14 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #acacac;
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 13px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 13px;
+	}
 }
 
 .whyCardTitle {
@@ -872,6 +1679,18 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #f2f2f2;
+
+	@media (max-width: $breakpoint-md) {
+		font-size: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 18px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 18px;
+	}
 }
 
 .whyCardDesc {
@@ -882,6 +1701,24 @@
 	line-height: 24px;
 	letter-spacing: -0.03em;
 	color: #acacac;
+
+	// Three columns of a 640px viewport is ~170px per card; 16px copy in that
+	// measure is four words a line. The step down buys back roughly a third of
+	// the card's height.
+	@media (max-width: $breakpoint-md) {
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 13px;
+		line-height: 18px;
+	}
 }
 
 // -------- Fit Check (Launch only) ------------------------------------------
@@ -900,6 +1737,14 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 20px;
+
+	@media (max-width: $breakpoint-phone-md) {
+		gap: 12px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 6px;
+	}
 }
 
 .fitEyebrow {
@@ -917,6 +1762,18 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 80px;
+
+	@media (max-width: $breakpoint-md) {
+		gap: 40px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		gap: 24px;
+	}
+
+	@media (max-height: 480px) {
+		gap: 14px;
+	}
 }
 
 .fitHeading {
@@ -929,6 +1786,23 @@
 	letter-spacing: -0.03em;
 	text-align: center;
 	color: #f2f2f2;
+
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 28px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		max-width: 280px;
+		font-size: 24px;
+	}
+
+	// A two-line heading is 53px at 24px type, and this section has ~242px in
+	// total on the shortest landscape phone — the columns need every one of
+	// them more than the heading does.
+	@media (max-height: 480px) {
+		max-width: 280px;
+		font-size: 20px;
+	}
 }
 
 .fitColumns {
@@ -938,6 +1812,38 @@
 	justify-content: space-between;
 	align-items: flex-start;
 	gap: 198px;
+
+	// The two columns *are* the content here — "For you" against "Not for
+	// you" only means anything read side by side — so this row is laddered
+	// down rather than stacked: stacking would double the tallest section on
+	// the Launch page and put the comparison out of one eyeful.
+	//
+	// What has to go is the 198px gutter. It is 198px of nothing between two
+	// columns that are already shrinking, and below ~438px of container it was
+	// squeezing them under their min-content width — which is where the
+	// measured 187px of overflow came from.
+	@media (max-width: $breakpoint-md) {
+		gap: 80px;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		gap: 40px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		gap: 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		gap: 12px;
+	}
+
+	// Landscape phones have width to spare, so they keep a real gutter — but
+	// only above the widths the ladder has already tightened, or a 568×320
+	// phone would pick up this 80px purely on source order.
+	@media (max-height: 480px) and (min-width: $breakpoint-phone-lg + 1px) {
+		gap: 80px;
+	}
 }
 
 .fitColumn {
@@ -949,6 +1855,33 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 16px;
+
+	// Content-sized columns are right on a wide screen, where the two blocks
+	// sit at their natural width inside a generous gutter. Once the gutter is
+	// gone they should simply halve the container instead — `1 1 0` makes the
+	// split even and `min-width: 0` lets each half go below its min-content
+	// width by wrapping rather than by overflowing.
+	@media (max-width: $breakpoint-md) {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		padding: 12px;
+		gap: 10px;
+	}
+
+	// The 20px inset is decorative — there is no card behind it, only a
+	// border-radius that never paints. At 320px it is 40px of the 240px the
+	// two columns have to share.
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 0;
+	}
+
+	@media (max-height: 480px) {
+		padding: 0;
+		gap: 8px;
+	}
 }
 
 .fitColumnLabel {
@@ -958,6 +1891,14 @@
 	line-height: 19px;
 	text-transform: uppercase;
 	color: #f2f2f2;
+
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 14px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 13px;
+	}
 }
 
 .fitColumnItem {
@@ -971,6 +1912,30 @@
 	line-height: 24px;
 	letter-spacing: -0.03em;
 	color: #dadad8;
+
+	// Eight of these across the two columns, so the line-height ladder is
+	// where most of the section's reclaimed height comes from. 12px is the
+	// floor — the columns are half a phone wide and the copy still has to be
+	// readable at arm's length.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 14px;
+		line-height: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 13px;
+		line-height: 18px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 12px;
+		line-height: 17px;
+	}
+
+	@media (max-height: 480px) {
+		font-size: 13px;
+		line-height: 18px;
+	}
 }
 
 .fitColumnBullet {

@@ -5,6 +5,17 @@
 	display: flex;
 	justify-content: center;
 	padding: 0 40px;
+
+	// 40px each side eats a quarter of a 320px viewport. Step the gutter down
+	// to the same 40 → 24 → 16 ladder the hero on this page already uses, so
+	// every section on /about shares one edge.
+	@media (max-width: $breakpoint-md) {
+		padding: 0 24px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		padding: 0 16px;
+	}
 }
 
 .inner {
@@ -15,6 +26,20 @@
 	justify-content: center;
 	align-items: flex-start;
 	gap: 126px;
+
+	// Mission and Vision are two peer blocks separated by a fixed 126px
+	// gutter, so the gutter keeps its full width while the columns absorb the
+	// whole shortfall: ~233px each at 640px, ~120px at 414px. Stack them at
+	// tablet width so each block gets a full measure. `stretch` is required
+	// because the row's flex-start cross-alignment would otherwise size the
+	// stacked blocks to their content rather than the container.
+	@media (max-width: $breakpoint-md) {
+		flex-direction: column;
+		align-items: stretch;
+		// Wider than a heading/body pair would need — these are two
+		// independent blocks and must not read as one continuous run.
+		gap: 48px;
+	}
 }
 
 .column {
@@ -49,6 +74,22 @@
 	line-height: 120%;
 	letter-spacing: -0.03em;
 	color: #f2f2f2;
+
+	// Mission and Vision are full sentences, not short titles, so at 24px they
+	// run four or five lines on a phone and read as body copy set too large.
+	// Stepping down keeps the hierarchy against .body (16px) while giving the
+	// two stacked columns room to breathe.
+	@media (max-width: $breakpoint-phone-md) {
+		font-size: 21px;
+	}
+
+	@media (max-width: $breakpoint-phone-sm) {
+		font-size: 20px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 19px;
+	}
 }
 
 .body {
