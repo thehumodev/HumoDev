@@ -416,3 +416,64 @@
 		line-height: 10px;
 	}
 }
+
+// ── Phone: one founder per screen ────────────────────────────────────────────
+// At ≤ $breakpoint-phone-lg the homepage passes `singleIndex`, and the section
+// shows a single founder that steps on scroll/swipe. With the whole screen to
+// itself the card no longer has to shrink to fit three in a column, so it is
+// sized from the Figma mobile frame (170×211 on a 393 viewport) upward and
+// capped by height so header + card + meta + dots always fit one screen.
+// `.single` raises specificity above the width/height ladders above.
+.single {
+	gap: 24px;
+	padding-top: 0;
+
+	.cardsRow {
+		gap: 0;
+	}
+
+	.card {
+		width: auto;
+		gap: 14px;
+	}
+
+	.cardImage {
+		// 380px ≈ navbar reserve + header + meta + dots + bottom padding.
+		width: min(240px, 64vw, calc((100dvh - 380px) * 0.8));
+		min-width: 150px;
+		height: auto;
+		aspect-ratio: 305 / 381;
+		border-radius: 16px;
+	}
+
+	.cardName {
+		font-size: 18px;
+	}
+
+	.cardRole {
+		font-size: 12px;
+		line-height: 14px;
+	}
+}
+
+.stepDots {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+}
+
+.stepDot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: $neutral-600;
+	transition:
+		background-color 0.2s ease,
+		width 0.2s ease;
+}
+
+.stepDotActive {
+	width: 18px;
+	border-radius: 3px;
+	background: $neutral-100;
+}

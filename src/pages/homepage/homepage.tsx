@@ -19,9 +19,11 @@ import {
 	ProjectSection,
 	SCALE_GRADIENT,
 	ScaleSection,
+	TEAM_MEMBER_COUNT,
 	TeamHeroSection,
 } from './sections';
 import { getNavbarTintFromGradient } from '@/utils';
+import { PHONE_QUERY, useMediaQuery } from '@/hooks';
 
 const SECTIONS = [
 	HeroSection,
@@ -60,6 +62,13 @@ const SECTION_INDEX = {
 	contact: 10,
 } as const;
 export type HomeSectionKey = keyof typeof SECTION_INDEX;
+
+// Phone layout shows the founders one per screen inside the team section:
+// scroll/swipe steps through them before the deck moves on (see `step`).
+const TEAM_INDEX = SECTION_INDEX.team;
+// Founder swap = card exit 0.18s + enter 0.3s (+0.08s text delay) in
+// MeetTheTeamSection; hold input until it settles.
+const TEAM_STEP_LOCK_MS = 600;
 
 const sectionIndexFor = (key: string | undefined): number | undefined =>
 	key === undefined ? undefined : (SECTION_INDEX as Record<string, number | undefined>)[key];
@@ -135,6 +144,16 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 	const [pendingActive, setPendingActive] = useState(active);
 	const [blueUnderlay, setBlueUnderlay] = useState(false);
 
+	// Which founder the phone layout is showing (0..TEAM_MEMBER_COUNT-1).
+	// Ignored above the phone breakpoint, where all three sit side by side.
+	const isPhone = useMediaQuery(PHONE_QUERY);
+	const isPhoneRef = useRef(isPhone);
+	const [teamStep, setTeamStep] = useState(0);
+	const teamStepRef = useRef(0);
+	useEffect(() => {
+		isPhoneRef.current = isPhone;
+	}, [isPhone]);
+
 	useEffect(() => {
 		activeRef.current = active;
 	}, [active]);
@@ -155,12 +174,19 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 	// Body scrolls normally now — page is tall enough for the footer to live below
 	// the sticky section viewport.
 
-	const goTo = useCallback((next: number) => {
+	// `enterAtEnd`: arriving by stepping backwards — the team section opens on
+	// its last founder so scrolling up retraces the same path.
+	const goTo = useCallback((next: number, enterAtEnd = false) => {
 		if (next < 0 || next >= SECTIONS.length) return;
 		if (next === activeRef.current) return;
 		if (phaseRef.current !== 'idle') return;
 
 		const curr = activeRef.current;
+		if (next === TEAM_INDEX) {
+			const startStep = enterAtEnd ? TEAM_MEMBER_COUNT - 1 : 0;
+			teamStepRef.current = startStep;
+			setTeamStep(startStep);
+		}
 		const isBlueTransition = (curr === 3 && next === 4) || (curr === 4 && next === 3);
 
 		accumulatorRef.current = 0;
@@ -200,6 +226,30 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			);
 		}
 	}, []);
+
+	// One unit of user navigation (wheel notch threshold, swipe, arrow key).
+	// On a phone inside the team section it first steps between founders;
+	// otherwise — or past the first/last founder — it moves the deck.
+	const step = useCallback(
+		(dir: 1 | -1) => {
+			if (phaseRef.current !== 'idle') return;
+			const curr = activeRef.current;
+			if (curr === TEAM_INDEX && isPhoneRef.current) {
+				const nextStep = teamStepRef.current + dir;
+				if (nextStep >= 0 && nextStep < TEAM_MEMBER_COUNT) {
+					accumulatorRef.current = 0;
+					setPartial(0);
+					teamStepRef.current = nextStep;
+					setTeamStep(nextStep);
+					setPhase('in');
+					window.setTimeout(() => setPhase('idle'), TEAM_STEP_LOCK_MS);
+					return;
+				}
+			}
+			goTo(curr + dir, dir < 0);
+		},
+		[goTo],
+	);
 
 	// Section-jump requests arriving via the URL hash. On first mount `active`
 	// already starts at the target (see initialIndexRef), so the jump no-ops;
@@ -270,8 +320,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			setPartial(progress);
 
 			if (Math.abs(accumulatorRef.current) >= WHEEL_THRESHOLD) {
-				const dir = accumulatorRef.current > 0 ? 1 : -1;
-				goTo(curr + dir);
+				step(accumulatorRef.current > 0 ? 1 : -1);
 			} else {
 				if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
 				resetTimeoutRef.current = window.setTimeout(() => {
@@ -282,7 +331,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 		};
 		window.addEventListener('wheel', handle, { passive: false });
 		return () => window.removeEventListener('wheel', handle);
-	}, [goTo]);
+	}, [step]);
 
 	// Keyboard
 	useEffect(() => {
@@ -306,16 +355,16 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			if (isDown) {
 				if (atLast || window.scrollY > 0) return;
 				e.preventDefault();
-				goTo(curr + 1);
+				step(1);
 			} else {
 				if (window.scrollY > 0) return;
 				e.preventDefault();
-				goTo(curr - 1);
+				step(-1);
 			}
 		};
 		window.addEventListener('keydown', handle);
 		return () => window.removeEventListener('keydown', handle);
-	}, [goTo]);
+	}, [step]);
 
 	// Touch
 	useEffect(() => {
@@ -358,11 +407,9 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 				touchStartRef.current = null;
 				return;
 			}
-			const curr = activeRef.current;
 			const delta = accumulatorRef.current;
 			if (Math.abs(delta) >= TOUCH_THRESHOLD) {
-				const dir = delta > 0 ? 1 : -1;
-				goTo(curr + dir);
+				step(delta > 0 ? 1 : -1);
 			} else {
 				accumulatorRef.current = 0;
 				setPartial(0);
@@ -377,7 +424,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			window.removeEventListener('touchmove', onMove);
 			window.removeEventListener('touchend', onEnd);
 		};
-	}, [goTo]);
+	}, [step]);
 
 	const SERVICE_CLUSTER_START = 4;
 	const SERVICE_CLUSTER_END = 6;
@@ -438,7 +485,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 				else if (i === 5) content = <ScaleSection isActive={isActive} isGradientExpanded={isGradientExpanded} hasBeenSeen={hasBeenSeen} />;
 				else if (i === 6) content = <EvolveSection isActive={isActive} isGradientExpanded={isGradientExpanded} hasBeenSeen={hasBeenSeen} />;
 				else if (i === 7) content = <ApproachSection isActive={isActive} hasBeenSeen={hasBeenSeen} />;
-				else if (i === 8) content = <MeetTheTeamSection isActive={isActive} hasBeenSeen={hasBeenSeen} />;
+				else if (i === 8) content = <MeetTheTeamSection isActive={isActive} hasBeenSeen={hasBeenSeen} singleIndex={isPhone ? teamStep : undefined} />;
 				else if (i === 9) content = <TeamHeroSection isActive={isActive} hasBeenSeen={hasBeenSeen} />;
 				else if (i === 10) content = <ContactSection isActive={isActive} hasBeenSeen={hasBeenSeen} />;
 				else content = <Section hasBeenSeen={hasBeenSeen} />;
