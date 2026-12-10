@@ -1,0 +1,527 @@
+{
+	"site": {
+		"alternateName": "HUMO Dev",
+		"email": "hello@humodev.com",
+		"logo": "/assets/images/HumoLogo.png",
+		"tagline": "Build forward, together.",
+		"description": "HUMO is a brand and technology agency that designs and builds websites, web apps, mobile apps and MVPs for startup founders worldwide, bringing together design excellence, technical precision, and strategic clarity.",
+		"areaServed": "Worldwide",
+		"knowsAbout": [
+			"MVP development",
+			"Website development",
+			"Web app development",
+			"Mobile app development",
+			"Product design",
+			"Design systems",
+			"Branding and brand strategy",
+			"AI integration",
+			"Business process automation"
+		],
+		"sameAs": [
+			"https://www.linkedin.com/company/humo-dev/",
+			"https://www.instagram.com/humo.dev/",
+			"https://x.com/humodev_",
+			"https://github.com/thehumodev"
+		],
+		"founders": [
+			{
+				"name": "Umar Quasim",
+				"jobTitle": "Co-Founder and CEO",
+				"sameAs": "https://www.linkedin.com/in/theumarquasim/",
+				"description": "Leads with a designer's instinct and a founder's conviction. Making sure every decision at HUMO is made with both craft and clarity."
+			},
+			{
+				"name": "Omar Khan",
+				"jobTitle": "Co-Founder and COO",
+				"sameAs": "https://www.linkedin.com/in/theomarkhan/",
+				"description": "Turns plans into delivery. He owns the systems and the trust that comes from shipping what was promised, every time."
+			},
+			{
+				"name": "Mayank Kumar",
+				"jobTitle": "Co-Founder and CTO",
+				"sameAs": "https://www.linkedin.com/in/themayankumar/",
+				"description": "Builds the foundation everything else stands on. Technology that serves the experience, never competes with it."
+			}
+		]
+	},
+	"pages": {
+		"/": {
+			"schemaType": "WebPage",
+			"h1": "Build forward, together.",
+			"sections": [
+				{
+					"p": ["We work together with businesses (of all sizes), to help them thrive with tailored digital solutions."]
+				},
+				{
+					"h2": "About HUMO: Harmony in Unified Modern Operations",
+					"p": [
+						"HUMO is a brand and technology agency that brings together design excellence, technical precision, and strategic clarity."
+					],
+					"link": {
+						"href": "/about",
+						"label": "About HUMO"
+					}
+				},
+				{
+					"h2": "Projects: Ayaan's Motion Academy",
+					"p": [
+						"The website we created for the academy features vibrant visuals and an engaging design that reflects the academy's dynamic approach to education."
+					]
+				},
+				{
+					"h2": "Services",
+					"list": [
+						"Launch: Validate fast, ship with confidence, and build a foundation that scales with you.",
+						"Scale: Build platforms that handle demand, brands that resonate, and systems built for growth.",
+						"Evolve: Advanced capabilities, proactive support, and infrastructure that adapts as you grow."
+					],
+					"links": [
+						{
+							"href": "/services/launch",
+							"label": "Launch: MVP as a Service"
+						},
+						{
+							"href": "/services/scale",
+							"label": "Scale: product development and branding"
+						},
+						{
+							"href": "/services/evolve",
+							"label": "Evolve: AI integration and automation"
+						}
+					]
+				},
+				{
+					"h2": "Approach",
+					"p": ["Wherever you are in the journey, we move forward together."]
+				},
+				{
+					"h2": "The Founding team",
+					"list": ["Umar Quasim, Co-Founder and CEO", "Omar Khan, Co-Founder and COO", "Mayank Kumar, Co-Founder and CTO"],
+					"p": ["We care about what we build. Most importantly the why."],
+					"link": {
+						"href": "/team",
+						"label": "Meet the team"
+					}
+				},
+				{
+					"h2": "Ready to turn your vision into reality?",
+					"p": ["We'd love to hear about your project and explore how we can help you scale with purpose."],
+					"link": {
+						"href": "/contact",
+						"label": "Let's Talk"
+					}
+				}
+			]
+		},
+		"/about": {
+			"schemaType": "AboutPage",
+			"h1": "Built with Purpose",
+			"sections": [
+				{
+					"p": ["From idea to impact, we craft digital experiences where design, technology, and strategy work as one."]
+				},
+				{
+					"h2": "Philosophy: Harmony in Unified Modern Operations",
+					"p": [
+						"Harmony in Unified Modern Operations is how we work. Design, technology, and strategy move together, not in separate tracks. We build solutions where every part fits naturally because we plan it that way from the start."
+					]
+				},
+				{
+					"h2": "Mission",
+					"p": [
+						"Our mission is to deliver quality digital solutions, tailored to align perfectly with your vision.",
+						"We work with founders who need premium digital experiences without the premium price tag. Every project starts with understanding your goals, then we craft solutions that scale with your business."
+					]
+				},
+				{
+					"h2": "Vision",
+					"p": [
+						"To be the trusted partner in shaping digital success for businesses of all sizes.",
+						"We are building HUMO to be the go-to partner for founders who value craft, clarity, and momentum. As we grow, we stay focused on delivering quality work that helps businesses scale."
+					]
+				},
+				{
+					"h2": "Values",
+					"list": [
+						"Innovation: Pushing boundaries with purpose. We use modern tools and techniques to build solutions that work today and adapt tomorrow.",
+						"Harmony: Design, tech, and strategy in sync. Every project reflects clear collaboration between disciplines so nothing feels disconnected.",
+						"Collaboration: Built with clients, not just for them. We treat your vision as ours and work together through every decision.",
+						"Integrity: We speak clearly and deliver honestly. No inflated promises or surprises. Just clear communication and work that speaks for itself.",
+						"Unity: One team, one mission. Our designers, developers, and strategists align on your goals and move forward together.",
+						"Excellence: Quality in every line, every pixel. We hold ourselves to high standards because details matter in digital experiences."
+					]
+				},
+				{
+					"h2": "The gap between affordable and great was too wide to ignore.",
+					"p": [
+						"The market forces an impossible choice on founders. Affordable services deliver digital products that look outdated and break under basic use. Agencies that build quality products charge rates that empty your runway before you can prove your business.",
+						"You shouldn't have to drain your runway for work that actually functions and looks professional. HUMO exists because founders deserve a partner who delivers both without compromise."
+					],
+					"link": {
+						"href": "/services",
+						"label": "See how we build"
+					}
+				}
+			]
+		},
+		"/services": {
+			"schemaType": "CollectionPage",
+			"h1": "From ideas to impact, together.",
+			"sections": [
+				{
+					"h2": "Approach",
+					"p": ["Wherever you are in the journey, we move forward together."]
+				},
+				{
+					"h2": "Launch",
+					"p": ["Validate fast, ship with confidence, and build a foundation that scales with you."],
+					"link": {
+						"href": "/services/launch",
+						"label": "Explore Launch"
+					}
+				},
+				{
+					"h2": "Scale",
+					"p": ["Build platforms that handle demand, brands that resonate, and systems built for growth."],
+					"link": {
+						"href": "/services/scale",
+						"label": "Explore Scale"
+					}
+				},
+				{
+					"h2": "Evolve",
+					"p": ["Advanced capabilities, proactive support, and infrastructure that adapts as you grow."],
+					"link": {
+						"href": "/services/evolve",
+						"label": "Explore Evolve"
+					}
+				},
+				{
+					"h2": "Ready to turn your vision into reality?",
+					"p": ["We'd love to hear about your project and explore how we can help you scale with purpose."],
+					"link": {
+						"href": "/contact",
+						"label": "Let's Talk"
+					}
+				}
+			]
+		},
+		"/services/launch": {
+			"schemaType": "Service",
+			"service": {
+				"name": "MVP as a Service (MaaS)",
+				"serviceType": "MVP development",
+				"capabilities": [
+					{
+						"name": "Product Strategy",
+						"description": "Shape the vision, scope the build, and move with clarity from day one."
+					},
+					{
+						"name": "Product Design",
+						"description": "Every screen is intentional. Every flow is felt before it's seen."
+					},
+					{
+						"name": "Development",
+						"description": "Crafted to ship fast and architected to grow without a rebuild."
+					},
+					{
+						"name": "QA & Testing",
+						"description": "We don't ship until it's right and we define what \"right\" means together."
+					}
+				]
+			},
+			"h1": "Launch",
+			"sections": [
+				{
+					"p": ["Built for founders who move fast."]
+				},
+				{
+					"h2": "MVP as a Service (MaaS)",
+					"p": ["Validate fast, ship with confidence and build a foundation that scales with you."]
+				},
+				{
+					"h2": "Capabilities",
+					"list": [
+						"Product Strategy: Shape the vision, scope the build, and move with clarity from day one.",
+						"Product Design: Every screen is intentional. Every flow is felt before it's seen.",
+						"Development: Crafted to ship fast and architected to grow without a rebuild.",
+						"QA & Testing: We don't ship until it's right and we define what \"right\" means together."
+					]
+				},
+				{
+					"h2": "Built for",
+					"p": [
+						"Early-stage founders, pre-seed to Seed teams, and established companies launching new products.",
+						"Timeline: Ship in weeks, not in months."
+					]
+				},
+				{
+					"h2": "Two ways to engage with HUMO",
+					"list": [
+						"Direct Build (Project Based): Bring a brief. HUMO scopes, designs, and builds your MVP end to end. Fixed price, full ownership.",
+						"HPP (HUMO Partners Program): HUMO backs your idea with time, craft, and a full team. You compensate us only when it starts working, through equity or revenue share."
+					],
+					"link": {
+						"href": "/contact",
+						"label": "Start a Project"
+					}
+				},
+				{
+					"h2": "Why HUMO: Built different. On purpose.",
+					"list": [
+						"Weeks, Not Months: Knowing exactly what to build is what makes us fast. Not cutting scope. Not cutting corners.",
+						"Integrated Team: No handoffs between strategy, design, and dev, one focused team, one vision.",
+						"Built to Evolve: MVPs designed to grow into platforms, not prototypes you'll need to rebuild."
+					]
+				},
+				{
+					"h2": "Right fit: Not for everyone. Maybe for you.",
+					"p": [
+						"For you: pre-revenue or early stage; you need a partner, not a contractor; equity feels like the right trade; you decide fast and commit.",
+						"Not for you: you need a quick turnaround site; you won't share upside under any terms; you haven't defined what you're building; you prefer traditional billing."
+					]
+				}
+			]
+		},
+		"/services/scale": {
+			"schemaType": "Service",
+			"service": {
+				"name": "Product Development and Branding",
+				"serviceType": "Web and mobile app development",
+				"capabilities": [
+					{
+						"name": "Web Development",
+						"description": "Websites and web apps built for the real world fast, scalable, and designed to convert before a word is read."
+					},
+					{
+						"name": "Mobile Apps",
+						"description": "iOS, Android, and cross-platform built to feel native and hold up at every screen size, every load."
+					},
+					{
+						"name": "Product Design",
+						"description": "Every interaction is considered. Every screen earns its place."
+					},
+					{
+						"name": "Design Systems",
+						"description": "A shared language between design and code so your product scales without losing consistency."
+					},
+					{
+						"name": "QA & Testing",
+						"description": "We test like users, not like machines. Nothing ships until it holds."
+					},
+					{
+						"name": "Brand Strategy",
+						"description": "Know exactly who you are, who you're for, and what you stand for, before a single pixel is designed."
+					},
+					{
+						"name": "Visual Identity",
+						"description": "Walk into any room, digital or physical, and be recognised before anyone reads your name."
+					},
+					{
+						"name": "Brand Guidelines",
+						"description": "Your brand stays consistent at every touchpoint, no matter who's building it or where it shows up."
+					},
+					{
+						"name": "Brand Collateral",
+						"description": "Show up polished in every context, from a first pitch to a social post to a follow-up email."
+					}
+				]
+			},
+			"h1": "Scale",
+			"sections": [
+				{
+					"p": ["For businesses ready to build what lasts."]
+				},
+				{
+					"h2": "Product Development",
+					"p": [
+						"From complex web platforms to cross-platform mobile apps, built with craft, shipped with precision, and engineered to hold up as you grow."
+					],
+					"list": [
+						"Web Development: Websites and web apps built for the real world fast, scalable, and designed to convert before a word is read.",
+						"Mobile Apps: iOS, Android, and cross-platform built to feel native and hold up at every screen size, every load.",
+						"Product Design: Every interaction is considered. Every screen earns its place.",
+						"Design Systems: A shared language between design and code so your product scales without losing consistency.",
+						"QA & Testing: We test like users, not like machines. Nothing ships until it holds."
+					]
+				},
+				{
+					"h2": "Product Development: built for",
+					"p": [
+						"Seed-stage startups, funded teams, and established businesses launching or rebuilding a core digital product.",
+						"Timeline: 8–20 weeks, depending on scope and complexity."
+					]
+				},
+				{
+					"h2": "Branding & Strategy",
+					"p": [
+						"HUMO builds brands that mean something from the strategy that shapes your positioning to the identity that makes you instantly recognisable."
+					],
+					"list": [
+						"Brand Strategy: Know exactly who you are, who you're for, and what you stand for, before a single pixel is designed.",
+						"Visual Identity: Walk into any room, digital or physical, and be recognised before anyone reads your name.",
+						"Brand Guidelines: Your brand stays consistent at every touchpoint, no matter who's building it or where it shows up.",
+						"Brand Collateral: Show up polished in every context, from a first pitch to a social post to a follow-up email."
+					]
+				},
+				{
+					"h2": "Branding: built for",
+					"p": [
+						"Startups going to market for the first time, funded companies rebranding post-PMF, and established businesses that have outgrown their current identity.",
+						"Timeline: 6–8 weeks for a full identity system."
+					],
+					"link": {
+						"href": "/contact",
+						"label": "Let's Talk"
+					}
+				}
+			]
+		},
+		"/services/evolve": {
+			"schemaType": "Service",
+			"service": {
+				"name": "Advanced Technology: AI integration and automation (coming soon)",
+				"serviceType": "AI integration",
+				"capabilities": [
+					{
+						"name": "AI Integration",
+						"description": "Embedding AI into existing products and workflows, from intelligent search to recommendation engines to generative features."
+					},
+					{
+						"name": "Business Process Automation",
+						"description": "Mapping and automating the operational tasks that eat time without adding value."
+					},
+					{
+						"name": "Data Pipeline & Analytics",
+						"description": "Turning raw data into structured insight, so decisions are made on evidence, not instinct."
+					},
+					{
+						"name": "API Integrations & Connectors",
+						"description": "Connecting your product to the tools your team already uses, without rebuilding the stack."
+					}
+				]
+			},
+			"h1": "Evolve",
+			"sections": [
+				{
+					"p": ["Systems that work harder, so your team doesn't have to."]
+				},
+				{
+					"h2": "Advanced Technology",
+					"p": [
+						"Your product works. Now make it think. HUMO integrates AI and automation into existing systems so your team does less of the repetitive and more of the irreplaceable."
+					]
+				},
+				{
+					"h2": "Capabilities (coming soon)",
+					"list": [
+						"AI Integration: Embedding AI into existing products and workflows, from intelligent search to recommendation engines to generative features.",
+						"Business Process Automation: Mapping and automating the operational tasks that eat time without adding value.",
+						"Data Pipeline & Analytics: Turning raw data into structured insight, so decisions are made on evidence, not instinct.",
+						"API Integrations & Connectors: Connecting your product to the tools your team already uses, without rebuilding the stack."
+					],
+					"link": {
+						"href": "/contact",
+						"label": "Let's Talk"
+					}
+				}
+			]
+		},
+		"/team": {
+			"schemaType": "AboutPage",
+			"h1": "Three Founders, one Vision",
+			"sections": [
+				{
+					"p": ["“The gap between affordable and great was too wide to ignore.”"]
+				},
+				{
+					"h2": "Umar Quasim, Co-Founder & CEO",
+					"p": [
+						"Leads with a designer's instinct and a founder's conviction. Making sure every decision at HUMO is made with both craft and clarity."
+					]
+				},
+				{
+					"h2": "Omar Khan, Co-Founder & COO",
+					"p": [
+						"Turns plans into delivery. He owns the systems and the trust that comes from shipping what was promised, every time."
+					]
+				},
+				{
+					"h2": "Mayank Kumar, Co-Founder & CTO",
+					"p": ["Builds the foundation everything else stands on. Technology that serves the experience, never competes with it."]
+				},
+				{
+					"p": ["We care about what we build. Most importantly the why."]
+				}
+			]
+		},
+		"/contact": {
+			"schemaType": "ContactPage",
+			"h1": "Contact HUMO",
+			"sections": [
+				{
+					"p": [
+						"Ready to turn your vision into reality? We'd love to hear about your project and explore how we can help you scale with purpose.",
+						"Email: hello@humodev.com"
+					]
+				}
+			]
+		},
+		"/founderaccords": {
+			"schemaType": "WebPage",
+			"h1": "FounderAccords: Give before you take.",
+			"sections": [
+				{
+					"p": [
+						"The principle our founder community runs on, the reason it's worth being in. Founders share what they know before they ask what they need."
+					]
+				},
+				{
+					"h2": "The standard of the room is the product.",
+					"p": [
+						"We don't ask for your deck. We ask what you've built, what you've learned, and what you'd bring to the room before you take from it. That's the whole filter."
+					]
+				},
+				{
+					"h2": "How the room works.",
+					"p": [
+						"Anyone who's building can join. The tiers above that aren't applied for; we notice founders over time and invite them up."
+					],
+					"list": [
+						"Open Founders: Where everyone starts. Introduce yourself, share what you're stuck on, and see how the place works.",
+						"Core Founders: We watch the open room for founders who sharpen it. After a few weeks of that, we ask them in.",
+						"Elite Founders: The inner circle. There's no application for this one. We come to you."
+					]
+				},
+				{
+					"h2": "Start in Introductions.",
+					"p": [
+						"Join the Introductions group and tell the room who you are and what you're building. One of us will welcome you personally within 48 hours, and from there, you're in."
+					]
+				}
+			]
+		}
+	},
+	"faq": [
+		{
+			"q": "What does HUMO build?",
+			"a": "Websites, web apps, iOS, Android and cross-platform mobile apps, MVPs, design systems and brand identities. AI integration and automation (HUMO Evolve) is coming soon."
+		},
+		{
+			"q": "Who is HUMO for?",
+			"a": "Startup founders and businesses of all sizes, worldwide: early-stage founders (pre-seed to Seed), funded teams, and established companies launching or rebuilding a digital product."
+		},
+		{
+			"q": "How fast can HUMO ship an MVP?",
+			"a": "HUMO Launch ships MVPs in weeks, not months. Product development projects (HUMO Scale) take 8–20 weeks depending on scope and complexity; a full brand identity system takes 6–8 weeks."
+		},
+		{
+			"q": "How do you work with HUMO?",
+			"a": "Two ways: Direct Build, a fixed-price, project-based build with full ownership; or the HUMO Partners Program (HPP), where HUMO backs your idea with time, craft and a full team and is compensated through equity or revenue share once it starts working."
+		},
+		{
+			"q": "How do I contact HUMO?",
+			"a": "Use the contact form at https://humodev.com/contact or email hello@humodev.com."
+		}
+	]
+}

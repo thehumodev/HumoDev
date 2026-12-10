@@ -4,7 +4,6 @@
 		<meta charset="UTF-8" />
 		<link rel="icon" type="image/png" href="/assets/images/favIcon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Humo Dev</title>
 
 		<!-- Fonts are self-hosted (src/styles/_fonts.scss) — preload the faces
 		     used by the navbar and hero so first paint doesn't swap. Keep
@@ -13,29 +12,19 @@
 		<link rel="preload" href="/fonts/woff2/InstrumentSerif-400-italic.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/woff2/SplineSansMono-500.woff2" as="font" type="font/woff2" crossorigin />
 
-		<!-- Meta tags for SEO and social sharing.
-		     Crawlers don't run JS, so these are the tags every route serves —
-		     except /founderaccords, which gets its own copy of this file with
-		     swapped values (see scripts/build-og-pages.mjs). Image URLs must
-		     be absolute: link-preview bots resolve nothing. -->
-		<meta name="description" content="HUMO is a brand and technology agency that brings together design excellence, technical precision, and strategic clarity." />
-		<meta name="author" content="HUMO" />
-		<meta property="og:site_name" content="HUMO" />
-		<meta property="og:title" content="HUMO - Build forward, together." />
-		<meta property="og:description" content="We work together with businesses of all sizes, to help them thrive with tailored digital solutions." />
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://humodev.com/" />
-		<!-- 1200px-wide variant: WhatsApp silently drops thumbnails for images
-		     past ~2000px, so the full-size logo can't be used here. -->
-		<meta property="og:image" content="https://humodev.com/assets/images/ogHumo.png" />
-		<meta property="og:image:type" content="image/png" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="892" />
-		<meta property="og:image:alt" content="HUMO logo" />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content="HUMO - Build forward, together." />
-		<meta name="twitter:description" content="We work together with businesses of all sizes, to help them thrive with tailored digital solutions." />
-		<meta name="twitter:image" content="https://humodev.com/assets/images/ogHumo.png" />
+		<!-- SEO and social-sharing tags. Crawlers and link-preview bots don't run
+		     JS, so the build replaces everything between seo:start and seo:end
+		     with each route's own title, description, canonical, Open Graph,
+		     Twitter and JSON-LD tags — and writes one HTML file per route
+		     (scripts/build-seo-pages.mjs, from src/seo/pages.json). What's here
+		     is the homepage's set, used by the dev server. -->
+		<!-- seo:start -->
+		<title>HUMO — Website, App &amp; MVP Development for Startups</title>
+		<meta name="description" content="HUMO designs and builds websites, web apps, mobile apps and MVPs for startup founders worldwide. Strategy, design and development in one team." />
+		<link rel="canonical" href="https://humodev.com/" />
+		<meta property="og:image" content="https://humodev.com/og/home.jpg" />
+		<!-- seo:end -->
+		<meta name="theme-color" content="#000000" />
 
 
 		<style>
@@ -52,6 +41,18 @@
 			#root {
 				min-height: 100vh;
 				width: 100%;
+			}
+
+			/* Crawler copy written into #root by the build (seo:content). It is
+			   the page's real text for bots that don't run JS; visually hidden
+			   so it never flashes before React mounts and replaces it. */
+			.seo-prerender {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
 			}
 
 			/* Loading fallback */
@@ -72,6 +73,7 @@
 			<div class="loading-fallback">
 				<div style="text-align: center"></div>
 			</div>
+			<!-- seo:content -->
 		</div>
 		<script type="module" src="/src/main.tsx"></script>
 	</body>

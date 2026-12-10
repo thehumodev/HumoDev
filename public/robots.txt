@@ -1,0 +1,23 @@
+# humodev.com: every page may be crawled and used by search and AI answer
+# engines. Only the contact-form API is excluded.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# AI crawlers, named explicitly so the intent is unambiguous.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+Sitemap: https://humodev.com/sitemap.xml

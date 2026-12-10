@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import styles from './app.module.scss';
 import { HomePage } from './pages/homepage';
 import { InitialSection } from './pages/homepage/sections';
+import { usePageMeta } from './seo/usePageMeta';
 
 // Route-level code splitting. The homepage (default entry) stays in the
 // main bundle; every other page is its own chunk so the first load ships
@@ -62,6 +63,8 @@ function HomeFlow() {
 }
 
 function App() {
+	usePageMeta();
+
 	useEffect(() => {
 		// lib.dom types requestIdleCallback as always present, but Safari
 		// still doesn't implement it — hence typeof, not `in` narrowing.

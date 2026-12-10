@@ -15,11 +15,13 @@ export function HeroSection({ hasBeenSeen = false }: Props) {
 	return (
 		<div className={classes.mainContainer}>
 			<div className={classes.headerContainer}>
-				<div className={classes.textContainer}>
+				{/* The page's <h1>: search engines and screen readers read the
+				    headline as "Build forward, together." */}
+				<h1 className={classes.textContainer}>
 					{/* "Build forward," group — kept together on row 1 at the wrap
 					    breakpoint via this wrapper. Without it, flex-basis tricks on
 					    "together." were causing each word to wrap to its own row. */}
-					<div className={classes.titleRow}>
+					<span className={classes.titleRow}>
 						<motion.span
 							className={`${classes.mainText} ${classes.buildText}`}
 							style={{ paddingRight: '12px', transition: 'none' }}
@@ -40,7 +42,7 @@ export function HeroSection({ hasBeenSeen = false }: Props) {
 							<span style={{ paddingRight: '4px' }}>r</span>
 							ward,
 						</motion.span>
-					</div>
+					</span>
 					<motion.span
 						className={classes.secondaryText}
 						style={{ transition: 'none' }}
@@ -50,7 +52,7 @@ export function HeroSection({ hasBeenSeen = false }: Props) {
 					>
 						together.
 					</motion.span>
-				</div>
+				</h1>
 				<motion.div
 					className={classes.subTextContainer}
 					style={{ transition: 'none' }}

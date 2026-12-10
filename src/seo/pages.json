@@ -1,0 +1,87 @@
+{
+	"site": {
+		"name": "HUMO",
+		"url": "https://humodev.com",
+		"twitter": "@humodev_"
+	},
+	"pages": [
+		{
+			"path": "/",
+			"name": "Home",
+			"title": "HUMO — Website, App & MVP Development for Startups",
+			"description": "HUMO designs and builds websites, web apps, mobile apps and MVPs for startup founders worldwide. Strategy, design and development in one team.",
+			"ogImage": "/og/home.jpg",
+			"ogImageAlt": "HUMO — Build forward, together."
+		},
+		{
+			"path": "/about",
+			"name": "About",
+			"title": "About HUMO — Design, Technology & Strategy in One Team",
+			"description": "HUMO is a brand and technology agency for founders who need premium digital products without the premium price tag. Our philosophy, mission and values.",
+			"ogImage": "/og/about.jpg",
+			"ogImageAlt": "About HUMO — Built with Purpose"
+		},
+		{
+			"path": "/services",
+			"name": "Services",
+			"title": "Services — MVP, Web & App Development, Branding, AI | HUMO",
+			"description": "Three ways to build with HUMO: Launch (MVP as a Service), Scale (web and mobile app development, branding) and Evolve (AI integration and automation).",
+			"ogImage": "/og/services.jpg",
+			"ogImageAlt": "HUMO Services — From ideas to impact, together."
+		},
+		{
+			"path": "/services/launch",
+			"name": "Launch",
+			"parent": "/services",
+			"title": "MVP Development for Startups — MVP as a Service | HUMO",
+			"description": "Strategy, design, development and QA for early-stage founders. Fixed-price MVP builds or the HUMO Partners Program (equity or revenue share). Ship in weeks.",
+			"ogImage": "/og/launch.jpg",
+			"ogImageAlt": "HUMO Launch — MVP as a Service"
+		},
+		{
+			"path": "/services/scale",
+			"name": "Scale",
+			"parent": "/services",
+			"title": "Web & Mobile App Development and Branding | HUMO Scale",
+			"description": "Websites, web apps and iOS/Android apps built to scale, plus brand strategy and visual identity. Product builds in 8–20 weeks; identity systems in 6–8 weeks.",
+			"ogImage": "/og/scale.jpg",
+			"ogImageAlt": "HUMO Scale — Product Development and Branding"
+		},
+		{
+			"path": "/services/evolve",
+			"name": "Evolve",
+			"parent": "/services",
+			"title": "AI Integration & Automation for Your Product | HUMO Evolve",
+			"description": "Your product works. Now make it think. AI integration, business process automation, data pipelines and API integrations from HUMO, coming soon.",
+			"ogImage": "/og/evolve.jpg",
+			"ogImageAlt": "HUMO Evolve — AI integration and automation"
+		},
+		{
+			"path": "/team",
+			"name": "Team",
+			"title": "Team — The Founders Behind HUMO",
+			"description": "Meet Umar Quasim (CEO), Omar Khan (COO) and Mayank Kumar (CTO), the three founders building HUMO: craft, delivery and technology, one vision.",
+			"ogImage": "/og/team.jpg",
+			"ogImageAlt": "HUMO — Three Founders, one Vision"
+		},
+		{
+			"path": "/contact",
+			"name": "Contact",
+			"title": "Contact HUMO — Start Your Website, App or MVP Project",
+			"description": "Tell us what you're building: a website, web or mobile app, MVP or AI feature. Message HUMO through the form or email hello@humodev.com.",
+			"ogImage": "/og/contact.jpg",
+			"ogImageAlt": "Contact HUMO — Ready to turn your vision into reality?"
+		},
+		{
+			"path": "/founderaccords",
+			"name": "FounderAccords",
+			"title": "FounderAccords From HUMO Group",
+			"description": "Give before you take. A founder community where what you’ve built counts for more than how you talk about it. India-first, lives on WhatsApp.",
+			"ogImage": "/assets/images/FounderAccordsLogo.jpeg",
+			"ogImageType": "image/jpeg",
+			"ogImageWidth": 1263,
+			"ogImageHeight": 689,
+			"ogImageAlt": "FounderAccords logo"
+		}
+	]
+}

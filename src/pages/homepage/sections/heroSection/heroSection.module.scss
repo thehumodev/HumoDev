@@ -52,6 +52,10 @@
 	@include flex-center;
 	align-items: baseline;
 	gap: 12px;
+	// Rendered as the page's <h1>: drop the browser heading defaults so the
+	// spans' own type styles are the only ones that apply.
+	margin: 0;
+	font: inherit;
 
 	// At ≤768px stack the two rows: "Build forward," (.titleRow) on top,
 	// "together." (.secondaryText) below. Switching to flex-direction:column
