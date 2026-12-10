@@ -1,0 +1,178 @@
+{
+	"caseStudies": [
+		{
+			"slug": "ayaans-motion-academy",
+			"name": "Ayaan's Motion Academy",
+			"sector": "Education",
+			"status": "Completed",
+			"summary": "A new brand and website for a coaching institute in Ranchi that brought in 30 to 40 students through search alone, with no ads.",
+			"facts": [
+				{ "label": "Client", "value": "Coaching institute in Ranchi, Jharkhand" },
+				{ "label": "Services", "value": "Branding, design, development" },
+				{ "label": "Status", "value": "Completed" },
+				{ "label": "Result", "value": "30 to 40 students from search" }
+			],
+			"gradient": "radial-gradient(93.36% 131.01% at 50% 93.42%, #160FFD 1.14%, #D0CFFE 100%)",
+			"hero": {
+				"kind": "device",
+				"image": {
+					"src": "/assets/images/macFrame.webp",
+					"alt": "The Ayaan's Motion Academy homepage on a laptop: Empowering Dreams, Achieving Excellence.",
+					"width": 921,
+					"height": 478
+				}
+			},
+			"challenge": [
+				"Ayaan's Motion Academy coaches students in Ranchi for school boards and competitive exams. Students and parents needed one place to see what the academy offers, which batch fits them, and how to get admission."
+			],
+			"whatWeDid": {
+				"intro": "HUMO handled the whole project, from the brand to the live website.",
+				"items": [
+					"Branding: a new identity for the academy, including the logo and its animation.",
+					"Design: every page for desktop and mobile, from the homepage to the faculty, achievers and contact pages.",
+					"Batch pages: a page for each batch (Foundation, Star, Scholar, Lakshya, Rankers and Target) covering 11th grade, 12th grade and droppers.",
+					"Admissions: enquiry and admission paths on every batch, so a student can go from browsing to applying.",
+					"Development: built and launched the site, set up to be found in search."
+				]
+			},
+			"gallery": [
+				{
+					"src": "/assets/images/work/ayaan-desktop.webp",
+					"alt": "Desktop pages of the Ayaan's Motion Academy website: home, achievers, faculty, batches, about, contact and policies.",
+					"width": 2000,
+					"height": 312,
+					"caption": "The desktop site, page by page."
+				},
+				{
+					"src": "/assets/images/work/ayaan-batches.webp",
+					"alt": "The six batch pages: Foundation, Star, Scholar, Lakshya, Rankers and Target.",
+					"width": 1320,
+					"height": 311,
+					"caption": "One page for every batch."
+				},
+				{
+					"src": "/assets/images/work/ayaan-mobile.webp",
+					"alt": "The mobile version of each Ayaan's Motion Academy page.",
+					"width": 1669,
+					"height": 935,
+					"caption": "Every page, designed for phones."
+				}
+			],
+			"result": {
+				"figure": "30 to 40",
+				"figureLabel": "students from search alone, with no ads",
+				"text": [
+					"The site did its job without a marketing budget. With no ads at all, search traffic alone brought in about 30 to 40 students to the academy."
+				]
+			}
+		},
+		{
+			"slug": "resense",
+			"name": "ReSense",
+			"sector": "AI · Relationships",
+			"status": "In development",
+			"summary": "A new brand, brand guidelines and a full redesign for ReSense, an AI coach that helps people understand the patterns in their conversations.",
+			"facts": [
+				{ "label": "Client", "value": "ReSense" },
+				{ "label": "Services", "value": "Research, branding, brand guidelines, UI redesign" },
+				{ "label": "Status", "value": "In development" }
+			],
+			"gradient": "radial-gradient(93% 131% at 50% 93%, #7A0E45 0%, #F3D9E5 100%)",
+			"hero": {
+				"kind": "strip",
+				"image": {
+					"src": "/assets/images/work/resense-hero.webp",
+					"alt": "Four redesigned ReSense screens: onboarding, choosing what to share, getting started and sign in.",
+					"width": 759,
+					"height": 411
+				}
+			},
+			"challenge": [
+				"ReSense reads a conversation the user chooses to share and helps them understand what is happening in the relationship. The product worked, but its interface did not suit the people using it.",
+				"There was no consistent visual style and no brand guidelines, so every screen looked like it came from a different app."
+			],
+			"whatWeDid": {
+				"intro": "We started with research, then rebuilt the brand and the app on top of it.",
+				"items": [
+					"Research into who uses ReSense and what they need from it.",
+					"A new brand: the ReSense name mark, colour and type.",
+					"Brand guidelines, so the product stays consistent as it grows.",
+					"A full UI overhaul: onboarding, sign in, a guided WhatsApp export and import, relationship context, the analysis states, insights and patterns.",
+					"A component library covering actions, inputs, choice controls, containers, feedback, chat and navigation."
+				]
+			},
+			"gallery": [
+				{
+					"src": "/assets/images/work/resense-old.webp",
+					"alt": "The old ReSense app: a people list with relationship health scores, a health score of 82 out of 100, the coach chat and trends.",
+					"width": 1696,
+					"height": 908,
+					"caption": "Before: the old app scored each relationship out of 100."
+				},
+				{
+					"src": "/assets/images/work/resense-onboarding.webp",
+					"alt": "The new ReSense onboarding and account screens.",
+					"width": 1906,
+					"height": 411,
+					"caption": "After: onboarding and sign in."
+				},
+				{
+					"src": "/assets/images/work/resense-import.webp",
+					"alt": "The new ReSense flow for exporting a WhatsApp chat and adding it for analysis.",
+					"width": 914,
+					"height": 324,
+					"caption": "Adding a conversation, step by step."
+				},
+				{
+					"src": "/assets/images/work/resense-insights.webp",
+					"alt": "The new ReSense insights, pattern overview and analysis screens.",
+					"width": 1339,
+					"height": 401,
+					"caption": "Insights explore patterns one at a time, rather than reducing them to one rating."
+				}
+			],
+			"result": {
+				"text": [
+					"ReSense now has a brand, guidelines and a redesigned app built from one component library. The new design moves away from a single score and helps people explore each pattern in their conversations.",
+					"The product is in development."
+				]
+			}
+		},
+		{
+			"slug": "nook",
+			"name": "Nook",
+			"sector": "AI · Productivity",
+			"status": "In development",
+			"summary": "Design, branding, development and product advice for Nook, a private assistant that understands what you are working on and hands that context to the AI you already use.",
+			"tagline": "Your AI already knows what you are working on.",
+			"facts": [
+				{ "label": "Client", "value": "Nook" },
+				{ "label": "Services", "value": "Design, branding, development, product advisory" },
+				{ "label": "Status", "value": "In development" }
+			],
+			"gradient": "radial-gradient(93% 131% at 50% 93%, #1E1B16 0%, #C9C2B2 100%)",
+			"hero": { "kind": "type" },
+			"challenge": [
+				"Every time you open an AI tool, you start from zero and explain your work again. Nook set out to fix that with a context layer: an assistant that understands what you are working on and carries it to the tools you already use.",
+				"An assistant that sees your work only works if people trust it, so privacy and control had to be part of the product from the start."
+			],
+			"whatWeDid": {
+				"intro": "We work with the Nook team across design, branding and development, and advise on the product itself.",
+				"items": [
+					"A context layer that understands what you are working on and keeps a private, searchable memory of it on your device. Only the minimal slice needed for reasoning ever leaves.",
+					"Ask and answer: you ask Nook by voice and it replies briefly, from your own work.",
+					"Light actions: paste an answer, open the file it found, or copy it.",
+					"Handing the relevant context to the AI tool you choose, so you never re-explain your work.",
+					"Trust and control: pause capture at any time, block apps or sites, see and delete what Nook remembers. Payment, banking and private windows are never captured.",
+					"The Nook brand, and product advice on what the first version should and should not do."
+				]
+			},
+			"gallery": [],
+			"result": {
+				"text": [
+					"Nook is in development. The plan for the first version is set, and the brand and product are being built together."
+				]
+			}
+		}
+	]
+}
