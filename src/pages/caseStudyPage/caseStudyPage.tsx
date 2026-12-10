@@ -159,9 +159,7 @@ export function CaseStudyPage() {
 					</a>
 				</Reveal>
 
-				<Reveal>
-					<WorkCta />
-				</Reveal>
+				<WorkCta />
 			</main>
 			<div className={classes.footerWrapper}>
 				<Footer />

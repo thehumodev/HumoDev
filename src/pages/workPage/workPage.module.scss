@@ -1,5 +1,24 @@
 @import '../../styles/variables.scss';
 
+// Matches .main's top padding and gap in caseStudyPage.module.scss.
+.firstScreen {
+	width: 100%;
+	min-height: calc(100dvh - 150px);
+	display: flex;
+	flex-direction: column;
+	gap: 120px;
+
+	@media (max-width: $breakpoint-md) {
+		min-height: calc(100dvh - 120px);
+		gap: 96px;
+	}
+
+	@media (max-width: $breakpoint-phone-md) {
+		min-height: calc(100dvh - 104px);
+		gap: 72px;
+	}
+}
+
 .grid {
 	margin: 0;
 	padding: 0;
