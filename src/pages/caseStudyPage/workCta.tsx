@@ -14,7 +14,7 @@ export function WorkCta() {
 				Websites, apps and AI products for founders who want to move fast and build it right.
 			</p>
 			<Button variant="primary" size="md" onClick={openContact}>
-				Tell us what you're building
+				Build Now
 			</Button>
 		</section>
 	);

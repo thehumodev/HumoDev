@@ -79,7 +79,7 @@ function workContent(path) {
 			{ h2: 'What we did', p: [study.whatWeDid.intro], list: study.whatWeDid.items },
 			{ h2: 'The result', p: result },
 			{ h2: 'Next case study', link: { href: `/work/${next.slug}`, label: next.name } },
-			{ link: { href: '/contact', label: "Tell us what you're building" } },
+			{ link: { href: '/contact', label: 'Build Now' } },
 		],
 	};
 }

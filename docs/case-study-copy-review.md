@@ -122,5 +122,5 @@ Nook is in development.
 
 ## Shared
 
-- **Closing call to action:** Ready to build yours? / Websites, apps and AI products for founders who want to move fast and build it right. / Button: Tell us what you're building
+- **Closing call to action:** Ready to build yours? / Websites, apps and AI products for founders who want to move fast and build it right. / Button: Build Now
 - **Home page project slide:** description is now the Ayaan summary above; button reads "Read the case study".
