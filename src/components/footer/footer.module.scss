@@ -153,6 +153,8 @@
 	@media (pointer: coarse) {
 		display: block;
 		width: fit-content;
+		// Short labels ("HPP") would otherwise be ~22px wide.
+		min-width: 24px;
 		padding-block: 5px;
 		margin-block: -5px;
 	}

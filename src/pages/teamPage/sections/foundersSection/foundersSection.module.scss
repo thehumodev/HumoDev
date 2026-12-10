@@ -251,6 +251,12 @@
 	mix-blend-mode: plus-lighter;
 	transition: color 0.1s ease;
 
+	// Touch: ≥24px-tall target (text is 17–19px); margin cancels the padding.
+	@media (pointer: coarse) {
+		padding-block: 4px;
+		margin-block: -4px;
+	}
+
 	&:hover,
 	&:focus-visible {
 		color: #ffffff;
