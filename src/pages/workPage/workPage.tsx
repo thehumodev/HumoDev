@@ -1,13 +1,23 @@
+import { motion } from 'framer-motion';
 import { MouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Navbar } from '@/common';
 import { Footer } from '@/components';
 import { caseStudies } from '@/content/work';
 import { displayName } from '../caseStudyPage/caseStudyPage';
+import { enter, Reveal, T } from '../caseStudyPage/motion';
 import { useSmoothScroll } from '../caseStudyPage/useSmoothScroll';
 import { WorkCta } from '../caseStudyPage/workCta';
 import base from '../caseStudyPage/caseStudyPage.module.scss';
 import classes from './workPage.module.scss';
+
+// Eyebrow, then the title word by word (the italic word last, after a beat,
+// as on the About hero), the intro, then the cards one after another.
+const SELECTED_AT = 0.3;
+const WORK_AT = 0.7;
+const INTRO_AT = 1.05;
+const CARDS_AT = 1.3;
+const CARD_STEP = 0.15;
 
 export function WorkPage() {
 	const navigate = useNavigate();
@@ -24,23 +34,28 @@ export function WorkPage() {
 			<Navbar frosted instant />
 			<main className={base.main}>
 				<header className={base.header}>
-					<p className={base.eyebrow}>
+					<motion.p className={base.eyebrow} {...enter(T.breadcrumb)}>
 						<span>Work</span>
 						<span aria-hidden="true">·</span>
 						<span className={base.eyebrowBold}>HUMO</span>
-					</p>
+					</motion.p>
 					<h1 className={base.title}>
-						Selected <span className={base.italic}>work</span>
+						<motion.span data-anim="" style={{ display: 'inline-block' }} {...enter(SELECTED_AT, T.word)}>
+							Selected
+						</motion.span>{' '}
+						<motion.span data-anim="" className={base.italic} style={{ display: 'inline-block' }} {...enter(WORK_AT, T.word)}>
+							work
+						</motion.span>
 					</h1>
-					<p className={base.summary}>
-						Brands, websites and apps we have designed and built with founders, from a coaching institute in Ranchi to
-						AI products in development.
-					</p>
+					<motion.p className={base.summary} {...enter(INTRO_AT)}>
+						Brands, websites and apps we have designed and built with founders, from a coaching institute in Ranchi to AI products
+						in development.
+					</motion.p>
 				</header>
 
 				<ul className={classes.grid}>
-					{caseStudies.map((c) => (
-						<li key={c.slug}>
+					{caseStudies.map((c, i) => (
+						<motion.li key={c.slug} {...enter(CARDS_AT + i * CARD_STEP, T.word)}>
 							<a href={`/work/${c.slug}`} onClick={go(`/work/${c.slug}`)} className={classes.card}>
 								<span className={classes.cardVisual} style={{ background: c.gradient }}>
 									{c.hero.image ? (
@@ -59,11 +74,13 @@ export function WorkPage() {
 									Read the case study {'>'}
 								</span>
 							</a>
-						</li>
+						</motion.li>
 					))}
 				</ul>
 
-				<WorkCta />
+				<Reveal>
+					<WorkCta />
+				</Reveal>
 			</main>
 			<div className={base.footerWrapper}>
 				<Footer />

@@ -1,19 +1,28 @@
+import { motion } from 'framer-motion';
 import { MouseEvent } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { Navbar } from '@/common';
 import { Footer } from '@/components';
 import { CaseStudy, getCaseStudy, nextCaseStudy } from '@/content/work';
 import classes from './caseStudyPage.module.scss';
+import { AnimatedWords, enter, Reveal, T, titleEnd } from './motion';
 import { useSmoothScroll } from './useSmoothScroll';
 import { WorkCta } from './workCta';
 
 // Typographic apostrophe for display; the data keeps a straight one.
 export const displayName = (name: string) => name.replace(/'/g, '’');
 
-function Hero({ study }: { study: CaseStudy }) {
+function Hero({ study, delay }: { study: CaseStudy; delay: number }) {
 	const { hero, gradient } = study;
 	return (
-		<div className={`${classes.hero} ${classes[`hero_${hero.kind}`]}`} style={{ background: gradient }}>
+		<motion.div
+			className={`${classes.hero} ${classes[`hero_${hero.kind}`]}`}
+			style={{ background: gradient }}
+			data-anim-hero=""
+			initial={{ opacity: 0, y: 40 }}
+			animate={{ opacity: 1, y: 0 }}
+			transition={{ delay, duration: T.hero, ease: [0.22, 1, 0.36, 1] }}
+		>
 			{hero.kind === 'type' ? (
 				<p className={classes.heroTagline}>{study.tagline ?? study.summary}</p>
 			) : (
@@ -28,7 +37,7 @@ function Hero({ study }: { study: CaseStudy }) {
 					/>
 				)
 			)}
-		</div>
+		</motion.div>
 	);
 }
 
@@ -40,6 +49,10 @@ export function CaseStudyPage() {
 
 	if (!study) return <Navigate to="/work" replace />;
 	const next = nextCaseStudy(study.slug);
+	const name = displayName(study.name);
+	const summaryAt = titleEnd(name) + T.summaryAfterTitle - T.word * 0.5;
+	const factsAt = summaryAt + T.factsAfterSummary;
+	const heroAt = factsAt + T.heroAfterFacts;
 
 	const goNext = (e: MouseEvent<HTMLAnchorElement>) => {
 		if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -50,43 +63,48 @@ export function CaseStudyPage() {
 	return (
 		<div className={classes.page}>
 			<Navbar frosted instant />
-			<main className={classes.main}>
+			{/* Keyed by slug so moving to the next case study replays the entrance. */}
+			<main className={classes.main} key={study.slug}>
 				<header className={classes.header}>
-					<nav aria-label="Breadcrumb" className={classes.breadcrumb}>
+					<motion.nav aria-label="Breadcrumb" className={classes.breadcrumb} {...enter(T.breadcrumb)}>
 						<Link to="/work">Work</Link>
 						<span aria-hidden="true">/</span>
-						<span aria-current="page">{displayName(study.name)}</span>
-					</nav>
-					<p className={classes.eyebrow}>
+						<span aria-current="page">{name}</span>
+					</motion.nav>
+					<motion.p className={classes.eyebrow} {...enter(T.eyebrow)}>
 						<span>Case study</span>
 						<span aria-hidden="true">·</span>
 						<span className={classes.eyebrowBold}>{study.sector}</span>
-					</p>
-					<h1 className={classes.title}>{displayName(study.name)}</h1>
-					<p className={classes.summary}>{study.summary}</p>
-					<dl className={classes.facts}>
+					</motion.p>
+					<h1 className={classes.title}>
+						<AnimatedWords text={name} start={T.title} />
+					</h1>
+					<motion.p className={classes.summary} {...enter(summaryAt)}>
+						{study.summary}
+					</motion.p>
+					<motion.dl className={classes.facts} {...enter(factsAt)}>
 						{study.facts.map((f) => (
 							<div key={f.label} className={classes.fact}>
 								<dt>{f.label}</dt>
 								<dd>{f.value}</dd>
 							</div>
 						))}
-					</dl>
+					</motion.dl>
 				</header>
 
-				<Hero study={study} />
+				<Hero study={study} delay={heroAt} />
 
 				<div className={classes.body}>
-					<section className={classes.block}>
+					<Reveal as="section" className={classes.block}>
 						<h2 className={classes.blockHeading}>The challenge</h2>
 						<div className={classes.blockText}>
 							{study.challenge.map((p) => (
 								<p key={p}>{p}</p>
 							))}
 						</div>
-					</section>
+					</Reveal>
 
-					<section className={classes.block}>
+					<Reveal as="section" className={classes.block}>
 						<h2 className={classes.blockHeading}>What we did</h2>
 						<div className={classes.blockText}>
 							<p>{study.whatWeDid.intro}</p>
@@ -96,22 +114,22 @@ export function CaseStudyPage() {
 								))}
 							</ul>
 						</div>
-					</section>
+					</Reveal>
 				</div>
 
 				{study.gallery.length > 0 && (
 					<section className={classes.gallery} aria-label={`${displayName(study.name)} screens`}>
 						{study.gallery.map((img) => (
-							<figure key={img.src} className={classes.figure}>
+							<Reveal as="figure" key={img.src} className={classes.figure}>
 								<img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
 								{img.caption && <figcaption>{img.caption}</figcaption>}
-							</figure>
+							</Reveal>
 						))}
 					</section>
 				)}
 
 				<div className={classes.body}>
-					<section className={classes.block}>
+					<Reveal as="section" className={classes.block}>
 						<h2 className={classes.blockHeading}>The result</h2>
 						<div className={classes.blockText}>
 							{study.result.figure && (
@@ -124,16 +142,26 @@ export function CaseStudyPage() {
 								<p key={p}>{p}</p>
 							))}
 						</div>
-					</section>
+					</Reveal>
 				</div>
 
-				<a href={`/work/${next.slug}`} onClick={goNext} className={classes.next} data-next-case-study style={{ background: next.gradient }}>
-					<span className={classes.nextLabel}>Next case study</span>
-					<span className={classes.nextName}>{displayName(next.name)}</span>
-					<span className={classes.nextSummary}>{next.summary}</span>
-				</a>
+				<Reveal>
+					<a
+						href={`/work/${next.slug}`}
+						onClick={goNext}
+						className={classes.next}
+						data-next-case-study
+						style={{ background: next.gradient }}
+					>
+						<span className={classes.nextLabel}>Next case study</span>
+						<span className={classes.nextName}>{displayName(next.name)}</span>
+						<span className={classes.nextSummary}>{next.summary}</span>
+					</a>
+				</Reveal>
 
-				<WorkCta />
+				<Reveal>
+					<WorkCta />
+				</Reveal>
 			</main>
 			<div className={classes.footerWrapper}>
 				<Footer />
