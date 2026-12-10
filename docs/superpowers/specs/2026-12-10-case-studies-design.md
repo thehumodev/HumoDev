@@ -1,7 +1,7 @@
 # Case study pages: design
 
 Date: 2026-12-10
-Status: draft, waiting for the owner's approval
+Status: waiting for the owner's approval (owner answers of 2026-12-10 folded in)
 
 ## Why
 
@@ -12,7 +12,7 @@ Case studies give founders that proof. They also give search engines and AI answ
 ## Goals
 
 - One page per project at `/work/<slug>`, plus a `/work` index that lists them.
-- First three projects: Ayaan's Motion Academy, Resense, Nook.
+- First three projects: Ayaan's Motion Academy, ReSense, Nook.
 - Every page tells a founder, in under a minute: who the client was, what HUMO did, and what came of it.
 - Each page is fully indexable: its own title, description, share thumbnail, structured data, and crawler copy, the same way the existing pages work.
 - The text converts cleanly into a Medium post.
@@ -76,27 +76,29 @@ The page scrolls normally with Lenis, like `aboutPage.tsx` and `founderAccordsPa
 
 ### Content per project (facts we have)
 
-**Ayaan's Motion Academy** (status: live)
+**Ayaan's Motion Academy** (status: completed; the site is no longer online)
 - Client: a coaching institute in Ranchi, Jharkhand. Sector: Education.
 - HUMO did the whole thing: branding, design and development.
 - The site shows the institute's courses and batches, and students can apply for admission through it.
 - Result: with no ads, search traffic alone brought in about 30 to 40 students.
 - Images: existing `macFrame.webp` / `iPhoneFrame.png` assets, a screenshot of the earlier site (https://thehumodev.github.io/AyaanMotionAcademy/, no longer maintained), and frames from the Figma file (gjLLu5nmRiqjfGBu0opdty).
-- No link out to a live site unless the owner gives one.
+- The site is no longer online (owner, 2026-12-10). The Status fact reads "Completed" and the page has no outbound link. The result is told in the past tense: while it ran, search alone brought in about 30 to 40 students.
+- Owner-supplied Figma overviews: the full desktop page set (home, about, faculty, batches, each batch page, contact, policies), the full mobile page set, and component work (testimonials, faculty profile card, batch cards, logo animation).
 
-**Resense** (status: in development; name styled "ReSense" in the Figma)
+**ReSense** (status: in development; spelled "ReSense" everywhere, per the owner)
 - An AI relationship coach that analyses a user's chats and scores the health of each relationship.
 - HUMO did the branding and a full UI overhaul: research, design and brand guidelines.
 - Challenge, from the owner: the existing UI didn't suit its users, had no consistent style and no brand guidelines.
-- Images: 14 screenshots of the old UI (sign in, people list with health scores, health detail, coach chat, trends, plans, settings and more) for a before view; the new UI from Figma file WfDILkaSS9mZzKQoMWoreP for the after view.
+- Images: 14 screenshots of the old UI (sign in, people list with health scores, health detail, coach chat, trends, plans, settings and more) for a before view. For the after view, owner-supplied Figma overviews of the new UI: onboarding and sign-in (11 screens), conversation insights and the new-analysis flow (7 screens), the chat-import flow, and the component library (actions, inputs, choice controls, containers, feedback, chat, navigation).
 - Result: not launched, so no outcome numbers. The result section describes what was delivered (new brand, guidelines, redesigned app) and says it is in development.
 - Nothing needs to be kept private (owner confirmed).
 
-**Nook** (status: in development)
+**Nook** (status: in development; spelled "Nook", per the owner)
 - A local-first context layer that sits between a person and the AI tools they already use. Tagline from the Notion: "Your AI already knows what you are working on."
 - HUMO did development, design, branding and advisory council work.
 - Source: the owner's Notion pages. Product description only; no pricing, market size, competitors or go-to-market plans.
-- Result: not launched; same treatment as Resense.
+- Result: not launched; same treatment as ReSense.
+- No visuals exist yet: the hero is typographic on the brand gradient, and there is no gallery.
 - Nothing needs to be kept private (owner confirmed), but the internal business data above stays out anyway because it isn't case study material.
 
 All final copy is drafted from these facts and shown to the owner before it ships.
@@ -129,23 +131,22 @@ After the site pages are live: for each case study, a Medium-ready version of th
 - Images are optimised (WebP or compressed JPEG, width-appropriate sources, lazy-loaded below the fold) so the pages stay fast.
 - Pushes to `main` deploy to production on Vercel; nothing goes to `main` without the owner's go-ahead.
 
+## Image notes
+
+The owner's Figma overviews arrived as whole-canvas exports about 2000px wide, so each single screen inside them is only 150 to 190px wide. They are used as **wide strips** (a row of screens shown across the content column, where they are sharp enough), not cropped to single screens. The Ayaan hero uses the existing high-resolution `macFrame.webp` and `iPhoneFrame.png`. The ReSense hero is a crop of three or four new screens from the onboarding row; if the owner later exports a few key screens at 2x, those replace the crop. Overview frames that carry review notes or annotations are not used.
+
+The source files live in this session's temporary folders, so the first build step copies the ones used into `public/assets/images/work/` (optimised WebP) before anything else.
+
 ## Inputs still needed from the owner
 
-- PNG exports of the Resense new-UI screens (the Figma connection hit the free-plan limit).
-- Nook images: screenshots, brand or UI frames, if any exist.
 - Approval of the drafted copy for each page before it ships.
-- Where Ayaan's Motion Academy is live today (the GitHub Pages copy is unmaintained). Decides the Status fact and whether screenshots show the delivered site.
-- The exact spelling of the product names: Resense, ReSense or Re:Sense; Nook or Nook.ai.
-- PNG exports of a few Ayaan's Motion Academy frames from Figma, for its gallery (same Figma limit).
-
-If Resense or Nook images don't arrive, that page ships with the images it has (old UI for Resense; a typographic hero on the brand gradient for Nook) rather than waiting.
+- Optional: 2x exports of three or four key ReSense screens for a sharper hero.
 
 ## Calls made while writing this (owner can override)
 
-- **Resense and Nook are client projects.** The owner introduced both as new HUMO clients. The Client fact is the product's name; there is no separate company or founder name on the page.
-- **Sectors for the eyebrow:** Education (Ayaan), AI · Relationships (Resense), AI · Productivity (Nook).
+- **ReSense and Nook are client projects.** The owner introduced both as new HUMO clients. The Client fact is the product's name; there is no separate company or founder name on the page.
+- **Sectors for the eyebrow:** Education (Ayaan), AI · Relationships (ReSense), AI · Productivity (Nook).
 - **Nook source material** is the owner's Notion workspace: search Notion for "Nook" (pages such as "Nook MVP Plan", "Nook Interface and Interaction Model", "Nook Security and Privacy Model", "Nook Technical Layer"). Use product, interface and privacy material only; skip "Nook Business Model" and "Nook Go-to-Market Plan".
-- **Image sources:** the 14 old Resense screenshots and the earlier Ayaan screenshot currently sit in this session's temporary folders. The first build step copies the ones used into `public/assets/images/work/` (optimised) so nothing depends on temporary files.
 - **"Advisory council work"** for Nook is listed as "Product advisory" in the Services fact, without further claims.
 
 ## Left to the builder
