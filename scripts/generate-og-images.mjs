@@ -10,7 +10,7 @@
 // self-hosted fonts, gradients and images, then saved as a JPEG — JPEG keeps
 // gradient/photo cards small (WhatsApp skips preview images above ~300KB).
 
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
@@ -50,6 +50,11 @@ body { background: #0e0e0e; color: #fff; font-family: 'Poppins', sans-serif; ove
 .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 26px; padding: 0 90px; }
 .sub { font-size: 26px; line-height: 1.4; color: rgba(255,255,255,0.85); letter-spacing: -0.02em; max-width: 860px; }
 `;
+
+// Case study copy and gradients come from the same file the pages render.
+const { caseStudies } = JSON.parse(readFileSync(resolve(ROOT, 'src/content/work.json'), 'utf8'));
+const study = (slug) => caseStudies.find((c) => c.slug === slug);
+const typo = (s) => s.replace(/'/g, '\u2019');
 
 const logo = `<img class="logo" src="${asset('assets/icons/HumoLogo.svg')}" alt="">`;
 const domain = (text = 'humodev.com') => `<div class="domain">${text}</div>`;
@@ -146,6 +151,58 @@ ${logo}
 </div>
 ${domain()}`,
 };
+
+// Case study cards: text on the left, the project's own visual on the right.
+const caseCard = (slug, visual) => {
+	const c = study(slug);
+	return `
+<style>
+body { background: #0e0e0e; }
+.panel { position: absolute; top: 0; right: 0; bottom: 0; width: 560px; background: ${c.gradient}; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+.text { position: absolute; left: 64px; top: 150px; width: 520px; display: flex; flex-direction: column; gap: 22px; }
+.name { font-size: ${c.name.length > 12 ? 64 : 92}px; font-weight: 500; letter-spacing: -0.06em; line-height: 1; }
+.summary { font-size: 23px; line-height: 1.42; color: rgba(255,255,255,0.8); letter-spacing: -0.02em; }
+</style>
+${logo}
+<div class="text">
+	<div class="eyebrow">Case study<b>${c.sector}</b></div>
+	<div class="name">${typo(c.name)}</div>
+	<div class="summary">${c.summary}</div>
+</div>
+<div class="panel">${visual}</div>
+${domain()}`;
+};
+
+CARDS['work'] = `
+<style>
+.tiles { display: flex; gap: 22px; margin-top: 18px; }
+.tile { width: 270px; height: 130px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500; letter-spacing: -0.04em; padding: 0 18px; line-height: 1.05; }
+</style>
+${logo}
+<div class="center">
+	<div class="eyebrow">Work<b>HUMO</b></div>
+	<div class="serif" style="font-size: 132px; line-height: 1;">Selected <span class="italic">work</span></div>
+	<div class="tiles">${caseStudies.map((c) => `<div class="tile" style="background: ${c.gradient}">${typo(c.name)}</div>`).join('')}</div>
+</div>
+${domain()}`;
+
+CARDS['work-ayaans-motion-academy'] = caseCard(
+	'ayaans-motion-academy',
+	`<img src="${asset('assets/images/macFrame.webp')}" style="width: 640px; margin-right: -180px; margin-bottom: 0;">`,
+);
+CARDS['work-resense'] = caseCard(
+	'resense',
+	`<img src="${asset('assets/images/work/resense-hero.webp')}" style="width: 620px; margin-bottom: 70px; margin-right: -160px; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);">`,
+);
+CARDS['work-nook'] = caseCard(
+	'nook',
+	`<div class="serif italic" style="align-self: center; font-size: 62px; line-height: 1.04; text-align: center; padding: 0 56px; letter-spacing: -0.02em;">${study('nook').tagline}</div>`,
+);
+
+// `node scripts/generate-og-images.mjs work` renders only cards whose name
+// starts with "work", leaving the other committed images untouched.
+const only = process.argv[2];
+for (const name of Object.keys(CARDS)) if (only && !name.startsWith(only)) delete CARDS[name];
 
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
