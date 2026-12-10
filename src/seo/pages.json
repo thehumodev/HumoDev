@@ -82,6 +82,41 @@
 			"ogImageWidth": 1263,
 			"ogImageHeight": 689,
 			"ogImageAlt": "FounderAccords logo"
+		},
+		{
+			"path": "/work",
+			"name": "Work",
+			"title": "Work: Case Studies in Web, App & AI Design | HUMO",
+			"description": "Case studies from HUMO: a website that brought a coaching institute 30 to 40 students from search, a new brand and app design for ReSense, and Nook.",
+			"ogImage": "/og/work.jpg",
+			"ogImageAlt": "HUMO: Selected work"
+		},
+		{
+			"path": "/work/ayaans-motion-academy",
+			"name": "Ayaan's Motion Academy",
+			"parent": "/work",
+			"title": "Ayaan's Motion Academy: Brand & Website Case Study | HUMO",
+			"description": "How HUMO designed and built the brand and website for a coaching institute in Ranchi, and how search alone brought in 30 to 40 students with no ads.",
+			"ogImage": "/og/work-ayaans-motion-academy.jpg",
+			"ogImageAlt": "Case study: Ayaan's Motion Academy"
+		},
+		{
+			"path": "/work/resense",
+			"name": "ReSense",
+			"parent": "/work",
+			"title": "ReSense: AI App Brand & UI Redesign Case Study | HUMO",
+			"description": "How HUMO researched, rebranded and redesigned ReSense, an AI coach that helps people understand the patterns in their conversations.",
+			"ogImage": "/og/work-resense.jpg",
+			"ogImageAlt": "Case study: ReSense"
+		},
+		{
+			"path": "/work/nook",
+			"name": "Nook",
+			"parent": "/work",
+			"title": "Nook: AI Assistant Product & Brand Case Study | HUMO",
+			"description": "How HUMO is designing, branding and building Nook, a private assistant that understands your work and hands that context to the AI you already use.",
+			"ogImage": "/og/work-nook.jpg",
+			"ogImageAlt": "Case study: Nook. Your AI already knows what you are working on."
 		}
 	]
 }

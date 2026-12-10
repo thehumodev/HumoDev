@@ -32,11 +32,57 @@ const meta = readJson('src/seo/pages.json');
 const content = readJson('src/seo/content.json');
 const site = { ...meta.site, ...content.site };
 const { faq } = content;
+// Case study copy lives in src/content/work.json (the pages render the same
+// file), so /work and /work/<slug> derive their crawler copy from it rather
+// than repeating it in content.json.
+const { caseStudies } = readJson('src/content/work.json');
 const pages = meta.pages.map((p) => {
-	const c = content.pages[p.path];
+	const c = content.pages[p.path] ?? workContent(p.path);
 	if (!c) throw new Error(`build-seo-pages: src/seo/content.json has no entry for ${p.path}`);
 	return { ...p, ...c };
 });
+
+function workContent(path) {
+	if (path === '/work') {
+		return {
+			schemaType: 'CollectionPage',
+			h1: 'Selected work',
+			itemList: caseStudies.map((c) => `/work/${c.slug}`),
+			sections: [
+				{
+					p: [
+						'Brands, websites and apps HUMO has designed and built with founders, from a coaching institute in Ranchi to AI products in development.',
+					],
+				},
+				{
+					h2: 'Case studies',
+					links: caseStudies.map((c) => ({ href: `/work/${c.slug}`, label: `${c.name}: ${c.summary}` })),
+				},
+			],
+		};
+	}
+	const study = caseStudies.find((c) => `/work/${c.slug}` === path);
+	if (!study) return null;
+	const i = caseStudies.indexOf(study);
+	const next = caseStudies[(i + 1) % caseStudies.length];
+	const result = study.result.figure
+		? [`${study.result.figure} ${study.result.figureLabel}.`, ...study.result.text]
+		: study.result.text;
+	return {
+		schemaType: 'WebPage',
+		caseStudy: study,
+		h1: study.name,
+		sections: [
+			{ p: [`Case study · ${study.sector}`, study.summary] },
+			{ list: study.facts.map((f) => `${f.label}: ${f.value}`) },
+			{ h2: 'The challenge', p: study.challenge },
+			{ h2: 'What we did', p: [study.whatWeDid.intro], list: study.whatWeDid.items },
+			{ h2: 'The result', p: result },
+			{ h2: 'Next case study', link: { href: `/work/${next.slug}`, label: next.name } },
+			{ link: { href: '/contact', label: "Tell us what you're building" } },
+		],
+	};
+}
 
 // Canonical URLs always point at the production domain, including on
 // preview deployments — previews must never compete with it in search.
@@ -161,6 +207,39 @@ function jsonLd(page) {
 		});
 	}
 
+	if (page.caseStudy) {
+		const study = page.caseStudy;
+		graph.push({
+			'@type': 'CreativeWork',
+			'@id': `${url}#casestudy`,
+			name: study.name,
+			headline: page.title,
+			description: page.description,
+			url,
+			image: img.url,
+			genre: 'Case study',
+			keywords: [study.sector, ...study.facts.filter((f) => f.label === 'Services').map((f) => f.value)].join(', '),
+			creator: { '@id': orgId },
+			publisher: { '@id': orgId },
+			about: { '@type': 'Organization', name: study.name },
+			mainEntityOfPage: { '@id': `${url}#webpage` },
+			inLanguage: 'en',
+		});
+	}
+
+	if (page.itemList) {
+		graph.push({
+			'@type': 'ItemList',
+			'@id': `${url}#list`,
+			itemListElement: page.itemList.map((p, i) => ({
+				'@type': 'ListItem',
+				position: i + 1,
+				url: urlOf(byPath[p]),
+				name: byPath[p].name,
+			})),
+		});
+	}
+
 	if (page.path === '/team') graph.push(...founders);
 
 	// `<` escaped so no string value can close the script element early.
@@ -204,7 +283,7 @@ function head(page) {
 // Crawler-readable body copy
 // ---------------------------------------------------------------------------
 
-const NAV = ['/', '/about', '/services', '/services/launch', '/services/scale', '/services/evolve', '/team', '/contact'];
+const NAV = ['/', '/about', '/services', '/services/launch', '/services/scale', '/services/evolve', '/work', '/team', '/contact'];
 
 function link(l) {
 	return `<a href="${esc(l.href)}">${esc(l.label)}</a>`;
@@ -297,6 +376,10 @@ ${site.name} (${site.url.replace('https://', '')}) works with startup founders a
 ## Services
 
 ${['/services/launch', '/services/scale', '/services/evolve'].map((p) => line(byPath[p])).join('\n')}
+
+## Work
+
+${['/work', ...caseStudies.map((c) => `/work/${c.slug}`)].map((p) => line(byPath[p])).join('\n')}
 
 ## Company
 

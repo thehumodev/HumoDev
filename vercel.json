@@ -65,6 +65,38 @@
 			"destination": "/founderaccords/index.html"
 		},
 		{
+			"source": "/work",
+			"destination": "/work/index.html"
+		},
+		{
+			"source": "/work/",
+			"destination": "/work/index.html"
+		},
+		{
+			"source": "/work/ayaans-motion-academy",
+			"destination": "/work/ayaans-motion-academy/index.html"
+		},
+		{
+			"source": "/work/ayaans-motion-academy/",
+			"destination": "/work/ayaans-motion-academy/index.html"
+		},
+		{
+			"source": "/work/resense",
+			"destination": "/work/resense/index.html"
+		},
+		{
+			"source": "/work/resense/",
+			"destination": "/work/resense/index.html"
+		},
+		{
+			"source": "/work/nook",
+			"destination": "/work/nook/index.html"
+		},
+		{
+			"source": "/work/nook/",
+			"destination": "/work/nook/index.html"
+		},
+		{
 			"source": "/((?!api/).*)",
 			"destination": "/index.html"
 		}
