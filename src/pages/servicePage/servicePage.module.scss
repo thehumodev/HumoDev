@@ -43,8 +43,23 @@
 	inset: 0;
 	width: 100vw;
 	height: 100dvh;
-	overflow: hidden;
+	// A section whose stack is taller than the screen (Scale's five
+	// capabilities, the engagement-model cards, Why HUMO on a short phone or a
+	// 720px laptop) scrolls inside itself instead of clipping: the page's
+	// wheel/key/touch handlers scroll the active section to its end before
+	// moving the deck on (see `sectionRoom` in servicePage.tsx). Sections that
+	// fit never get a scroll range, so nothing changes for them.
+	overflow-x: hidden;
+	overflow-y: auto;
+	// Reaching the end of a section must not chain into the document scroll —
+	// below the sticky viewport is the footer.
+	overscroll-behavior: contain;
+	scrollbar-width: none;
 	padding-top: 100px; // reserve space for fixed navbar
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
 
 	// The navbar is 70px tall; the other 30px is breathing room that costs
 	// nothing on a desktop window. On a 390px-tall landscape phone it is 30px
@@ -81,6 +96,23 @@
 	justify-content: center;
 	align-items: center;
 	padding-bottom: 20vh;
+
+	// Breathing room under the last line once a tall section is scrolled to
+	// its end. Net zero height and offset with `position: relative`, so it takes no
+	// space in the flex stack (no layout change for sections that fit) but its
+	// offset position still counts toward the section's scrollable overflow.
+	// (1×1px with a -1px margin: a zero-area box doesn't count toward
+	// scrollable overflow, and `align-items: center` would otherwise shrink
+	// the empty item to zero width.)
+	&::after {
+		content: '';
+		flex: none;
+		width: 1px;
+		height: 1px;
+		margin-top: -1px;
+		position: relative;
+		top: 24px;
+	}
 
 	// `height` above is definite and `.section` clips, so a stack taller than
 	// this box gets centred *through both edges at once*: the top vanishing

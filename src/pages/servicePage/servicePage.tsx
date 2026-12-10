@@ -500,6 +500,27 @@ const anim = { opacity: 1, y: 0, filter: 'blur(0px)' };
 
 type Phase = 'idle' | 'out' | 'in';
 
+// Sections taller than the screen scroll inside themselves (see `.section` in
+// the stylesheet); navigation input scrolls the active one to its end before
+// moving the deck.
+//
+// After the section scrolls, a wheel stream must pause this long before it
+// may move the deck — otherwise trackpad momentum that runs past the end of
+// a section's content would carry straight on into the next section.
+const INNER_SCROLL_SETTLE_MS = 300;
+const ARROW_SCROLL_PX = 100;
+const PAGE_SCROLL_RATIO = 0.85;
+
+/** Can `el` scroll further in `dir` (1 = down, -1 = up)? */
+const sectionRoom = (el: HTMLElement | null | undefined, dir: 1 | -1): el is HTMLElement => {
+	if (!el) return false;
+	return dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2;
+};
+
+/** WheelEvent delta in pixels, whatever its deltaMode. */
+const wheelPx = (e: WheelEvent, el: HTMLElement): number =>
+	e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * el.clientHeight : e.deltaY;
+
 const formatCapabilityIndex = (i: number): string => `${String(i + 1).padStart(2, '0')} /`;
 
 // Total entrance-animation duration (ms) for a given section type, computed
@@ -641,6 +662,18 @@ export function ServicePage() {
 	const accumulatorRef = useRef(0);
 	const resetTimeoutRef = useRef<number | null>(null);
 	const touchStartRef = useRef<number | null>(null);
+	// Per-section DOM nodes — the scroll containers for in-section scrolling.
+	const sectionElsRef = useRef<(HTMLDivElement | null)[]>([]);
+	// Time of the last wheel event that scrolled inside a section (or was held
+	// back after one) — see INNER_SCROLL_SETTLE_MS.
+	const innerWheelAtRef = useRef(0);
+	// Current touch gesture: decided on its first move. 'inner' scrolls the
+	// active section; 'deck' moves between sections.
+	const touchGestureRef = useRef<null | 'inner' | 'deck'>(null);
+	// For an 'inner' gesture that started outside the section (e.g. on the
+	// fixed navbar), native scrolling would move the document instead, so the
+	// section is scrolled by hand from where it started.
+	const touchManualRef = useRef<{ el: HTMLElement; startTop: number } | null>(null);
 	const activeRef = useRef(active);
 	const phaseRef = useRef(phase);
 	// Mirrors `seen` so goTo (empty-deps useCallback) always reads the
@@ -700,6 +733,9 @@ export function ServicePage() {
 		transitionTimersRef.current = [];
 
 		window.scrollTo(0, 0);
+		sectionElsRef.current.forEach((el) => {
+			if (el) el.scrollTop = 0;
+		});
 		if (slugChanged) {
 			// Different service = different section list and entrance cascade.
 			setSeen(new Set());
@@ -743,6 +779,10 @@ export function ServicePage() {
 		transitionTimersRef.current = [];
 		transitionTimersRef.current.push(
 			window.setTimeout(() => {
+				// Arriving from below opens a tall section at its end, so
+				// scrolling back up retraces its content in order.
+				const el = sectionElsRef.current[next];
+				if (el) el.scrollTop = next < curr ? el.scrollHeight : 0;
 				setActive(next);
 				setPhase('in');
 			}, FADE_OUT_MS + BLACK_GAP_MS),
@@ -780,6 +820,28 @@ export function ServicePage() {
 			}
 
 			const curr = activeRef.current;
+			if (window.scrollY === 0 && e.deltaY !== 0) {
+				// Scroll the active section's own content first. Done by hand
+				// (not by letting the event through) so a wheel over the fixed
+				// navbar can't scroll the document down into the footer.
+				const el = sectionElsRef.current[curr];
+				if (sectionRoom(el, e.deltaY > 0 ? 1 : -1)) {
+					e.preventDefault();
+					el.scrollTop += wheelPx(e, el);
+					accumulatorRef.current = 0;
+					innerWheelAtRef.current = performance.now();
+					return;
+				}
+				// Content just ran out under a continuous stream (trackpad
+				// momentum): hold the deck until the stream pauses.
+				if (performance.now() - innerWheelAtRef.current < INNER_SCROLL_SETTLE_MS) {
+					e.preventDefault();
+					accumulatorRef.current = 0;
+					innerWheelAtRef.current = performance.now();
+					return;
+				}
+			}
+
 			const atLast = curr >= sectionCountRef.current - 1;
 			if ((atLast && e.deltaY > 0) || window.scrollY > 0) return;
 
@@ -823,6 +885,16 @@ export function ServicePage() {
 			const curr = activeRef.current;
 			const atLast = curr >= sectionCountRef.current - 1;
 
+			// Scroll the active section's own content first.
+			const el = sectionElsRef.current[curr];
+			if (window.scrollY === 0 && sectionRoom(el, isDown ? 1 : -1)) {
+				e.preventDefault();
+				const isPage = e.key === 'PageDown' || e.key === 'PageUp';
+				const step = isPage ? el.clientHeight * PAGE_SCROLL_RATIO : ARROW_SCROLL_PX;
+				el.scrollBy({ top: isDown ? step : -step, behavior: 'smooth' });
+				return;
+			}
+
 			if (isDown) {
 				if (atLast || window.scrollY > 0) return;
 				e.preventDefault();
@@ -841,6 +913,8 @@ export function ServicePage() {
 		const onStart = (e: TouchEvent) => {
 			touchStartRef.current = e.touches[0].clientY;
 			accumulatorRef.current = 0;
+			touchGestureRef.current = null;
+			touchManualRef.current = null;
 		};
 		const onMove = (e: TouchEvent) => {
 			if (touchStartRef.current === null) return;
@@ -855,6 +929,35 @@ export function ServicePage() {
 			const atLast = curr >= sectionCountRef.current - 1;
 			const delta = touchStartRef.current - e.touches[0].clientY;
 
+			// Classify the gesture on its first movement — a preventDefault on
+			// that first touchmove would cancel native scrolling for the rest
+			// of the gesture. If the active section can scroll that way, the
+			// whole gesture scrolls the section and never moves the deck.
+			if (touchGestureRef.current === null) {
+				if (delta === 0) return;
+				const el = sectionElsRef.current[curr];
+				if (window.scrollY === 0 && sectionRoom(el, delta > 0 ? 1 : -1)) {
+					touchGestureRef.current = 'inner';
+					const target = e.target instanceof Node ? e.target : null;
+					if (!target || !el.contains(target)) {
+						touchManualRef.current = { el, startTop: el.scrollTop };
+					}
+				} else {
+					touchGestureRef.current = 'deck';
+				}
+			}
+			if (touchGestureRef.current === 'inner') {
+				accumulatorRef.current = 0;
+				const manual = touchManualRef.current;
+				if (manual) {
+					e.preventDefault();
+					manual.el.scrollTop = manual.startTop + delta;
+				}
+				// Otherwise the touch is on the section itself: let the browser
+				// scroll it natively (momentum included).
+				return;
+			}
+
 			if ((atLast && delta > 0) || window.scrollY > 0) {
 				accumulatorRef.current = 0;
 				return;
@@ -864,8 +967,12 @@ export function ServicePage() {
 			accumulatorRef.current = delta;
 		};
 		const onEnd = () => {
-			if (phaseRef.current !== 'idle' || touchStartRef.current === null) {
+			const gesture = touchGestureRef.current;
+			touchGestureRef.current = null;
+			touchManualRef.current = null;
+			if (phaseRef.current !== 'idle' || touchStartRef.current === null || gesture === 'inner') {
 				touchStartRef.current = null;
+				accumulatorRef.current = 0;
 				return;
 			}
 			const curr = activeRef.current;
@@ -1458,6 +1565,9 @@ export function ServicePage() {
 					return (
 						<motion.div
 							key={`${slug}-${i}`}
+							ref={(el: HTMLDivElement | null) => {
+								sectionElsRef.current[i] = el;
+							}}
 							className={classes.section}
 							style={{
 								pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',
