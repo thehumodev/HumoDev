@@ -400,14 +400,14 @@
 	color: $neutral-500;
 	margin: 0;
 	text-align: center;
+	// Where a narrow landscape card wraps the role, split it evenly
+	// ("CO-FOUNDER / AND CEO") rather than stranding the last word.
+	text-wrap: balance;
 
-	// 11px floor (was 10 → 9 → 8px down the ladder, unreadable on a tablet).
-	// "CO-FOUNDER AND CEO" at 11px mono is ~120px, inside the 180px card.
-	// Phones use the one-founder layout, which sets 12px (see `.single`).
-	@media (max-width: $breakpoint-lg) {
-		font-size: 11px;
-		line-height: 13px;
-	}
+	// 12px at every width — the desktop design size. It used to step down
+	// 10 → 9 → 8px, unreadable on a tablet. "CO-FOUNDER AND CEO" at 12px mono
+	// is ~130px: inside the 180px tablet card; on the narrowest landscape-phone
+	// cards it wraps to two lines, and the section scrolls if that overflows.
 }
 
 // ── Phone: one founder per screen ────────────────────────────────────────────
