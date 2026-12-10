@@ -23,7 +23,7 @@
 				}
 			},
 			"challenge": [
-				"Ayaan's Motion Academy coaches students in Ranchi for school boards and competitive exams. Students and parents needed one place to see what the academy offers, which batch fits them, and how to get admission."
+				"Ayaan's Motion Academy needed a brand and a website: one place that shows its courses and batches, and lets students apply for admission."
 			],
 			"whatWeDid": {
 				"intro": "HUMO handled the whole project, from the brand to the live website.",
@@ -32,7 +32,7 @@
 					"Design: every page for desktop and mobile, from the homepage to the faculty, achievers and contact pages.",
 					"Batch pages: a page for each batch (Foundation, Star, Scholar, Lakshya, Rankers and Target) covering 11th grade, 12th grade and droppers.",
 					"Admissions: enquiry and admission paths on every batch, so a student can go from browsing to applying.",
-					"Development: built and launched the site, set up to be found in search."
+					"Development: built and launched the site."
 				]
 			},
 			"gallery": [
@@ -62,7 +62,7 @@
 				"figure": "30 to 40",
 				"figureLabel": "students from search alone, with no ads",
 				"text": [
-					"The site did its job without a marketing budget. With no ads at all, search traffic alone brought in about 30 to 40 students to the academy."
+					"With no ads at all, search alone brought in about 30 to 40 students to the academy."
 				]
 			}
 		},
@@ -88,14 +88,14 @@
 				}
 			},
 			"challenge": [
-				"ReSense reads a conversation the user chooses to share and helps them understand what is happening in the relationship. The product worked, but its interface did not suit the people using it.",
-				"There was no consistent visual style and no brand guidelines, so every screen looked like it came from a different app."
+				"ReSense reads a conversation the user chooses to share and helps them understand what is happening in the relationship. Its interface did not suit the people using it.",
+				"There was no consistent visual style and no brand guidelines."
 			],
 			"whatWeDid": {
 				"intro": "We started with research, then rebuilt the brand and the app on top of it.",
 				"items": [
 					"Research into who uses ReSense and what they need from it.",
-					"A new brand: the ReSense name mark, colour and type.",
+					"A new brand identity for ReSense.",
 					"Brand guidelines, so the product stays consistent as it grows.",
 					"A full UI overhaul: onboarding, sign in, a guided WhatsApp export and import, relationship context, the analysis states, insights and patterns.",
 					"A component library covering actions, inputs, choice controls, containers, feedback, chat and navigation."
@@ -164,13 +164,13 @@
 					"Light actions: paste an answer, open the file it found, or copy it.",
 					"Handing the relevant context to the AI tool you choose, so you never re-explain your work.",
 					"Trust and control: pause capture at any time, block apps or sites, see and delete what Nook remembers. Payment, banking and private windows are never captured.",
-					"The Nook brand, and product advice on what the first version should and should not do."
+					"The Nook brand, and product advisory."
 				]
 			},
 			"gallery": [],
 			"result": {
 				"text": [
-					"Nook is in development. The plan for the first version is set, and the brand and product are being built together."
+					"Nook is in development."
 				]
 			}
 		}

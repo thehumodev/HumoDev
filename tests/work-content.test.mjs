@@ -73,3 +73,19 @@ test('next loops and never self-links', async () => {
 	assert.equal(next('nook'), 'ayaans-motion-academy');
 	for (const s of order) assert.notEqual(next(s), s);
 });
+
+test('copy makes no claims beyond the owner facts', () => {
+	// Lines the final review flagged as unsupported; each must stay out.
+	const banned = [
+		/school boards and competitive exams/,
+		/Students and parents needed/,
+		/The product worked/,
+		/came from a different app/,
+		/name mark, colour and type/,
+		/should and should not do/,
+		/plan for the first version is set/,
+		/set up to be found in search/,
+		/without a marketing budget/,
+	];
+	for (const re of banned) assert.doesNotMatch(raw, re);
+});
