@@ -67,7 +67,7 @@
 
 - [ ] **Step 1: Write the failing tests** in `tests/work-content.test.mjs` (they read `src/content/work.json` with `fs`):
   - `has exactly three case studies in order`: slugs deep-equal `['ayaans-motion-academy','resense','nook']`.
-  - `no em or en dashes anywhere`: `JSON.stringify(json)` matches neither `/—/` nor `/–/`.
+  - `no em or en dashes anywhere`: `JSON.stringify(json)` matches neither `/\u2014/` nor `/\u2013/`.
   - `names are spelled as the owner set them`: the names are `"Ayaan's Motion Academy"`, `'ReSense'` and `'Nook'`. No string in the file matches `/\bResense\b|Re:Sense|Nook\.ai/`.
   - `nook copy has no business data`: the Nook entry stringified does not match `/pric|\$|₹|credit|market|\bTAM\b|competitor|go-to-market|windows 1\d|windows-first|\bmac\b|macos|openai|anthropic|deepgram/i` ("private windows" is allowed: it is part of the trust copy).
   - `statuses`: Ayaan is `'Completed'`; ReSense and Nook are `'In development'`. Only Ayaan has `result.figure`.
@@ -190,7 +190,7 @@
   - Each case study's JSON-LD `@graph` has a `CreativeWork` with `name` = the case study name, `creator.@id` = `https://humodev.com/#organization`, and `about` = `{ '@type': 'Organization', name: <name> }`. It also has a `BreadcrumbList` of 3 items: Home, Work, then the case study.
   - The `/work` graph has `@type: 'CollectionPage'` and an `ItemList` with 3 `ListItem` URLs in content order.
   - `dist/sitemap.xml` has all 4 URLs. `dist/llms.txt` has a `## Work` section listing the 3 case studies.
-  - No file under `dist/work` contains `—`.
+  - No file under `dist/work` contains `\u2014`.
 - [ ] **Step 2: Run** `npm run build`. Expected: the build throws `vercel.json needs ...` or `content.json has no entry`, which counts as the failing state.
 - [ ] **Step 3: Make the changes:**
   - Add the `pages.json` entries and the 8 `vercel.json` rewrites (each path with and without a trailing slash, placed before the SPA fallback).
