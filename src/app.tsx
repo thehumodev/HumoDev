@@ -26,6 +26,10 @@ const FounderAccordsPage = lazy(() =>
 const ContactPage = lazy(() =>
 	import('./pages/contactPage').then((m) => ({ default: m.ContactPage })),
 );
+const WorkPage = lazy(() => import('./pages/workPage').then((m) => ({ default: m.WorkPage })));
+const CaseStudyPage = lazy(() =>
+	import('./pages/caseStudyPage').then((m) => ({ default: m.CaseStudyPage })),
+);
 
 // Vite resolves repeat dynamic imports of the same module to the cached
 // chunk, so these are no-ops anywhere a chunk is already loaded.
@@ -36,6 +40,8 @@ function prefetchRoutes() {
 	void import('./pages/teamPage');
 	void import('./pages/founderAccordsPage');
 	void import('./pages/contactPage');
+	void import('./pages/workPage');
+	void import('./pages/caseStudyPage');
 }
 
 // Module-level so it survives route changes but resets on a real page load:
@@ -89,6 +95,8 @@ function App() {
 					<Route path="/team" element={<TeamPage />} />
 					<Route path="/founderaccords" element={<FounderAccordsPage />} />
 					<Route path="/contact" element={<ContactPage />} />
+					<Route path="/work" element={<WorkPage />} />
+					<Route path="/work/:slug" element={<CaseStudyPage />} />
 				</Routes>
 			</Suspense>
 		</div>

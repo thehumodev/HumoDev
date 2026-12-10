@@ -1,0 +1,105 @@
+@import '../../styles/variables.scss';
+
+.grid {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 32px;
+
+	@media (max-width: $breakpoint-lg) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media (max-width: $breakpoint-phone-lg) {
+		grid-template-columns: 1fr;
+		gap: 40px;
+	}
+}
+
+.card {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	text-decoration: none;
+	color: $text-primary;
+
+	@media (hover: hover) {
+		&:hover .cardVisual {
+			transform: translateY(-4px);
+		}
+	}
+}
+
+.cardVisual {
+	aspect-ratio: 4 / 3;
+	border-radius: 18px;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	padding: 28px 24px 0;
+	margin-bottom: 8px;
+	transition: transform 0.3s ease;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 100%;
+		object-fit: contain;
+		object-position: bottom;
+	}
+}
+
+.cardTagline {
+	align-self: center;
+	padding-bottom: 28px;
+	font-family: $ff-heading;
+	font-style: italic;
+	font-size: 32px;
+	line-height: 105%;
+	text-align: center;
+	color: #ffffff;
+}
+
+.cardMeta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px;
+	font-family: $ff-mono;
+	font-size: 12px;
+	line-height: 14px;
+	text-transform: uppercase;
+	color: $text-secondary;
+}
+
+.status {
+	color: $text-primary;
+}
+
+.cardName {
+	font-family: $ff-body;
+	font-weight: $fw-medium;
+	font-size: 32px;
+	line-height: 105%;
+	letter-spacing: -0.05em;
+}
+
+.cardSummary {
+	font-family: $ff-body;
+	font-size: 15px;
+	line-height: 23px;
+	color: $neutral-300;
+}
+
+.cardLink {
+	margin-top: auto;
+	padding-top: 6px;
+	font-family: $ff-body;
+	font-size: 14px;
+	color: $text-primary;
+}
