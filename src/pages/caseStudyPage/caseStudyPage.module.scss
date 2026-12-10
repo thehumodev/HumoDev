@@ -294,10 +294,12 @@ $text-column: 760px;
 
 .block {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, $text-column);
+	// The heading column keeps room for "What we did" at 44px; below that
+	// width the text column shrinks instead of sliding under the heading.
+	grid-template-columns: minmax(240px, 1fr) minmax(0, $text-column);
 	gap: 48px;
 
-	@media (max-width: $breakpoint-md) {
+	@media (max-width: $breakpoint-lg) {
 		grid-template-columns: 1fr;
 		gap: 20px;
 	}
