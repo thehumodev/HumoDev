@@ -1,4 +1,5 @@
 @import '../../../../styles/variables.scss';
+@import '../../../../styles/deck';
 
 .mainContainer {
 	height: 100%;
@@ -41,6 +42,10 @@
 .headerContainer {
 	@include flex-center;
 	flex-direction: column;
+	// The header is the hero's only real content (the hands clip themselves),
+	// so the end space belongs after it: when a short landscape screen makes
+	// the hero scroll, BUILD NOW comes to rest above the bottom edge.
+	@include deck-end-spacer;
 }
 
 .textContainer {
@@ -202,8 +207,16 @@
 	// screens. Anchoring with margin-top:auto created a runaway gap as the
 	// viewport narrowed (auto absorbed all leftover vertical space).
 	margin-top: clamp(32px, 6.5vw, 100px);
-	flex: 0 0 auto;
+	// The hands absorb any vertical shortfall: when header + hands are taller
+	// than the section, this container shrinks (min-height 0) and clips its
+	// own artwork instead of hanging past the section's bottom edge. The deck
+	// section scrolls when its content overflows (useDeckSectionScroll), so
+	// decorative bleed must not count as content — only the header may
+	// overflow. With room to spare nothing shrinks, so wide layouts are
+	// unchanged.
+	flex: 0 1 auto;
 	min-height: 0;
+	overflow: clip;
 
 	// At phone widths the button is much smaller (26px tall), so the
 	// vw-scaled gap above shrinks to ~40px which crowds the button against

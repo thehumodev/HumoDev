@@ -1,0 +1,42 @@
+// Shared by the section-locked "deck" pages (home, services, service detail,
+// team). Pairs with src/hooks/useDeckSectionScroll.ts.
+
+// On the 100dvh section box: a section whose content is taller than the
+// screen scrolls inside itself instead of clipping. Sections that fit never
+// get a scroll range, so nothing changes for them.
+@mixin deck-section-scroll {
+	overflow-x: hidden;
+	overflow-y: auto;
+	// Reaching the end of a section must not chain into the document scroll —
+	// below the sticky viewport is the footer.
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+// Must match DECK_END_SPACE in src/hooks/useDeckSectionScroll.ts — the hook
+// discounts this much spare scroll range when deciding whether a section's
+// content really overflows.
+$deck-end-space: 24px;
+
+// On a flex-column wrapper inside the section: breathing room under the last
+// line once a tall section is scrolled to its end. Net zero size in the flex
+// stack (1×1px with a -1px margin, which also cancels the container's `gap`),
+// so sections that fit lay out exactly as before; the `position: relative`
+// offset still counts toward the section's scrollable overflow. (A zero-area
+// box wouldn't, and `align-items: center` would shrink an empty item to zero
+// width — hence the explicit 1×1.)
+@mixin deck-end-spacer($gap: 0px) {
+	&::after {
+		content: '';
+		flex: none;
+		width: 1px;
+		height: 1px;
+		margin-top: calc(-1px - #{$gap});
+		position: relative;
+		top: $deck-end-space;
+	}
+}

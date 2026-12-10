@@ -23,7 +23,7 @@ import {
 	TeamHeroSection,
 } from './sections';
 import { getNavbarTintFromGradient } from '@/utils';
-import { PHONE_QUERY, useMediaQuery } from '@/hooks';
+import { DECK_END_SPACE, PHONE_QUERY, useDeckSectionScroll, useMediaQuery } from '@/hooks';
 
 const SECTIONS = [
 	HeroSection,
@@ -137,6 +137,10 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 	const activeRef = useRef(active);
 	const phaseRef = useRef(phase);
 	const prevActiveRef = useRef(active);
+	// Sections taller than the screen (the hero on a landscape phone, …)
+	// scroll inside themselves; input scrolls the active one to its end
+	// before the deck moves on.
+	const inner = useDeckSectionScroll(activeRef, DECK_END_SPACE);
 	// Mirrors `seen` so the goTo callback (registered with empty deps and
 	// captured by event handlers) always sees the current set when deciding
 	// how long to hold the scroll lock for the incoming section.
@@ -200,6 +204,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 		if (isBlueTransition) setBlueUnderlay(true);
 
 		window.setTimeout(() => {
+			inner.prepare(next, next < curr);
 			setActive(next);
 			setPhase('in');
 		}, FADE_OUT_MS + BLACK_GAP_MS);
@@ -225,7 +230,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 				FADE_OUT_MS + BLACK_GAP_MS + SERVICE_GRADIENT_FADE_IN_MS,
 			);
 		}
-	}, []);
+	}, [inner]);
 
 	// One unit of user navigation (wheel notch threshold, swipe, arrow key).
 	// On a phone inside the team section it first steps between founders;
@@ -299,6 +304,11 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			}
 
 			const curr = activeRef.current;
+			if (inner.wheel(e)) {
+				accumulatorRef.current = 0;
+				setPartial(0);
+				return;
+			}
 			const atLast = curr >= SECTIONS.length - 1;
 			// Release scroll lock once the user is on the last section and wants to
 			// go further down (footer territory), or has already scrolled away from
@@ -331,7 +341,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 		};
 		window.addEventListener('wheel', handle, { passive: false });
 		return () => window.removeEventListener('wheel', handle);
-	}, [step]);
+	}, [step, inner]);
 
 	// Keyboard
 	useEffect(() => {
@@ -350,6 +360,8 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 
 			const curr = activeRef.current;
 			const atLast = curr >= SECTIONS.length - 1;
+			if (inner.key(e, isDown ? 1 : -1)) return;
+
 			// Same release rules as wheel — allow native scroll to take over when
 			// moving past the last section or when the footer is already in view.
 			if (isDown) {
@@ -364,16 +376,22 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 		};
 		window.addEventListener('keydown', handle);
 		return () => window.removeEventListener('keydown', handle);
-	}, [step]);
+	}, [step, inner]);
 
 	// Touch
 	useEffect(() => {
 		const onStart = (e: TouchEvent) => {
 			touchStartRef.current = e.touches[0].clientY;
 			accumulatorRef.current = 0;
+			inner.touchStart(e);
 		};
 		const onMove = (e: TouchEvent) => {
 			if (touchStartRef.current === null) return;
+			// Two fingers = pinch-zoom: leave it to the browser, even mid-lock.
+			if (e.touches.length > 1) {
+				inner.touchMove(e, 0);
+				return;
+			}
 
 			// Animation lock: block touch scroll while phase isn't idle.
 			if (phaseRef.current !== 'idle') {
@@ -384,6 +402,13 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			const curr = activeRef.current;
 			const atLast = curr >= SECTIONS.length - 1;
 			const delta = touchStartRef.current - e.touches[0].clientY;
+
+			// A gesture that scrolls the active section never moves the deck.
+			if (inner.touchMove(e, delta) !== 'deck') {
+				accumulatorRef.current = 0;
+				setPartial(0);
+				return;
+			}
 
 			// Release touch scroll past last section or when footer is in view.
 			if ((atLast && delta > 0) || window.scrollY > 0) {
@@ -403,8 +428,11 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			setPartial(progress);
 		};
 		const onEnd = () => {
-			if (phaseRef.current !== 'idle' || touchStartRef.current === null) {
+			const kind = inner.touchEnd();
+			if (phaseRef.current !== 'idle' || touchStartRef.current === null || kind !== 'deck') {
 				touchStartRef.current = null;
+				accumulatorRef.current = 0;
+				setPartial(0);
 				return;
 			}
 			const delta = accumulatorRef.current;
@@ -424,7 +452,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 			window.removeEventListener('touchmove', onMove);
 			window.removeEventListener('touchend', onEnd);
 		};
-	}, [step]);
+	}, [step, inner]);
 
 	const SERVICE_CLUSTER_START = 4;
 	const SERVICE_CLUSTER_END = 6;
@@ -492,6 +520,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 				return (
 					<motion.div
 						key={i}
+						ref={inner.sectionRef(i)}
 						className={`${classes.section} ${i !== 0 ? classes.centered : ''} ${i === 1 ? classes.aboutWide : ''} ${i === 2 ? classes.aboutBodyWide : ''} ${i === 7 ? classes.approachWide : ''} ${i === 8 ? classes.teamWide : ''} ${i === 9 ? classes.teamHeroWide : ''} ${i === 10 ? classes.contactWide : ''}`}
 						style={{
 							transition: 'none',

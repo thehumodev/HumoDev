@@ -1,4 +1,5 @@
 @import '../../styles/variables.scss';
+@import '../../styles/deck';
 
 .page {
 	position: relative;
@@ -54,7 +55,9 @@
 	inset: 0;
 	width: 100vw;
 	height: 100dvh;
-	overflow: hidden;
+	// A section taller than the screen scrolls inside itself instead of
+	// clipping — see useDeckSectionScroll.
+	@include deck-section-scroll;
 }
 
 .footerWrapper {

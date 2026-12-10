@@ -1,4 +1,5 @@
 @import '../../styles/variables.scss';
+@import '../../styles/deck';
 
 .pageContainer {
 	position: relative;
@@ -27,7 +28,9 @@
 	inset: 0;
 	width: 100vw;
 	height: 100dvh;
-	overflow: hidden;
+	// A section taller than the screen scrolls inside itself instead of
+	// clipping — see useDeckSectionScroll.
+	@include deck-section-scroll;
 	padding-top: 100px; // reserve space for fixed navbar
 
 	// The navbar costs a flat 70px no matter how tall the viewport is, so a
@@ -72,6 +75,8 @@
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
+
+	@include deck-end-spacer(50px);
 
 	// `height: 100%` is a *definite* height, so a stack taller than the box
 	// centres itself around the box's middle and overflows equally off both

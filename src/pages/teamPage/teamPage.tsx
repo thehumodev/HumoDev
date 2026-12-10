@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar } from '@/common';
+import { useDeckSectionScroll } from '@/hooks';
 import { Footer } from '@/components';
 import classes from './teamPage.module.scss';
 import {
@@ -100,6 +101,9 @@ export function TeamPage() {
 	const resetTimeoutRef = useRef<number | null>(null);
 	const touchStartRef = useRef<number | null>(null);
 	const activeRef = useRef(active);
+	// Sections taller than the screen scroll inside themselves; input scrolls
+	// the active one to its end before the deck moves on.
+	const inner = useDeckSectionScroll(activeRef);
 	const phaseRef = useRef(phase);
 	// SECTIONS and SECTION_ENTRANCE_MS swap with `isPair`; the wheel /
 	// keyboard / touch handlers below are registered once and capture their
@@ -165,6 +169,7 @@ export function TeamPage() {
 		setPhase('out');
 
 		window.setTimeout(() => {
+			inner.prepare(next, next < curr);
 			setActive(next);
 			setPhase('in');
 		}, FADE_OUT_MS + BLACK_GAP_MS);
@@ -182,7 +187,7 @@ export function TeamPage() {
 			},
 			FADE_OUT_MS + BLACK_GAP_MS + lockMs,
 		);
-	}, []);
+	}, [inner]);
 
 	useEffect(() => {
 		const handle = (e: WheelEvent) => {
@@ -196,6 +201,11 @@ export function TeamPage() {
 			}
 
 			const curr = activeRef.current;
+			if (inner.wheel(e)) {
+				accumulatorRef.current = 0;
+				setPartial(0);
+				return;
+			}
 			const atLast = curr >= sectionsLengthRef.current - 1;
 			// Past the last section OR already scrolled into the footer area —
 			// let the browser handle scroll naturally so the footer is reachable.
@@ -227,7 +237,7 @@ export function TeamPage() {
 		};
 		window.addEventListener('wheel', handle, { passive: false });
 		return () => window.removeEventListener('wheel', handle);
-	}, [goTo]);
+	}, [goTo, inner]);
 
 	useEffect(() => {
 		const handle = (e: KeyboardEvent) => {
@@ -246,6 +256,8 @@ export function TeamPage() {
 			const curr = activeRef.current;
 			const atLast = curr >= sectionsLengthRef.current - 1;
 
+			if (inner.key(e, isDown ? 1 : -1)) return;
+
 			if (isDown) {
 				if (atLast || window.scrollY > 0) return;
 				e.preventDefault();
@@ -258,15 +270,21 @@ export function TeamPage() {
 		};
 		window.addEventListener('keydown', handle);
 		return () => window.removeEventListener('keydown', handle);
-	}, [goTo]);
+	}, [goTo, inner]);
 
 	useEffect(() => {
 		const onStart = (e: TouchEvent) => {
 			touchStartRef.current = e.touches[0].clientY;
 			accumulatorRef.current = 0;
+			inner.touchStart(e);
 		};
 		const onMove = (e: TouchEvent) => {
 			if (touchStartRef.current === null) return;
+			// Two fingers = pinch-zoom: leave it to the browser, even mid-lock.
+			if (e.touches.length > 1) {
+				inner.touchMove(e, 0);
+				return;
+			}
 
 			// Animation lock: block touch scroll while phase isn't idle.
 			if (phaseRef.current !== 'idle') {
@@ -277,6 +295,13 @@ export function TeamPage() {
 			const curr = activeRef.current;
 			const atLast = curr >= sectionsLengthRef.current - 1;
 			const delta = touchStartRef.current - e.touches[0].clientY;
+
+			// A gesture that scrolls the active section never moves the deck.
+			if (inner.touchMove(e, delta) !== 'deck') {
+				accumulatorRef.current = 0;
+				setPartial(0);
+				return;
+			}
 
 			if ((atLast && delta > 0) || window.scrollY > 0) {
 				accumulatorRef.current = 0;
@@ -295,8 +320,11 @@ export function TeamPage() {
 			setPartial(progress);
 		};
 		const onEnd = () => {
-			if (phaseRef.current !== 'idle' || touchStartRef.current === null) {
+			const kind = inner.touchEnd();
+			if (phaseRef.current !== 'idle' || touchStartRef.current === null || kind !== 'deck') {
 				touchStartRef.current = null;
+				accumulatorRef.current = 0;
+				setPartial(0);
 				return;
 			}
 			const curr = activeRef.current;
@@ -318,7 +346,7 @@ export function TeamPage() {
 			window.removeEventListener('touchmove', onMove);
 			window.removeEventListener('touchend', onEnd);
 		};
-	}, [goTo]);
+	}, [goTo, inner]);
 
 	const getOpacity = (i: number): number => {
 		if (i !== active) return 0;
@@ -342,6 +370,7 @@ export function TeamPage() {
 					return (
 						<motion.div
 							key={i}
+							ref={inner.sectionRef(i)}
 							className={classes.section}
 							style={{
 								pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',

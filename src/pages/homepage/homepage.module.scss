@@ -1,4 +1,5 @@
 @import '../../styles/variables.scss';
+@import '../../styles/deck';
 
 .pageContainer {
 	position: relative;
@@ -25,7 +26,9 @@
 	inset: 0;
 	width: 100vw;
 	height: 100dvh;
-	overflow: hidden;
+	// A section taller than the screen (the hero on a landscape phone, …)
+	// scrolls inside itself instead of clipping — see useDeckSectionScroll.
+	@include deck-section-scroll;
 	padding-top: 100px; // reserve space for fixed navbar so content isn't pushed up
 }
 
@@ -42,6 +45,8 @@
 	display: flex;
 	flex-direction: column;
 	gap: 50px;
+
+	@include deck-end-spacer(50px);
 
 	// Phone widths — the 50% column collapses to ~144-180px which can't
 	// hold the headline / button stack cleanly. Widening to 60% gives the
