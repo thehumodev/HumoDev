@@ -89,3 +89,29 @@ test('copy makes no claims beyond the owner facts', () => {
 	];
 	for (const re of banned) assert.doesNotMatch(raw, re);
 });
+
+test('copy follows the voice rules: no hype words, no exclamation marks', () => {
+	// From the Tone of Voice page in Notion ("Words we avoid").
+	// Image alt text is left out: it may quote a client's own site.
+	const ours = JSON.stringify(caseStudies, (k, v) => (k === 'alt' ? undefined : v));
+	const hype = /\b(leverage|powerful|revolutionary|seamless|cutting-edge|unleash|supercharge|effortless|magic|game-changing|robust|empower\w*)\b/i;
+	assert.doesNotMatch(ours, hype);
+	assert.doesNotMatch(ours, /!/);
+});
+
+test('nook uses its own locked language', () => {
+	// Nook copy deck: "keeps up" and "remembers"; retired lines and
+	// surveillance words never appear.
+	const nook = JSON.stringify(bySlug.nook);
+	assert.doesNotMatch(nook, /already knows|knows you|second brain|\b(surveil|track|monitor|spy|captur)\w*/i);
+	assert.match(nook, /keeps up/);
+	assert.match(nook, /remembers/);
+	assert.equal(bySlug.nook.tagline, 'Already caught up.');
+});
+
+test('nook search and share text uses its locked language too', () => {
+	const pages = JSON.parse(readFileSync(resolve(ROOT, 'src/seo/pages.json'), 'utf8')).pages;
+	const nook = JSON.stringify(pages.find((p) => p.path === '/work/nook'));
+	assert.doesNotMatch(nook, /already knows|understands your work/i);
+	assert.match(nook, /keeps up/);
+});

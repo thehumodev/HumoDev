@@ -96,7 +96,7 @@
 			"name": "Ayaan's Motion Academy",
 			"parent": "/work",
 			"title": "Ayaan's Motion Academy: Brand & Website Case Study | HUMO",
-			"description": "How HUMO designed and built the brand and website for a coaching institute in Ranchi, and how search alone brought in 30 to 40 students with no ads.",
+			"description": "How HUMO designed and built the brand and website for a coaching institute in Ranchi. With no ads, search alone brought in 30 to 40 students.",
 			"ogImage": "/og/work-ayaans-motion-academy.jpg",
 			"ogImageAlt": "Case study: Ayaan's Motion Academy"
 		},
@@ -114,9 +114,9 @@
 			"name": "Nook",
 			"parent": "/work",
 			"title": "Nook: AI Assistant Product & Brand Case Study | HUMO",
-			"description": "How HUMO is designing, branding and building Nook, a private assistant that understands your work and hands that context to the AI you already use.",
+			"description": "How HUMO is designing, branding and building Nook, a private desktop AI that keeps up with your work and remembers it, on your machine.",
 			"ogImage": "/og/work-nook.jpg",
-			"ogImageAlt": "Case study: Nook. Your AI already knows what you are working on."
+			"ogImageAlt": "Case study: Nook. Already caught up."
 		}
 	]
 }
