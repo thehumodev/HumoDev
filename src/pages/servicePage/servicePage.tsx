@@ -1392,7 +1392,7 @@ export function ServicePage() {
 						<span className={classes.fitColumnLabel}>{col.label}</span>
 						{col.items.map((item, iIdx) => (
 							<p key={iIdx} className={classes.fitColumnItem}>
-								<span className={classes.fitColumnBullet}>—</span>
+								<span className={classes.fitColumnBullet} aria-hidden="true">·</span>
 								{item}
 							</p>
 						))}
