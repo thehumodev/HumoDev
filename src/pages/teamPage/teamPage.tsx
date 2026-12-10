@@ -191,6 +191,7 @@ export function TeamPage() {
 
 	useEffect(() => {
 		const handle = (e: WheelEvent) => {
+			if (inner.ignores(e)) return;
 			// Animation lock: block ALL wheel scroll while phase isn't idle,
 			// even on the last section. Without this, scrolling on the last
 			// section during its entrance animation lets the browser advance
@@ -241,6 +242,7 @@ export function TeamPage() {
 
 	useEffect(() => {
 		const handle = (e: KeyboardEvent) => {
+			if (inner.ignores(e)) return;
 			const isDown = e.key === 'ArrowDown' || e.key === 'PageDown';
 			const isUp = e.key === 'ArrowUp' || e.key === 'PageUp';
 			if (!isDown && !isUp) return;
@@ -274,6 +276,10 @@ export function TeamPage() {
 
 	useEffect(() => {
 		const onStart = (e: TouchEvent) => {
+			if (inner.ignores(e)) {
+				touchStartRef.current = null;
+				return;
+			}
 			touchStartRef.current = e.touches[0].clientY;
 			accumulatorRef.current = 0;
 			inner.touchStart(e);

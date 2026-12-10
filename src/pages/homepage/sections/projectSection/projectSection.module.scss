@@ -116,9 +116,8 @@
 		max-width: 290px;
 	}
 
+	// 12px floor on the narrowest phones (was 11px).
 	@media (max-width: $breakpoint-phone-xs) {
-		font-size: 11px;
-		line-height: 16px;
 		max-width: 260px;
 	}
 }

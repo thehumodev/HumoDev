@@ -294,6 +294,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 	// Wheel / trackpad
 	useEffect(() => {
 		const handle = (e: WheelEvent) => {
+			if (inner.ignores(e)) return;
 			// Animation lock: block ALL wheel scroll while phase isn't idle,
 			// even on the last section. Without this, scrolling on the last
 			// section during its entrance animation lets the browser advance
@@ -346,6 +347,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 	// Keyboard
 	useEffect(() => {
 		const handle = (e: KeyboardEvent) => {
+			if (inner.ignores(e)) return;
 			const isDown = e.key === 'ArrowDown' || e.key === 'PageDown';
 			const isUp = e.key === 'ArrowUp' || e.key === 'PageUp';
 			if (!isDown && !isUp) return;
@@ -381,6 +383,10 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 	// Touch
 	useEffect(() => {
 		const onStart = (e: TouchEvent) => {
+			if (inner.ignores(e)) {
+				touchStartRef.current = null;
+				return;
+			}
 			touchStartRef.current = e.touches[0].clientY;
 			accumulatorRef.current = 0;
 			inner.touchStart(e);
@@ -521,7 +527,7 @@ export function HomePage({ instantNav = false }: HomePageProps) {
 					<motion.div
 						key={i}
 						ref={inner.sectionRef(i)}
-						className={`${classes.section} ${i !== 0 ? classes.centered : ''} ${i === 1 ? classes.aboutWide : ''} ${i === 2 ? classes.aboutBodyWide : ''} ${i === 7 ? classes.approachWide : ''} ${i === 8 ? classes.teamWide : ''} ${i === 9 ? classes.teamHeroWide : ''} ${i === 10 ? classes.contactWide : ''}`}
+						className={`${classes.section} ${i !== 0 ? classes.centered : ''} ${i === 0 ? classes.heroWide : ''} ${i === 1 ? classes.aboutWide : ''} ${i === 2 ? classes.aboutBodyWide : ''} ${i === 7 ? classes.approachWide : ''} ${i === 8 ? classes.teamWide : ''} ${i === 9 ? classes.teamHeroWide : ''} ${i === 10 ? classes.contactWide : ''}`}
 						style={{
 							transition: 'none',
 							pointerEvents: isActive && phase === 'idle' ? 'auto' : 'none',

@@ -272,6 +272,27 @@
 	gap: 56px;
 	padding: 48px 24px;
 	box-sizing: border-box;
+
+	// Short screens (landscape phones): five links at a 56px pitch need
+	// ~414px, so at 390px tall the centred stack overflowed both edges —
+	// ABOUT under the close-X row, TEAM off the bottom — with nothing able to
+	// scroll to either. Tighten the stack by height, keep it below the 70px
+	// row the close X and drawer logo sit in, and let the panel scroll as a
+	// last resort. `safe` turns centring into top alignment the moment the
+	// stack stops fitting, so the overflow is always the scrollable end.
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+	justify-content: safe center;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	@media (max-height: 600px) {
+		padding-top: 70px;
+		padding-bottom: 16px;
+	}
 	// Pure frosted-glass — fully see-through with only a backdrop blur, no
 	// dark fill. The blur is bumped to 32px (was 24px with a 30% black fill)
 	// so the page content behind stays softly diffused for legibility of the
@@ -353,6 +374,21 @@
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 56px;
+
+	// Height ladder for the stack (see `.mobileMenu`): each link is ~38px
+	// with its padding, so 5 links + 4 gaps fit the space left under the
+	// close-X row at every step.
+	@media (max-height: 700px) {
+		gap: 32px;
+	}
+
+	@media (max-height: 520px) {
+		gap: 14px;
+	}
+
+	@media (max-height: 380px) {
+		gap: 8px;
+	}
 }
 
 .mobileLink {

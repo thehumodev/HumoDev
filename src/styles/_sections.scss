@@ -18,14 +18,11 @@
 	line-height: 17px;
 	text-transform: uppercase;
 
+	// 12px is the floor (Figma mobile Mono/sm) — no further step down on
+	// the narrowest phones.
 	@media (max-width: $breakpoint-phone-md) {
 		font-size: 12px;
 		line-height: 14px;
-	}
-
-	@media (max-width: $breakpoint-phone-xs) {
-		font-size: 11px;
-		line-height: 13px;
 	}
 }
 

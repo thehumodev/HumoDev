@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components';
 import { useOpenContact } from '@/hooks';
@@ -13,17 +12,10 @@ const BUTTON_DELAY = 0.75;
 const FADE_OUT_DURATION = 0.125;
 
 export const ContactSection = ({ isActive = false, hasBeenSeen = false }: Props) => {
-	// Swap the CTA from md → sm at ≤600px so the button visually shrinks
-	// alongside the card's other text without needing extra CSS overrides.
-	const [buttonSize, setButtonSize] = useState<'md' | 'sm'>(
-		typeof window !== 'undefined' && window.innerWidth <= 600 ? 'sm' : 'md',
-	);
+	// The CTA stays the md pop button at every width: the Figma mobile frame
+	// keeps pop-md on phones (it used to swap to sm at ≤600px, shrinking it to
+	// a 26px-tall, 12px target).
 	const openContact = useOpenContact();
-	useEffect(() => {
-		const onResize = () => setButtonSize(window.innerWidth <= 600 ? 'sm' : 'md');
-		window.addEventListener('resize', onResize);
-		return () => window.removeEventListener('resize', onResize);
-	}, []);
 
 	return (
 		<div className={classes.mainContainer}>
@@ -99,7 +91,7 @@ export const ContactSection = ({ isActive = false, hasBeenSeen = false }: Props)
 								ease: 'easeOut',
 							}}
 						>
-							<Button size={buttonSize} variant="pop-up" className={classes.ctaButton} onClick={openContact}>
+							<Button size="md" variant="pop-up" className={classes.ctaButton} onClick={openContact}>
 								Let's Talk
 							</Button>
 						</motion.div>

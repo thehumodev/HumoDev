@@ -118,6 +118,13 @@
 	@media (max-width: $breakpoint-phone-sm) {
 		gap: 4px;
 	}
+
+	// Touch: at a 4px gap the 15px links sit 19px apart, so neither their size
+	// nor their spacing reaches the 24px target minimum (WCAG 2.5.8). With the
+	// link padding below this gives a 25px target on a 25px pitch.
+	@media (pointer: coarse) {
+		gap: 10px;
+	}
 }
 
 .link,
@@ -140,6 +147,15 @@
 
 .link {
 	transition: color $transition-fast;
+
+	// Touch: grow the hit area to ≥24px tall; the negative margin cancels the
+	// padding so the text doesn't move.
+	@media (pointer: coarse) {
+		display: block;
+		width: fit-content;
+		padding-block: 5px;
+		margin-block: -5px;
+	}
 
 	&:hover {
 		color: #ffffff;

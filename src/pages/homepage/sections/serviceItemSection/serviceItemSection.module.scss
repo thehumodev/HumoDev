@@ -92,6 +92,12 @@
 	text-transform: uppercase;
 	color: #ffffff;
 	letter-spacing: 0.05em;
+
+	// Figma mobile (393): Mono/sm — 12px.
+	@media (max-width: $breakpoint-phone-lg) {
+		font-size: 12px;
+		line-height: 15px;
+	}
 }
 
 .title {
@@ -108,11 +114,9 @@
 		font-size: 140px;
 	}
 
+	// Figma mobile (393): heading-Italic-xl — 72px. (Was 96px, which made
+	// the word larger than the design while the copy below it was smaller.)
 	@media (max-width: $breakpoint-phone-lg) {
-		font-size: 96px;
-	}
-
-	@media (max-width: $breakpoint-phone-xs) {
 		font-size: 72px;
 	}
 
@@ -148,16 +152,18 @@
 		max-width: 340px;
 	}
 
+	// Figma mobile (393): body-secondary-medium-sm — 14px in the 273px
+	// content column.
 	@media (max-width: $breakpoint-phone-lg) {
-		font-size: 13px;
-		line-height: 19px;
-		max-width: 280px;
+		font-size: 14px;
+		line-height: 21px;
+		max-width: 273px;
 	}
 
 	@media (max-width: $breakpoint-phone-xs) {
-		font-size: 11px;
-		line-height: 16px;
-		max-width: 230px;
+		font-size: 13px;
+		line-height: 19px;
+		max-width: 240px;
 	}
 }
 
@@ -169,17 +175,13 @@
 		color: #ffffff !important;
 	}
 
-	@media (max-width: $breakpoint-phone-lg) {
-		font-size: 13px !important;
-		height: 30px !important;
-		padding: 5px 14px !important;
-		border-radius: 24px !important;
-	}
-
+	// Phones keep the md pop button (16px, 36px tall) — the Figma mobile frame
+	// uses the same pop-md button as desktop. It used to shrink to 13px/30px
+	// here, two-thirds of the design and a sub-44px touch target. Only the
+	// narrowest phones step down a little.
 	@media (max-width: $breakpoint-phone-xs) {
-		font-size: 11px !important;
-		height: 26px !important;
-		padding: 4px 12px !important;
-		border-radius: 20px !important;
+		font-size: 15px !important;
+		height: 34px !important;
+		padding: 6px 17px !important;
 	}
 }

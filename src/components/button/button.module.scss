@@ -64,8 +64,11 @@
 	color: $neutral-100;
 	font-weight: 500;
 
-	&:hover:not(:disabled):not(.disabled):not(.loading) {
-		background-color: $accent-brand-300;
+	// Real pointers only — on touch, :hover sticks after a tap.
+	@media (hover: hover) {
+		&:hover:not(:disabled):not(.disabled):not(.loading) {
+			background-color: $accent-brand-300;
+		}
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
@@ -90,9 +93,12 @@
 	color: $neutral-100;
 	font-weight: 500;
 
-	&:hover:not(:disabled):not(.disabled):not(.loading) {
-		background-color: $neutral-600;
-		box-shadow: 0px 2px 4px rgba(22, 15, 253, 0.15);
+	// Real pointers only — on touch, :hover sticks after a tap.
+	@media (hover: hover) {
+		&:hover:not(:disabled):not(.disabled):not(.loading) {
+			background-color: $neutral-600;
+			box-shadow: 0px 2px 4px rgba(22, 15, 253, 0.15);
+		}
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
@@ -120,8 +126,11 @@
 	border: 1px solid $neutral-500;
 	font-weight: 500;
 
-	&:hover:not(:disabled):not(.disabled):not(.loading) {
-		background-color: $neutral-700;
+	// Real pointers only — on touch, :hover sticks after a tap.
+	@media (hover: hover) {
+		&:hover:not(:disabled):not(.disabled):not(.loading) {
+			background-color: $neutral-700;
+		}
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
@@ -161,8 +170,11 @@
 	background-size: 0% 1px;
 	text-decoration: none;
 
-	&:hover:not(:disabled):not(.disabled):not(.loading) {
-		background-size: 100% 1px;
+	// Real pointers only — on touch, :hover sticks after a tap.
+	@media (hover: hover) {
+		&:hover:not(:disabled):not(.disabled):not(.loading) {
+			background-size: 100% 1px;
+		}
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
@@ -201,10 +213,13 @@
 		border-radius: 82px;
 	}
 
-	&:hover:not(:disabled):not(.disabled):not(.loading) {
-		background: rgba(172, 172, 172, 0.8);
-		backdrop-filter: blur(2px);
-		color: #0E0E0E;
+	// Real pointers only — on touch, :hover sticks after a tap.
+	@media (hover: hover) {
+		&:hover:not(:disabled):not(.disabled):not(.loading) {
+			background: rgba(172, 172, 172, 0.8);
+			backdrop-filter: blur(2px);
+			color: #0E0E0E;
+		}
 	}
 
 	&:active:not(:disabled):not(.disabled):not(.loading) {
@@ -271,8 +286,10 @@
 		font-size: 10px;
 	}
 
-	.button:hover &:not(.loading) {
-		transform: translateX(2px);
+	@media (hover: hover) {
+		.button:hover &:not(.loading) {
+			transform: translateX(2px);
+		}
 	}
 }
 

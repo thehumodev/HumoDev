@@ -160,9 +160,15 @@
 	// font-size class on the rendered element (.bodyPrimaryRegularMd → 16px)
 	// which has equal specificity to .subText; without !important the latest
 	// rule (Typography's) wins regardless of which is set in the media query.
+	// Figma mobile (393): body-secondary-regular-sm — 14px in a 235px measure.
 	@media (max-width: $breakpoint-phone-lg) {
-		font-size: 12px !important;
+		font-size: 14px !important;
 		line-height: 1.45 !important;
+		max-width: 235px;
+	}
+
+	@media (max-width: $breakpoint-phone-xs) {
+		font-size: 13px !important;
 	}
 }
 

@@ -238,7 +238,9 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 		</div>
 			{typeof document !== 'undefined' &&
 				createPortal(
-					<div key={drawerInstance} className={classes.drawerLayer}>
+					// data-deck-ignore: section-locked pages leave input over the
+					// open menu alone (useDeckSectionScroll.ignores).
+					<div key={drawerInstance} className={classes.drawerLayer} data-deck-ignore="">
 						<div
 							className={`${classes.scrim} ${menuOpen ? classes.scrimOpen : ''}`}
 							onClick={() => setMenuOpen(false)}

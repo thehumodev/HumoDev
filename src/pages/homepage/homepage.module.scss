@@ -120,6 +120,16 @@
 	}
 }
 
+// HeroSection-only (i === 0). The default 50% column is 195px on a 390px
+// phone: the headline already overhangs it and the subtext wrapped to five
+// lines against the Figma mobile frame's three (235px measure). Full width
+// on phones; the subtext's own max-width sets the measure.
+.heroWide .sectionInner {
+	@media (max-width: $breakpoint-phone-lg) {
+		width: 100%;
+	}
+}
+
 // AboutSection-only widening at lg (1024px) and below — only when the section
 // wrapper is tagged with .aboutWide (set at the page level when i === 1).
 // Pairs with the heading's 95% width at this breakpoint to give the About

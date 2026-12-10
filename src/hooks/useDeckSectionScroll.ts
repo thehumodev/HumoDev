@@ -63,6 +63,16 @@ export function useDeckSectionScroll(activeRef: MutableRefObject<number>, endSpa
 		const activeEl = () => elsRef.current[activeRef.current] ?? null;
 
 		return {
+			/**
+			 * True for input aimed at an overlay marked `data-deck-ignore` (the
+			 * open mobile menu): the deck must neither move behind it nor
+			 * swallow the scroll the overlay needs. Handlers bail out first.
+			 */
+			ignores(e: Event): boolean {
+				const t = e.target;
+				return t instanceof Element && t.closest('[data-deck-ignore]') !== null;
+			},
+
 			/** Ref for section `i`'s scroll container. Stable per index. */
 			sectionRef(i: number) {
 				let cb = refCallbacks.current.get(i);
