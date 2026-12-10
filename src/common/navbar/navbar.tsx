@@ -205,7 +205,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 						size="md"
 						type="mono"
 						variant="medium"
-						onClick={() => navigate('/#projects')}
+						onClick={() => navigate('/work')}
 					>
 						PROJECTS
 					</Typography>
@@ -272,7 +272,7 @@ export function Navbar({ frosted = false, onService = false, buttonTint, instant
 								<button
 									type="button"
 									className={classes.mobileLink}
-									onClick={() => go('/#projects')}
+									onClick={() => go('/work')}
 								>
 									PROJECTS
 								</button>

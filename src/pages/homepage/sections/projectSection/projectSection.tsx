@@ -1,4 +1,7 @@
 import { motion } from 'framer-motion';
+import { MouseEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { getCaseStudy } from '@/content/work';
 import classes from './projectSection.module.scss';
 
 type Props = { isActive?: boolean; hasBeenSeen?: boolean };
@@ -12,9 +15,8 @@ const CTA_DELAY = 0.95;
 const MAC_DELAY = 1.1;
 const FADE_OUT_DURATION = 0.125;
 
-const MediumLogo = () => (
-	<img src="/assets/images/mediumLogo.webp" alt="Medium" className={classes.mediumLogo} />
-);
+const CASE_STUDY_PATH = '/work/ayaans-motion-academy';
+const SUMMARY = getCaseStudy('ayaans-motion-academy')?.summary;
 
 const ArrowIcon = () => (
 	<svg width="4" height="7" viewBox="0 0 4 7" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -23,6 +25,14 @@ const ArrowIcon = () => (
 );
 
 export const ProjectSection = ({ isActive = false, hasBeenSeen = false }: Props) => {
+	const navigate = useNavigate();
+	// Real href for new-tab opens; plain left-clicks stay in the SPA.
+	const openCaseStudy = (e: MouseEvent<HTMLAnchorElement>) => {
+		if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+		e.preventDefault();
+		navigate(CASE_STUDY_PATH);
+	};
+
 	return (
 		<div className={classes.mainContainer}>
 			<div className={classes.gradient} style={{ background: PROJECT_GRADIENT }} />
@@ -69,11 +79,12 @@ export const ProjectSection = ({ isActive = false, hasBeenSeen = false }: Props)
 						ease: 'easeOut',
 					}}
 				>
-					The website we created for the academy features vibrant visuals and an engaging design that reflects the academy's dynamic approach to education.
+					{SUMMARY}
 				</motion.p>
 
 				<motion.a
-					href="#"
+					href={CASE_STUDY_PATH}
+					onClick={openCaseStudy}
 					className={classes.cta}
 					initial={{ opacity: 0, y: 10 }}
 					animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 10 }}
@@ -83,8 +94,7 @@ export const ProjectSection = ({ isActive = false, hasBeenSeen = false }: Props)
 						ease: 'easeOut',
 					}}
 				>
-					<MediumLogo />
-					<span className={classes.ctaLabel}>Read Case study on Medium</span>
+					<span className={classes.ctaLabel}>Read the case study</span>
 					<span className={classes.ctaArrow}>
 						<ArrowIcon />
 					</span>

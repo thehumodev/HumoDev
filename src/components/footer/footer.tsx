@@ -46,7 +46,7 @@ const COLUMNS: Column[] = [
 	{
 		title: 'Resources',
 		links: [
-			{ label: 'Case Studies' },
+			{ label: 'Case Studies', to: '/work' },
 			{ label: 'Process' },
 			{ label: 'Blog' },
 			{ label: 'Brand Guidelines' },
